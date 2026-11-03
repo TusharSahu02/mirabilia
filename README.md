@@ -71,6 +71,8 @@ npm run dev
 
 Then open the URL shown in the terminal (usually `http://localhost:5173`).
 
+The app uses **HashRouter** for routing, so URLs will look like `/#/movies` and `/#/games`. This works perfectly with static file hosting.
+
 To build for production:
 
 ```bash

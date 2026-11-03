@@ -27,11 +27,12 @@
   color: #9a9aa5;
 }
 
-/* Cards grid — responsive auto-fill */
+/* Cards grid — responsive layout */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 20px;
+  /* Default: 4 columns for laptops and larger */
+  grid-template-columns: repeat(4, 1fr);
 }
 
 /* Empty state */
@@ -45,10 +46,42 @@
   border: 1px dashed rgba(255, 255, 255, 0.1);
 }
 
-/* Mobile adjustments */
-@media (max-width: 480px) {
+/* ============================================
+   Responsive Breakpoints
+   ============================================ */
+
+/* Large desktops (1400px+) — keep 4 columns */
+@media (min-width: 1400px) {
   .movies-page {
-    padding: 32px 16px 60px;
+    max-width: 1400px;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+}
+
+/* Tablets landscape / small laptops (992px - 1199px) — 3 columns */
+@media (max-width: 1199px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
+
+/* Tablets portrait (768px - 991px) — 2 columns */
+@media (max-width: 991px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Large phones / small tablets (481px - 767px) — 2 columns */
+@media (max-width: 767px) {
+  .movies-page {
+    padding: 32px 20px 60px;
   }
 
   .page-title {
@@ -56,7 +89,23 @@
   }
 
   .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+/* Mobile phones (max 480px) — 1 column */
+@media (max-width: 480px) {
+  .movies-page {
+    padding: 24px 16px 48px;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
+
+  .cards-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 12px;
   }
 }

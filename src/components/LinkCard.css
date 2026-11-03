@@ -11,6 +11,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
+  min-height: 160px;
   transition: transform 0.25s ease, border-color 0.25s ease,
     box-shadow 0.25s ease, background-color 0.25s ease;
 }
@@ -31,7 +32,7 @@
 }
 
 .link-card-name {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 600;
   color: #f5f5f7;
   letter-spacing: -0.01em;
@@ -39,9 +40,10 @@
 }
 
 .link-card-domain {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: #9a9aa5;
   word-break: break-all;
+  line-height: 1.4;
 }
 
 /* Visit button */
@@ -76,4 +78,92 @@
 
 .link-card-btn:hover .link-card-btn-icon {
   transform: translate(2px, -2px);
+}
+
+/* ============================================
+   Responsive Card Adjustments
+   ============================================ */
+
+/* Large desktops — bigger cards */
+@media (min-width: 1400px) {
+  .link-card {
+    padding: 28px;
+    min-height: 180px;
+  }
+
+  .link-card-name {
+    font-size: 1.25rem;
+  }
+
+  .link-card-domain {
+    font-size: 0.88rem;
+  }
+}
+
+/* Tablets landscape / small laptops */
+@media (max-width: 1199px) {
+  .link-card {
+    padding: 22px;
+    min-height: 150px;
+  }
+
+  .link-card-name {
+    font-size: 1.1rem;
+  }
+}
+
+/* Tablets portrait */
+@media (max-width: 991px) {
+  .link-card {
+    padding: 20px;
+    min-height: 140px;
+  }
+
+  .link-card-name {
+    font-size: 1.05rem;
+  }
+
+  .link-card-domain {
+    font-size: 0.8rem;
+  }
+}
+
+/* Large phones */
+@media (max-width: 767px) {
+  .link-card {
+    padding: 18px;
+    min-height: 130px;
+    gap: 16px;
+  }
+
+  .link-card-name {
+    font-size: 1rem;
+  }
+
+  .link-card-btn {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+  .link-card {
+    padding: 16px;
+    min-height: 120px;
+    gap: 14px;
+  }
+
+  .link-card-name {
+    font-size: 0.95rem;
+  }
+
+  .link-card-domain {
+    font-size: 0.78rem;
+  }
+
+  .link-card-btn {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+  }
 }

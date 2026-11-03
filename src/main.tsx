@@ -1,6 +1,12 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import "./index.css";
-import App from "./App.tsx";
+import LenisProvider from "./components/LenisProvider";
+import App from "./App";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(<App />);
+function Root() {
+  return (
+    <LenisProvider>
+      <App />
+    </LenisProvider>
+  );
+}
+
+export default Root;

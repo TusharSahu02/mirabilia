@@ -1,5 +1,5 @@
 import LinkCard from "../components/LinkCard";
-import linksData from "../data/links.json";
+import linksData from "../data/links.js";
 import "./Movies.css";
 
 /**

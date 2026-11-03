@@ -83,15 +83,15 @@ npm run build
 
 ## 📝 How to Add New Links
 
-Simply edit `src/data/links.json` and add a new entry to the `movies` array:
+Simply edit `src/data/links.js` and add a new entry to the `movies` array:
 
-```json
-{
-  "movies": [
-    { "id": 1, "name": "Aethoflix", "url": "https://aethoflix.world/" },
-    { "id": 8, "name": "New Site", "url": "https://newsite.com/" }
+```js
+const linksData = {
+  movies: [
+    { id: 1, name: "Aethoflix", url: "https://aethoflix.world/" },
+    { id: 8, name: "New Site", url: "https://newsite.com/" }
   ]
-}
+};
 ```
 
 **That's it!** The UI will update automatically — no code changes needed.

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./LinkCard.css";
 
 /**
@@ -8,9 +8,18 @@ import "./LinkCard.css";
  * @param {object} props
  * @param {string} props.name - Display name of the website
  * @param {string} props.url  - Full URL to open in a new tab
+ * @param {function} props.onLoad - Callback when card is fully loaded
  */
-function LinkCard({ name, url }) {
+function LinkCard({ name, url, onLoad }) {
+  const [imgLoaded, setImgLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
+
+  // Notify parent when image is loaded (or failed)
+  useEffect(() => {
+    if (imgLoaded || imgError) {
+      onLoad?.();
+    }
+  }, [imgLoaded, imgError, onLoad]);
 
   // Extract the domain from the URL
   const getDomain = (urlString) => {
@@ -50,13 +59,22 @@ function LinkCard({ name, url }) {
       {/* Preview image area */}
       <div className="link-card-preview">
         {!imgError ? (
-          <img
-            src={previewUrl}
-            alt={`Preview of ${name}`}
-            className="link-card-preview-img"
-            loading="lazy"
-            onError={() => setImgError(true)}
-          />
+          <>
+            {/* Skeleton shimmer while loading */}
+            {!imgLoaded && (
+              <div className="link-card-preview-skeleton">
+                <div className="skeleton-shimmer"></div>
+              </div>
+            )}
+            <img
+              src={previewUrl}
+              alt={`Preview of ${name}`}
+              className={`link-card-preview-img ${imgLoaded ? "loaded" : ""}`}
+              loading="lazy"
+              onLoad={() => setImgLoaded(true)}
+              onError={() => setImgError(true)}
+            />
+          </>
         ) : (
           <div
             className="link-card-preview-fallback"

@@ -1,42 +1,58 @@
-import { Routes, Route, Navigate } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import Movies from "./pages/Movies";
-import Games from "./pages/Games";
-import "./App.css";
+import { useEffect } from "react";
+import { Routes, Route, Link, useLocation } from "react-router-dom";
+import { WorkspaceContext, useWorkspaceState } from "./hooks/useMirabiliaWorkspace";
+import AppShell from "./components/AppShell";
+import HomePage from "./pages/HomePage";
+import CategoryPage from "./pages/CategoryPage";
+import ToolWorkbenchPage from "./pages/ToolWorkbenchPage";
+import WorkspaceListsPage from "./pages/WorkspaceListsPage";
 
-/**
- * App Component
- * Root component that defines all routes and renders the Navbar.
- */
+function ScrollManager() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+  return null;
+}
+
 function App() {
+  const workspace = useWorkspaceState();
+
   return (
-    <div className="app">
-      {/* Always-visible navigation bar */}
-      <Navbar />
-
-      {/* Route definitions */}
-      <Routes>
-        {/* Redirect root to /movies */}
-        <Route path="/" element={<Navigate to="/movies" replace />} />
-
-        {/* Movies page */}
-        <Route path="/movies" element={<Movies />} />
-
-        {/* Games page */}
-        <Route path="/games" element={<Games />} />
-
-        {/* 404 — Catch-all for unknown routes */}
-        <Route
-          path="*"
-          element={
-            <div className="not-found">
-              <h1>404</h1>
-              <p>Page not found</p>
-            </div>
-          }
-        />
-      </Routes>
-    </div>
+    <WorkspaceContext.Provider value={workspace}>
+      <ScrollManager />
+      <AppShell>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/category/:categoryId" element={<CategoryPage />} />
+          <Route path="/tool/:slug" element={<ToolWorkbenchPage />} />
+          <Route path="/recent" element={<WorkspaceListsPage mode="recent" />} />
+          <Route
+            path="/favorites"
+            element={<WorkspaceListsPage mode="favorites" />}
+          />
+          <Route
+            path="*"
+            element={
+              <div className="section-block">
+                <span className="label">404</span>
+                <h1 className="hero-title">Page not found</h1>
+                <p className="hero-lead">
+                  That route does not exist in this local workspace.
+                </p>
+                <Link
+                  to="/"
+                  className="btn btn-primary press"
+                  style={{ width: "fit-content" }}
+                >
+                  Back to dashboard
+                </Link>
+              </div>
+            }
+          />
+        </Routes>
+      </AppShell>
+    </WorkspaceContext.Provider>
   );
 }
 

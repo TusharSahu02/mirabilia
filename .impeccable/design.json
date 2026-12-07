@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T17:27:00Z",
+  "title": "Design System: Mirabilia",
+  "extensions": {
+    "colorMeta": {
+      "paper-ground": {
+        "role": "neutral",
+        "displayName": "Warm Limestone Vellum",
+        "canonical": "oklch(94.8% 0.013 95)",
+        "tonalRamp": ["#181d27", "#3a4150", "#596070", "#7c8392", "#a5ab9c", "#cfc9b8", "#e6e1d3", "#f3f0e6"]
+      },
+      "accent-vermilion": {
+        "role": "primary",
+        "displayName": "Signal Vermilion",
+        "canonical": "oklch(64% 0.21 28)",
+        "tonalRamp": ["#3d1007", "#691d0d", "#992b14", "#c73a1d", "#e84c2b", "#f3765b", "#f9a795", "#fde2dc"]
+      },
+      "accent-brass": {
+        "role": "secondary",
+        "displayName": "Acid Brass",
+        "canonical": "oklch(90% 0.18 112)",
+        "tonalRamp": ["#2d3604", "#506108", "#768f0e", "#9ec015", "#c5e628", "#d9f24f", "#e8f888", "#f6fcd2"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero and chamber titles." },
+      "headline": { "displayName": "Section Headline", "purpose": "Chamber section headers." },
+      "body": { "displayName": "Body", "purpose": "Descriptions and UI copy." },
+      "mono": { "displayName": "Technical Mono", "purpose": "Counts, ranked indices, keycaps, and format tags." }
+    },
+    "shadows": [
+      { "name": "sh-sm", "value": "2px 2px 0 var(--edge)", "purpose": "Buttons, keycaps, compact tiles." },
+      { "name": "sh", "value": "4px 4px 0 var(--edge)", "purpose": "Featured cards and elevated panels." },
+      { "name": "sh-lg", "value": "7px 7px 0 var(--edge)", "purpose": "Command palette and preview drawer." }
+    ],
+    "motion": [
+      { "name": "ease-out-quint", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Mechanical press and panel reveal transitions." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "narrative": {
+    "northStar": "The Tactile Browser Instrumentarium",
+    "overview": "Mirabilia pairs warm limestone vellum surfaces with deep Prussian iron-gall ink borders, tabular monospace ledger indices, and Signal Vermilion + Acid Brass mechanical accents. Every instrument card, keycap shortcut, and specimen drop-tray behaves like a precision drafting tool arranged on an architect's workbench.",
+    "keyCharacteristics": [
+      "Warm OKLCH-tinted limestone vellum ground paired with Prussian ink borders and observatory slate dark mode.",
+      "Full palette of 12 chamber accents used strictly for chamber badges, mini-diagrams, and section markers.",
+      "Mechanical press micro-interactions with exponential ease-out timing.",
+      "Alternating section topologies plus Showcase and Ledger density switching."
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Mirabilia Design Tokens — Tactile Browser Instrumentarium (OKLCH)
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: ui-rounded, "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing Scale (4pt base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Radii */
+  --r-xs: 4px;
+  --r-sm: 7px;
+  --r: 11px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-full: 9999px;
+
+  /* Layout Dimensions */
+  --sidebar-width: 272px;
+  --sidebar-collapsed: 74px;
+  --header-height: 62px;
+  --mobile-nav-height: 66px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur: 220ms;
+
+  /* Semantic Z-index Scale */
+  --z-sticky: 20;
+  --z-sidebar: 30;
+  --z-mobile-nav: 40;
+  --z-backdrop: 90;
+  --z-modal: 100;
+
+  /* Signature Mirabilia Accents */
+  --brass: oklch(90% 0.18 112);
+  --brass-soft: oklch(95% 0.06 112);
+  --vermilion: oklch(64% 0.21 28);
+  --vermilion-soft: oklch(93% 0.05 28);
+  --verdi: oklch(84% 0.14 166);
+  --verdi-soft: oklch(94% 0.05 166);
+
+  /* 12 Chamber Accent Tokens */
+  --yellow: oklch(90% 0.18 112);
+  --mint: oklch(85% 0.13 164);
+  --cyan: oklch(83% 0.12 222);
+  --coral: oklch(72% 0.18 26);
+  --cobalt: oklch(66% 0.18 264);
+  --lime: oklch(90% 0.18 118);
+  --orchid: oklch(80% 0.14 342);
+  --apricot: oklch(82% 0.15 66);
+  --iris: oklch(76% 0.14 292);
+  --teal: oklch(80% 0.12 186);
+  --gold: oklch(85% 0.14 82);
+  --rose: oklch(78% 0.15 12);
+}
+
+/* Light Theme — Warm Limestone Vellum & Prussian Iron-Gall Ink */
+[data-theme="light"] {
+  --paper: oklch(94.8% 0.013 95);
+  --paper-2: oklch(90.6% 0.017 92);
+  --surface: oklch(98.4% 0.007 95);
+  --surface-2: oklch(93.6% 0.014 94);
+  --hover: oklch(91.8% 0.018 93);
+
+  --ink: oklch(18% 0.020 255);
+  --ink-2: oklch(33% 0.018 255);
+  --ink-3: oklch(45% 0.016 255);
+  --ink-4: oklch(57% 0.014 255);
+
+  --edge: oklch(20.5% 0.024 255);
+  --edge-soft: oklch(80% 0.018 92);
+  --line-soft: oklch(87% 0.015 94);
+
+  --sh-sm: 2px 2px 0 var(--edge);
+  --sh: 4px 4px 0 var(--edge);
+  --sh-lg: 7px 7px 0 var(--edge);
+
+  --stripe-color: oklch(20.5% 0.024 255 / 0.055);
+  --backdrop: oklch(16% 0.022 255 / 0.52);
+}
+
+/* Dark Theme — Deep Prussian Observatory Slate */
+[data-theme="dark"] {
+  --paper: oklch(15.2% 0.018 255);
+  --paper-2: oklch(12.6% 0.016 255);
+  --surface: oklch(19.6% 0.021 255);
+  --surface-2: oklch(24% 0.022 255);
+  --hover: oklch(26.2% 0.024 255);
+
+  --ink: oklch(93.8% 0.010 92);
+  --ink-2: oklch(80.5% 0.012 92);
+  --ink-3: oklch(68% 0.012 92);
+  --ink-4: oklch(55% 0.011 92);
+
+  --edge: oklch(43% 0.022 252);
+  --edge-soft: oklch(30% 0.018 254);
+  --line-soft: oklch(25.5% 0.018 254);
+
+  --sh-sm: 2px 2px 0 oklch(8% 0.014 255);
+  --sh: 4px 4px 0 oklch(8% 0.014 255);
+  --sh-lg: 7px 7px 0 oklch(8% 0.014 255);
+
+  --stripe-color: oklch(93.8% 0.010 92 / 0.05);
+  --backdrop: oklch(7% 0.012 255 / 0.72);
+}
+
+/* Category Accent Scopes */
+[data-cat="images"] {
+  --cat: var(--brass);
+  --cat-soft: color-mix(in srgb, var(--brass) 24%, var(--surface));
+}
+[data-cat="pdf"] {
+  --cat: var(--coral);
+  --cat-soft: color-mix(in srgb, var(--coral) 18%, var(--surface));
+}
+[data-cat="data"] {
+  --cat: var(--mint);
+  --cat-soft: color-mix(in srgb, var(--mint) 22%, var(--surface));
+}
+[data-cat="developer"] {
+  --cat: var(--cobalt);
+  --cat-soft: color-mix(in srgb, var(--cobalt) 17%, var(--surface));
+}
+[data-cat="text"] {
+  --cat: var(--apricot);
+  --cat-soft: color-mix(in srgb, var(--apricot) 22%, var(--surface));
+}
+[data-cat="design"] {
+  --cat: var(--orchid);
+  --cat-soft: color-mix(in srgb, var(--orchid) 20%, var(--surface));
+}
+[data-cat="files"] {
+  --cat: var(--lime);
+  --cat-soft: color-mix(in srgb, var(--lime) 22%, var(--surface));
+}
+[data-cat="utilities"] {
+  --cat: var(--cyan);
+  --cat-soft: color-mix(in srgb, var(--cyan) 22%, var(--surface));
+}
+[data-cat="security"] {
+  --cat: var(--teal);
+  --cat-soft: color-mix(in srgb, var(--teal) 20%, var(--surface));
+}
+[data-cat="media"] {
+  --cat: var(--iris);
+  --cat-soft: color-mix(in srgb, var(--iris) 20%, var(--surface));
+}
+[data-cat="business"] {
+  --cat: var(--gold);
+  --cat-soft: color-mix(in srgb, var(--gold) 22%, var(--surface));
+}
+[data-cat="social"] {
+  --cat: var(--rose);
+  --cat-soft: color-mix(in srgb, var(--rose) 20%, var(--surface));
+}

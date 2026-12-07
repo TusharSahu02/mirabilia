@@ -30,3 +30,6 @@ npm-debug.log*
 .cache/
 .temp/
 .next/
+-e 
+# Local MCP index
+.serena/

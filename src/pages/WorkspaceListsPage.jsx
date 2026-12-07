@@ -99,7 +99,7 @@ export default function WorkspaceListsPage({ mode = "recent" }) {
                   className="feat-card press"
                 >
                   <div className="feat-card-top">
-                    <span className="feat-badge">
+                    <span className="comic-stamp">
                       <CategoryIcon categoryId={tool.category} size={12} />
                       {cat?.name}
                     </span>

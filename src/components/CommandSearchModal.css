@@ -21,7 +21,7 @@
   max-height: min(82dvh, 640px);
   background: var(--surface);
   color: var(--ink);
-  border: 2px solid var(--edge);
+  border: 3px solid var(--edge);
   border-radius: var(--r-lg);
   box-shadow: var(--sh-lg);
   display: flex;
@@ -46,12 +46,12 @@
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  border-bottom: 1.5px solid var(--edge);
-  background: var(--paper);
+  border-bottom: var(--ink-line) solid var(--edge);
+  background: var(--banana-soft);
 }
 
 .cmd-input-icon {
-  color: var(--ink-3);
+  color: var(--ink);
   flex-shrink: 0;
 }
 
@@ -61,13 +61,13 @@
   border: none;
   background: transparent;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
   outline: none;
 }
 
 .cmd-input::placeholder {
-  color: var(--ink-4);
+  color: var(--ink-3);
   font-weight: 500;
 }
 
@@ -77,14 +77,15 @@
   min-height: 36px;
   padding: 0 10px;
   border-radius: var(--r-sm);
-  border: 1.5px solid var(--edge);
+  border: 2px solid var(--edge);
   background: var(--surface);
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 2px 2px 0 var(--edge);
 }
 
 .cmd-filter-strip {
@@ -92,10 +93,10 @@
   align-items: center;
   gap: 6px;
   padding: 10px 14px;
-  border-bottom: 1.5px solid var(--line-soft);
+  border-bottom: 2px solid var(--edge);
   overflow-x: auto;
   scrollbar-width: none;
-  background: var(--surface);
+  background: var(--paper);
 }
 
 .cmd-filter-strip::-webkit-scrollbar {
@@ -103,33 +104,34 @@
 }
 
 .cmd-cat-chip {
-  min-height: 32px;
+  min-height: 34px;
   padding: 0 10px;
   border-radius: var(--r-sm);
-  border: 1.5px solid var(--edge);
-  background: var(--paper);
+  border: 2px solid var(--edge);
+  background: var(--surface);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
+  box-shadow: 2px 2px 0 var(--edge);
 }
 
 .cmd-cat-chip[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--banana);
+  color: oklch(17.5% 0.024 260);
 }
 
 .cmd-cat-dot {
   width: 8px;
   height: 8px;
   border-radius: 2px;
-  border: 1px solid var(--edge);
-  background: var(--cat, var(--yellow));
+  border: 1.5px solid var(--edge);
+  background: var(--cat, var(--banana));
 }
 
 .cmd-results {
@@ -145,7 +147,7 @@
   padding: 6px 10px 4px;
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -159,13 +161,14 @@
   gap: 10px;
   padding: 8px 10px;
   border-radius: var(--r-sm);
-  border: 1.5px solid transparent;
+  border: 2px solid transparent;
   transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .cmd-item.is-selected {
   background: var(--paper);
   border-color: var(--edge);
+  box-shadow: 2px 2px 0 var(--edge);
 }
 
 .cmd-item-main {
@@ -207,12 +210,12 @@
 .cmd-item-cat-pill {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 800;
   padding: 1px 6px;
   border-radius: var(--r-xs);
-  border: 1px solid var(--edge);
-  background: var(--cat-soft, var(--paper));
-  color: var(--ink);
+  border: 1.5px solid var(--edge);
+  background: var(--cat, var(--banana));
+  color: oklch(17.5% 0.024 260);
   flex-shrink: 0;
 }
 
@@ -228,7 +231,7 @@
   min-width: 44px;
   min-height: 44px;
   border-radius: var(--r-sm);
-  border: 1.5px solid transparent;
+  border: 2px solid transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -244,8 +247,9 @@
 }
 
 .cmd-star-btn[aria-pressed="true"] {
-  background: var(--yellow);
-  color: oklch(18.5% 0.012 65);
+  background: var(--banana);
+  color: oklch(17.5% 0.024 260);
+  box-shadow: 2px 2px 0 var(--edge);
 }
 
 .cmd-empty {
@@ -274,11 +278,12 @@
     align-items: center;
     justify-content: space-between;
     padding: 8px 14px;
-    border-top: 1.5px solid var(--line-soft);
+    border-top: 2px solid var(--edge);
     background: var(--paper);
     font-family: var(--font-mono);
     font-size: 11px;
-    color: var(--ink-3);
+    font-weight: 700;
+    color: var(--ink-2);
   }
 
   .cmd-footer-hints {

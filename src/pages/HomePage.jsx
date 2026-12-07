@@ -45,7 +45,7 @@ export default function HomePage() {
 
   return (
     <div className="home-stack">
-      {/* 1. Asymmetric Architectural Hero + Specimen Drop-Tray */}
+      {/* 1. Comic Splash Hero + Drop-Tray */}
       <HeroDropzone
         inlineQuery={inlineQuery}
         onInlineQueryChange={setInlineQuery}
@@ -53,10 +53,10 @@ export default function HomePage() {
 
       {/* Live Inline Filter Results when user types in Hero */}
       {inlineQuery.trim() && (
-        <section className="section-block" aria-live="polite" aria-label="Filtered instruments">
+        <section className="section-block" aria-live="polite" aria-label="Filtered tools">
           <div className="section-head-row">
             <h2 className="section-h2">
-              Matching instruments (<span className="tabular">{liveMatches.length}</span>)
+              Matching tools (<span className="tabular">{liveMatches.length}</span>)
             </h2>
             <button
               type="button"
@@ -69,8 +69,8 @@ export default function HomePage() {
 
           {liveMatches.length === 0 ? (
             <div className="workspace-empty">
-              No instruments matched "{inlineQuery}". Try searching by format such
-              as PDF, CSV, JSON, SVG, EXIF, OKLCH, or UUID.
+              No tools matched &ldquo;{inlineQuery}&rdquo;. Try searching by
+              format such as PDF, CSV, JSON, SVG, EXIF, OKLCH, or UUID.
             </div>
           ) : (
             <div className="featured-grid featured-grid-three">
@@ -84,10 +84,7 @@ export default function HomePage() {
                     className="feat-card press"
                   >
                     <div className="feat-card-top">
-                      <span className="feat-badge">
-                        <span className="feat-badge-dot" aria-hidden="true" />
-                        {cat?.name}
-                      </span>
+                      <span className="comic-stamp">{cat?.name}</span>
                       <button
                         type="button"
                         className="tile-star-btn"
@@ -119,7 +116,7 @@ export default function HomePage() {
                         className="feat-open-link"
                         onClick={() => recordToolOpen(tool.slug)}
                       >
-                        Open instrument
+                        Open tool
                         <ArrowRight size={14} aria-hidden="true" />
                       </Link>
                     </div>
@@ -155,8 +152,8 @@ export default function HomePage() {
 
           {recentTools.length === 0 ? (
             <div className="workspace-empty">
-              <strong>Bench log is clear.</strong> Instruments and artifacts you
-              inspect appear here automatically. Stored strictly in this browser.
+              <strong>Bench log is clear.</strong> Tools and files you open
+              appear here automatically. Stored strictly in this browser.
             </div>
           ) : (
             <div className="workspace-chip-list">
@@ -182,7 +179,7 @@ export default function HomePage() {
 
         <div className="workspace-panel">
           <div className="workspace-panel-head">
-            <h2 className="workspace-panel-title">Pinned instruments</h2>
+            <h2 className="workspace-panel-title">Pinned tools</h2>
             <Link to="/favorites" className="btn btn-secondary btn-sm">
               Tray ({favorites.length}) →
             </Link>
@@ -190,8 +187,8 @@ export default function HomePage() {
 
           {favorites.length === 0 ? (
             <div className="workspace-empty">
-              <strong>Build your personal tray.</strong> Star any instrument to
-              pin it here for one-tap offline access.
+              <strong>Build your personal tray.</strong> Tap the star on any
+              tool to pin it here for one-tap offline access.
             </div>
           ) : (
             <div className="workspace-chip-list">
@@ -216,13 +213,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Essential Instruments Ledger (01 - 16) */}
+      {/* 3. Essential Tools Index (01 - 16) */}
       <section className="section-block" aria-labelledby="essential-heading">
         <div className="section-head-row">
           <div>
-            <span className="label">Index I — XVI</span>
-            <h2 id="essential-heading" className="section-h2">
-              Essential instruments
+            <span className="comic-stamp comic-stamp-sky">TOP 16 PICKS</span>
+            <h2 id="essential-heading" className="section-h2" style={{ marginTop: "6px" }}>
+              Most reached-for tools
             </h2>
           </div>
           <span className="section-sub">
@@ -242,18 +239,11 @@ export default function HomePage() {
                   onClick={() => recordToolOpen(tool.slug)}
                 >
                   <span className="rank-num tabular">
-                    {String(tool.rank).padStart(2, "0")}
+                    #{String(tool.rank).padStart(2, "0")}
                   </span>
                   <span className="rank-copy">
                     <span className="rank-name">{tool.name}</span>
-                    <span className="rank-cat">
-                      <span
-                        className="mobile-cat-swatch"
-                        style={{ width: "7px", height: "7px" }}
-                        aria-hidden="true"
-                      />
-                      {cat?.name}
-                    </span>
+                    <span className="rank-cat">{cat?.name}</span>
                   </span>
                 </Link>
                 <button
@@ -308,13 +298,13 @@ export default function HomePage() {
       >
         <div className="section-head-row">
           <div>
-            <span className="label">Cabinet Directory</span>
-            <h2 id="chambers-heading" className="section-h2">
-              Explore <span className="tabular">{TOTAL_TOOLS_COUNT}</span> instruments
+            <span className="comic-stamp">12 COMIC CHAMBERS</span>
+            <h2 id="chambers-heading" className="section-h2" style={{ marginTop: "6px" }}>
+              Explore <span className="tabular">{TOTAL_TOOLS_COUNT}</span> tools
             </h2>
           </div>
           <span className="section-sub">
-            Filter by chamber or switch between Showcase and Compact Ledger
+            Filter by chamber or switch between Comic Panels and Compact Ledger
           </span>
         </div>
 
@@ -357,7 +347,7 @@ export default function HomePage() {
               onClick={() => setViewMode("editorial")}
             >
               <LayoutGrid size={13} aria-hidden="true" />
-              Showcase
+              Panels
             </button>
             <button
               type="button"
@@ -413,19 +403,19 @@ export default function HomePage() {
         viewMode={viewMode}
       />
 
-      {/* 7. Architectural Footer */}
+      {/* 7. Studio Footer */}
       <footer className="site-footer">
         <div className="site-footer-top">
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <MirabiliaLogo size={26} />
+            <MirabiliaLogo size={30} />
             <strong>Mirabilia.</strong>
             <span style={{ color: "var(--ink-3)", fontSize: "13.5px" }}>
-              Cabinet of browser-local instruments. Zero uploads.
+              Ink &amp; Halftone Studio · Zero uploads, 100% browser-local.
             </span>
           </div>
           <span className="local-pill">
             <span className="local-dot" aria-hidden="true" />
-            100% Client-Side Execution
+            0 KB Transmitted
           </span>
         </div>
 

@@ -6,16 +6,16 @@ product
 
 ## Users
 
-Creators, developers, designers, researchers, and everyday browser users who need fast image, PDF, data, code, text, design, and media instruments without uploading private files or creating accounts. Context: desktop workstations and mobile quick-tasks where speed, privacy, and tactile clarity matter. Job to be done: drop any file, search by shortcut, or scan specialized chambers to process data locally in seconds.
+Creators, developers, designers, and everyday browser users who need fast image, PDF, data, code, text, design, and media tools without uploading private files or signing up. Context: desktop workstations and mobile quick-tasks where speed, zero-upload privacy, and joyful tactile clarity matter. Job to be done: drop any artifact, search by shortcut, or flip through illustrated comic chambers to run browser-local utilities in seconds.
 
 ## Product Purpose
 
-Mirabilia is a tactile, browser-local instrumentarium organizing client-side utilities across 12 specialized chambers (Images, PDF, Data, Developer, Text, Design, Files, Utilities, Business, Social, Media, and Security). Success looks like unmistakable architectural-workbench craft, effortless scanning across varied structural layouts, instant keyboard and drop-tray discovery, persistent local pins and history, and zero external requests.
+Mirabilia is a cel-shaded cartoon and neo-brutalist comic ("Ink & Halftone Studio") browser-local utility studio organizing 548 client-side tools across 12 chambers (Images, PDF, Data, Developer, Text, Design, Files, Utilities, Business, Social, Media, and Security). Success looks like unmistakable comic-panel craft, Ben-Day halftone depth, thick ink outlines, instant keyboard and drop-tray discovery, persistent local pins and history, and zero network egress.
 
 ## Brand Personality
 
-Architectural, tactile, inventive. Inspired by Renaissance cabinets of curiosities (mirabilia) and precision drafting instruments: warm limestone vellum, deep Prussian iron-gall ink, Signal Vermilion and Acid Brass accents, and mechanical keycap responsiveness.
+Playful, bold, tactile, punchy. Saturday-morning comic zine meets precision browser workbench: warm bristol-board cream surfaces, thick India-ink linework, Ben-Day halftone dot fields, Electric Banana and Poppy Red highlights, and snappy squash-and-stretch press feedback.
 
 ## Anti-references
 
-1:1 clones of generic utility portals. Identical card grids repeated endlessly. Pure black (#000) or pure white (#fff) surfaces, decorative gradient text, gratuitous glassmorphism, and third-party sponsor/ad clutter.
+Generic SaaS identical card grids. Pure black (#000) or pure white (#fff) surfaces, decorative gradient text, blurry glassmorphism, side-stripe accent borders, and third-party ad clutter.

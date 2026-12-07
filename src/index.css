@@ -54,7 +54,8 @@ button {
   cursor: pointer;
 }
 
-input {
+input,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -71,18 +72,18 @@ svg {
 
 /* Focus rings */
 :focus-visible {
-  outline: 2.5px solid var(--ink);
+  outline: 3px solid var(--poppy);
   outline-offset: 2px;
 }
 
 /* Selection */
 ::selection {
-  background: var(--yellow);
-  color: oklch(18.5% 0.012 65);
+  background: var(--banana);
+  color: oklch(17.5% 0.024 260);
 }
 
 /* ==========================================================================
-   Shared Tactile Primitives
+   Cel-Shaded Cartoon & Neo-Brutalist Comic Primitives
    ========================================================================== */
 
 .sr-only {
@@ -106,19 +107,19 @@ svg {
   margin: 0;
   clip: auto;
   z-index: 300;
-  padding: 8px 14px;
+  padding: 10px 16px;
   border-radius: var(--r-sm);
-  border: 2px solid var(--edge);
-  background: var(--yellow);
-  color: oklch(18.5% 0.012 65);
-  font-weight: 800;
+  border: var(--ink-line) solid var(--edge);
+  background: var(--banana);
+  color: oklch(17.5% 0.024 260);
+  font-weight: 900;
   box-shadow: var(--sh-sm);
 }
 
 .label {
   font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -128,55 +129,96 @@ svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 21px;
-  height: 20px;
+  min-width: 22px;
+  height: 21px;
   padding: 0 5px;
   border-radius: var(--r-xs);
-  border: 1.5px solid var(--edge);
+  border: 2px solid var(--edge);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 800;
   line-height: 1;
-  box-shadow: 1.5px 1.5px 0 var(--edge);
-}
-
-.mark {
-  display: inline-block;
-  padding: 0.04em 0.24em;
-  border-radius: var(--r-xs);
-  border: 1.5px solid var(--edge);
-  background: var(--yellow);
-  color: oklch(18.5% 0.012 65);
   box-shadow: 2px 2px 0 var(--edge);
 }
 
-.stripes {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 8px,
-    var(--stripe-color) 8px,
-    var(--stripe-color) 10px
-  );
+/* Ben-Day Halftone Dot Fields */
+.halftone {
+  background-image: radial-gradient(circle, var(--dot-color) 1.3px, transparent 1.45px);
+  background-size: 10px 10px;
 }
 
-.card {
+.halftone-pop {
+  background-image: radial-gradient(circle, var(--dot-pop) 1.5px, transparent 1.65px);
+  background-size: 8px 8px;
+}
+
+/* Tilted Comic Stamp Tag */
+.comic-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-xs);
+  border: 2px solid var(--edge);
+  background: var(--banana);
+  color: oklch(17.5% 0.024 260);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 var(--edge);
+  transform: rotate(-1.6deg);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.comic-stamp-poppy {
+  background: var(--poppy);
+  color: oklch(17.5% 0.024 260);
+}
+
+.comic-stamp-sky {
+  background: var(--sky);
+  color: oklch(17.5% 0.024 260);
+}
+
+/* Comic Speech Bubble Callout */
+.speech-bubble {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: var(--r);
+  border: var(--ink-line) solid var(--edge);
   background: var(--surface);
   color: var(--ink);
-  border: 1.5px solid var(--edge);
-  border-radius: var(--r);
   box-shadow: var(--sh-sm);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
-.card-flat {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1.5px solid var(--edge);
-  border-radius: var(--r);
+.speech-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: 22px;
+  border-width: 11px 10px 0 0;
+  border-style: solid;
+  border-color: var(--edge) transparent transparent transparent;
 }
 
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 24px;
+  border-width: 8px 7px 0 0;
+  border-style: solid;
+  border-color: var(--surface) transparent transparent transparent;
+}
+
+/* Snappy Squash-and-Stretch Press Interaction */
 .press {
   transition:
     transform var(--dur-fast) var(--ease-out),
@@ -184,14 +226,20 @@ svg {
     background-color var(--dur-fast) var(--ease-out);
 }
 
-.press:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: var(--sh);
+@media (hover: hover) {
+  .press:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--sh);
+  }
+
+  .press:hover .comic-stamp {
+    transform: rotate(0deg);
+  }
 }
 
 .press:active {
-  transform: translate(1.5px, 1.5px);
-  box-shadow: none;
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--edge);
 }
 
 .btn {
@@ -202,7 +250,8 @@ svg {
   min-height: 44px;
   padding: 0 16px;
   border-radius: var(--r-sm);
-  border: 1.5px solid var(--edge);
+  border: var(--ink-line) solid var(--edge);
+  font-family: var(--font-display);
   font-size: 14px;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -211,14 +260,20 @@ svg {
 }
 
 .btn-sm {
-  min-height: 36px;
+  min-height: 38px;
   padding: 0 12px;
   font-size: 13px;
 }
 
 .btn-primary {
-  background: var(--yellow);
-  color: oklch(18.5% 0.012 65);
+  background: var(--banana);
+  color: oklch(17.5% 0.024 260);
+  box-shadow: var(--sh-sm);
+}
+
+.btn-poppy {
+  background: var(--poppy);
+  color: oklch(17.5% 0.024 260);
   box-shadow: var(--sh-sm);
 }
 
@@ -232,9 +287,9 @@ svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid var(--edge);
-  background: var(--cat, var(--yellow));
-  color: oklch(18.5% 0.012 65);
+  border: 2px solid var(--edge);
+  background: var(--cat, var(--banana));
+  color: oklch(17.5% 0.024 260);
   flex-shrink: 0;
 }
 
@@ -254,7 +309,8 @@ svg {
   }
 
   .press:hover,
-  .press:active {
-    transform: none;
+  .press:active,
+  .comic-stamp {
+    transform: none !important;
   }
 }

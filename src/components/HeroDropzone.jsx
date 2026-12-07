@@ -8,7 +8,7 @@ import {
   ArrowRight,
   FileCheck2,
   X,
-  Compass,
+  Sparkles,
 } from "lucide-react";
 import {
   CATEGORIES,
@@ -18,6 +18,7 @@ import {
   detectInputPayload,
 } from "../data/toolsCatalog";
 import { useWorkspace } from "../hooks/useMirabiliaWorkspace";
+import { ComicStarburstSeal } from "./CategoryIcon";
 
 export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
   const { setCommandOpen, setDroppedPayload, recordToolOpen, commandOpen } =
@@ -102,7 +103,7 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
         }
       }
     } catch {
-      // Fallback to inline paste textarea
+      // Fallback to inline paste box
     }
     setPasteMode((prev) => !prev);
   };
@@ -114,43 +115,47 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
 
   return (
     <section className="hero-bench" aria-labelledby="hero-heading">
-      {/* Left Architectural Stage */}
-      <div className="hero-stage-left">
+      {/* Left Comic Splash Panel */}
+      <div className="comic-splash-panel halftone">
         <div className="hero-eyebrow-row">
-          <span className="hero-vermilion-tag">
-            <Compass size={12} aria-hidden="true" />
-            MIRABILIA // BROWSER INSTRUMENTARIUM
+          <span className="comic-stamp comic-stamp-poppy">
+            <Sparkles size={12} aria-hidden="true" />
+            ISSUE #01 · MIRABILIA STUDIO
           </span>
-          <span className="hero-pill">
+          <span className="local-pill">
             <span className="local-dot" aria-hidden="true" />
-            100% Client-Side RAM
+            100% Browser-Local
           </span>
         </div>
 
-        <h1 id="hero-heading" className="hero-title">
-          Precision instruments.{" "}
-          <span className="hero-highlight">Zero bytes leave your machine.</span>
-        </h1>
+        <div className="hero-headline-stage">
+          <h1 id="hero-heading" className="hero-title">
+            Pocket-sized{" "}
+            <span className="hero-comic-mark">super-tools.</span> Zero cloud
+            uploads.
+          </h1>
+          <ComicStarburstSeal />
+        </div>
 
         <p className="hero-lead">
-          A tactile cabinet of <span className="tabular">{TOTAL_TOOLS_COUNT}</span>{" "}
-          browser-local utilities across{" "}
-          <span className="tabular">{CATEGORIES.length}</span> specialized
-          chambers. Edit images, inspect PDFs, clean CSV &amp; JSON, test regex,
-          generate keys, and convert media directly in browser memory.
+          Welcome to <strong>Mirabilia</strong>: a cel-shaded studio of{" "}
+          <span className="tabular">{TOTAL_TOOLS_COUNT}</span> browser-local
+          utilities across <span className="tabular">{CATEGORIES.length}</span>{" "}
+          chambers. Edit photos, merge PDFs, clean CSV &amp; JSON, test regex,
+          generate keys, and convert media right in your tab.
         </p>
 
-        {/* Inline Live Filter Bar */}
+        {/* Comic Caption Live Filter */}
         <div className="hero-inline-search">
-          <Search size={17} className="cmd-input-icon" aria-hidden="true" />
+          <Search size={18} className="cmd-input-icon" aria-hidden="true" />
           <label htmlFor="mirabilia-inline-filter" className="sr-only">
-            Filter instruments by name, format, or task
+            Filter tools by name, format, or action
           </label>
           <input
             id="mirabilia-inline-filter"
             type="text"
             className="hero-inline-input"
-            placeholder="Filter instruments live (e.g. JSON, EXIF, PDF, OKLCH, UUID)..."
+            placeholder="Find a tool fast (JSON, EXIF, PDF, OKLCH, UUID)..."
             value={inlineQuery}
             onChange={(e) => onInlineQueryChange(e.target.value)}
           />
@@ -167,7 +172,7 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
               type="button"
               className="hero-kbd-trigger"
               onClick={() => setCommandOpen(true)}
-              aria-label="Open full command palette"
+              aria-label="Open Command-K palette"
             >
               <kbd className="kbd">⌘</kbd>
               <kbd className="kbd">K</kbd>
@@ -175,26 +180,26 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
           )}
         </div>
 
-        {/* 3-Cell Architectural Telemetry Ledger */}
+        {/* 3-Panel Color-Blocked Comic Stats */}
         <dl className="hero-telemetry-grid">
-          <div className="telemetry-cell">
-            <dt className="telemetry-label">Instruments</dt>
+          <div className="telemetry-cell is-banana">
+            <dt className="telemetry-label">Total Tools</dt>
             <dd className="telemetry-value tabular">{TOTAL_TOOLS_COUNT}</dd>
           </div>
-          <div className="telemetry-cell">
+          <div className="telemetry-cell is-sky">
             <dt className="telemetry-label">Chambers</dt>
             <dd className="telemetry-value tabular">{CATEGORIES.length}</dd>
           </div>
-          <div className="telemetry-cell">
-            <dt className="telemetry-label">Network Egress</dt>
+          <div className="telemetry-cell is-mint">
+            <dt className="telemetry-label">Uploaded</dt>
             <dd className="telemetry-value tabular">0 KB</dd>
           </div>
         </dl>
       </div>
 
-      {/* Right Specimen Drop-Tray */}
+      {/* Right Comic Drop-Tray Panel */}
       <div
-        className={`specimen-tray ${isDragging ? "is-dragging" : ""}`}
+        className={`comic-drop-panel ${isDragging ? "is-dragging" : ""}`}
         onDragOver={(e) => {
           e.preventDefault();
           setIsDragging(true);
@@ -208,19 +213,20 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
         }}
       >
         <div className="specimen-tray-tab">
-          <span className="label">Specimen Tray · Auto-Detect</span>
-          <span className="dropzone-privacy-badge">
+          <span className="comic-stamp comic-stamp-sky">DROP PANEL</span>
+          <span className="local-pill">
             <ShieldCheck size={13} aria-hidden="true" />
-            Local RAM only
+            RAM Only
           </span>
         </div>
 
-        <div className="specimen-tray-well">
-          <h2 className="dropzone-heading">Drop or paste any artifact</h2>
-          <p className="dropzone-sub">
-            Mirabilia inspects file signatures locally and routes you to the
-            matching instrument.
-          </p>
+        <div className="speech-bubble">
+          Drop or paste any file below, and I&apos;ll sniff its bytes locally
+          and open the right tool!
+        </div>
+
+        <div className="specimen-tray-well halftone-pop">
+          <h2 className="dropzone-heading">Drop anything here!</h2>
 
           <div className="dropzone-format-chips" aria-label="Supported artifact types">
             {DROP_FILE_TYPES.map((ft) => (
@@ -245,16 +251,16 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
             />
             <button
               type="button"
-              className="btn btn-vermilion press"
+              className="btn btn-poppy press"
               onClick={() => fileInputRef.current?.click()}
             >
               <Upload size={16} aria-hidden="true" />
-              Select artifact
+              Choose file
             </button>
 
             <button
               type="button"
-              className="btn btn-secondary press"
+              className="btn btn-primary press"
               onClick={handlePasteButton}
             >
               <ClipboardPaste size={16} aria-hidden="true" />
@@ -289,7 +295,7 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
                   className="btn btn-primary btn-sm"
                   onClick={() => processPastedText(pasteDraft)}
                 >
-                  Identify format
+                  Detect format
                 </button>
               </div>
             </div>
@@ -300,7 +306,7 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
               <div className="dropzone-result-head">
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
                   <FileCheck2 size={16} aria-hidden="true" />
-                  <strong>Detected {detection.detectedType}:</strong>{" "}
+                  <strong>Sniffed {detection.detectedType}:</strong>{" "}
                   <span className="dropzone-result-name">{detection.summary}</span>
                 </span>
                 <button
@@ -327,7 +333,7 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
                       className="drop-rec-btn press"
                       onClick={() => openRecommendedTool(slug)}
                     >
-                      Launch {t.name}
+                      Open {t.name}
                       <ArrowRight size={13} aria-hidden="true" />
                     </button>
                   );

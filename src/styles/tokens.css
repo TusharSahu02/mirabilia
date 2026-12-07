@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mirabilia Design Tokens — Tactile Browser Instrumentarium (OKLCH)
+   Mirabilia Design Tokens — Ink & Halftone Studio (Cel-Shaded Comic OKLCH)
    ========================================================================== */
 
 :root {
@@ -21,24 +21,27 @@
   --space-16: 64px;
   --space-20: 80px;
 
-  /* Radii */
+  /* Radii — Crisp comic-panel corners */
   --r-xs: 4px;
-  --r-sm: 7px;
-  --r: 11px;
+  --r-sm: 8px;
+  --r: 12px;
   --r-lg: 16px;
   --r-xl: 20px;
   --r-full: 9999px;
 
-  /* Layout Dimensions */
-  --sidebar-width: 272px;
-  --sidebar-collapsed: 74px;
-  --header-height: 62px;
-  --mobile-nav-height: 66px;
+  /* Ink Linework */
+  --ink-line: 2.5px;
 
-  /* Motion */
+  /* Layout Dimensions */
+  --sidebar-width: 274px;
+  --sidebar-collapsed: 76px;
+  --header-height: 64px;
+  --mobile-nav-height: 68px;
+
+  /* Motion — Snappy exponential ease-out (zero bounce) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 150ms;
-  --dur: 220ms;
+  --dur-fast: 140ms;
+  --dur: 210ms;
 
   /* Semantic Z-index Scale */
   --z-sticky: 20;
@@ -47,125 +50,123 @@
   --z-backdrop: 90;
   --z-modal: 100;
 
-  /* Signature Mirabilia Accents */
-  --brass: oklch(90% 0.18 112);
-  --brass-soft: oklch(95% 0.06 112);
-  --vermilion: oklch(64% 0.21 28);
-  --vermilion-soft: oklch(93% 0.05 28);
-  --verdi: oklch(84% 0.14 166);
-  --verdi-soft: oklch(94% 0.05 166);
-
-  /* 12 Chamber Accent Tokens */
-  --yellow: oklch(90% 0.18 112);
-  --mint: oklch(85% 0.13 164);
-  --cyan: oklch(83% 0.12 222);
-  --coral: oklch(72% 0.18 26);
-  --cobalt: oklch(66% 0.18 264);
-  --lime: oklch(90% 0.18 118);
-  --orchid: oklch(80% 0.14 342);
-  --apricot: oklch(82% 0.15 66);
-  --iris: oklch(76% 0.14 292);
-  --teal: oklch(80% 0.12 186);
-  --gold: oklch(85% 0.14 82);
-  --rose: oklch(78% 0.15 12);
+  /* Comic Primaries (OKLCH) */
+  --banana: oklch(91% 0.19 96);
+  --banana-soft: oklch(95.5% 0.07 96);
+  --poppy: oklch(65% 0.22 25);
+  --poppy-soft: oklch(93% 0.06 25);
+  --sky: oklch(84% 0.14 222);
+  --sky-soft: oklch(94% 0.05 222);
+  --mint: oklch(86% 0.14 162);
+  --mint-soft: oklch(94.5% 0.05 162);
+  --pink: oklch(81% 0.16 346);
+  --tangerine: oklch(81% 0.17 58);
+  --lime: oklch(90% 0.19 124);
+  --cobalt: oklch(72% 0.17 264);
+  --iris: oklch(78% 0.15 294);
+  --teal: oklch(81% 0.13 186);
+  --gold: oklch(86% 0.15 84);
+  --rose: oklch(79% 0.16 14);
 }
 
-/* Light Theme — Warm Limestone Vellum & Prussian Iron-Gall Ink */
+/* Light Theme — Sunday Comic Bristol Board & India Ink */
 [data-theme="light"] {
-  --paper: oklch(94.8% 0.013 95);
-  --paper-2: oklch(90.6% 0.017 92);
-  --surface: oklch(98.4% 0.007 95);
-  --surface-2: oklch(93.6% 0.014 94);
-  --hover: oklch(91.8% 0.018 93);
+  --paper: oklch(96.4% 0.015 90);
+  --paper-2: oklch(91.5% 0.024 88);
+  --surface: oklch(99.1% 0.006 90);
+  --surface-2: oklch(94.4% 0.018 89);
+  --hover: oklch(92.4% 0.022 89);
 
-  --ink: oklch(18% 0.020 255);
-  --ink-2: oklch(33% 0.018 255);
-  --ink-3: oklch(45% 0.016 255);
-  --ink-4: oklch(57% 0.014 255);
+  --ink: oklch(17.5% 0.024 260);
+  --ink-2: oklch(32% 0.020 260);
+  --ink-3: oklch(44% 0.018 260);
+  --ink-4: oklch(56% 0.015 260);
 
-  --edge: oklch(20.5% 0.024 255);
-  --edge-soft: oklch(80% 0.018 92);
-  --line-soft: oklch(87% 0.015 94);
+  --edge: oklch(17.5% 0.024 260);
+  --edge-soft: oklch(78% 0.020 88);
+  --line-soft: oklch(86% 0.018 89);
 
-  --sh-sm: 2px 2px 0 var(--edge);
-  --sh: 4px 4px 0 var(--edge);
-  --sh-lg: 7px 7px 0 var(--edge);
+  --sh-sm: 3px 3px 0 var(--edge);
+  --sh: 5px 5px 0 var(--edge);
+  --sh-lg: 8px 8px 0 var(--edge);
 
-  --stripe-color: oklch(20.5% 0.024 255 / 0.055);
-  --backdrop: oklch(16% 0.022 255 / 0.52);
+  --dot-color: oklch(17.5% 0.024 260 / 0.11);
+  --dot-pop: oklch(17.5% 0.024 260 / 0.16);
+  --backdrop: oklch(15% 0.022 260 / 0.56);
 }
 
-/* Dark Theme — Deep Prussian Observatory Slate */
+/* Dark Theme — Late-Night Inking Studio */
 [data-theme="dark"] {
-  --paper: oklch(15.2% 0.018 255);
-  --paper-2: oklch(12.6% 0.016 255);
-  --surface: oklch(19.6% 0.021 255);
-  --surface-2: oklch(24% 0.022 255);
-  --hover: oklch(26.2% 0.024 255);
+  --paper: oklch(15.5% 0.020 262);
+  --paper-2: oklch(12.8% 0.018 262);
+  --surface: oklch(20.5% 0.024 260);
+  --surface-2: oklch(25% 0.025 260);
+  --hover: oklch(27.5% 0.027 260);
 
-  --ink: oklch(93.8% 0.010 92);
-  --ink-2: oklch(80.5% 0.012 92);
-  --ink-3: oklch(68% 0.012 92);
-  --ink-4: oklch(55% 0.011 92);
+  --ink: oklch(94.5% 0.012 90);
+  --ink-2: oklch(82% 0.014 90);
+  --ink-3: oklch(69% 0.014 90);
+  --ink-4: oklch(56% 0.012 90);
 
-  --edge: oklch(43% 0.022 252);
-  --edge-soft: oklch(30% 0.018 254);
-  --line-soft: oklch(25.5% 0.018 254);
+  --edge: oklch(54% 0.028 256);
+  --edge-soft: oklch(32% 0.020 260);
+  --line-soft: oklch(27% 0.020 260);
 
-  --sh-sm: 2px 2px 0 oklch(8% 0.014 255);
-  --sh: 4px 4px 0 oklch(8% 0.014 255);
-  --sh-lg: 7px 7px 0 oklch(8% 0.014 255);
+  --sh-sm: 3px 3px 0 oklch(7% 0.014 260);
+  --sh: 5px 5px 0 oklch(7% 0.014 260);
+  --sh-lg: 8px 8px 0 oklch(7% 0.014 260);
 
-  --stripe-color: oklch(93.8% 0.010 92 / 0.05);
-  --backdrop: oklch(7% 0.012 255 / 0.72);
+  --dot-color: oklch(94.5% 0.012 90 / 0.09);
+  --dot-pop: oklch(91% 0.19 96 / 0.16);
+  --backdrop: oklch(7% 0.014 260 / 0.74);
 }
 
-/* Category Accent Scopes */
+/* 12 Chamber Comic Color Scopes */
 [data-cat="images"] {
-  --cat: var(--brass);
-  --cat-soft: color-mix(in srgb, var(--brass) 24%, var(--surface));
+  --cat: var(--banana);
+  --cat-soft: color-mix(in srgb, var(--banana) 28%, var(--surface));
 }
 [data-cat="pdf"] {
-  --cat: var(--coral);
-  --cat-soft: color-mix(in srgb, var(--coral) 18%, var(--surface));
+  --cat: var(--poppy);
+  --cat-soft: color-mix(in srgb, var(--poppy) 20%, var(--surface));
 }
 [data-cat="data"] {
   --cat: var(--mint);
-  --cat-soft: color-mix(in srgb, var(--mint) 22%, var(--surface));
+  --cat-soft: color-mix(in srgb, var(--mint) 26%, var(--surface));
 }
 [data-cat="developer"] {
-  --cat: var(--cobalt);
-  --cat-soft: color-mix(in srgb, var(--cobalt) 17%, var(--surface));
+  --cat: var(--sky);
+  --cat-soft: color-mix(in srgb, var(--sky) 25%, var(--surface));
 }
 [data-cat="text"] {
-  --cat: var(--apricot);
-  --cat-soft: color-mix(in srgb, var(--apricot) 22%, var(--surface));
+  --cat: var(--tangerine);
+  --cat-soft: color-mix(in srgb, var(--tangerine) 24%, var(--surface));
 }
 [data-cat="design"] {
-  --cat: var(--orchid);
-  --cat-soft: color-mix(in srgb, var(--orchid) 20%, var(--surface));
+  --cat: var(--pink);
+  --cat-soft: color-mix(in srgb, var(--pink) 24%, var(--surface));
 }
 [data-cat="files"] {
   --cat: var(--lime);
-  --cat-soft: color-mix(in srgb, var(--lime) 22%, var(--surface));
+  --cat-soft: color-mix(in srgb, var(--lime) 26%, var(--surface));
 }
 [data-cat="utilities"] {
-  --cat: var(--cyan);
-  --cat-soft: color-mix(in srgb, var(--cyan) 22%, var(--surface));
+  --cat: var(--cobalt);
+  --cat-soft: color-mix(in srgb, var(--cobalt) 20%, var(--surface));
 }
 [data-cat="security"] {
   --cat: var(--teal);
-  --cat-soft: color-mix(in srgb, var(--teal) 20%, var(--surface));
+  --cat-soft: color-mix(in srgb, var(--teal) 24%, var(--surface));
 }
 [data-cat="media"] {
   --cat: var(--iris);
-  --cat-soft: color-mix(in srgb, var(--iris) 20%, var(--surface));
+  --cat-soft: color-mix(in srgb, var(--iris) 22%, var(--surface));
 }
 [data-cat="business"] {
   --cat: var(--gold);
-  --cat-soft: color-mix(in srgb, var(--gold) 22%, var(--surface));
+  --cat-soft: color-mix(in srgb, var(--gold) 26%, var(--surface));
 }
 [data-cat="social"] {
   --cat: var(--rose);
-  --cat-soft: color-mix(in srgb, var(--rose) 20%, var(--surface));
+  --cat-soft: color-mix(in srgb, var(--rose) 22%, var(--surface));
 }

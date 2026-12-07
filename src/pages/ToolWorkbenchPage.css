@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Browser-Local Interactive Tool Workbench
+   Browser-Local Interactive Tool Workbench — Ink & Halftone Studio
    ========================================================================== */
 
 .workbench-header {
   background: var(--surface);
-  border: 1.5px solid var(--edge);
+  border: var(--ink-line) solid var(--edge);
   border-radius: var(--r-lg);
   box-shadow: var(--sh);
   padding: 18px 16px;
@@ -37,7 +37,7 @@
 
 .workbench-stage {
   background: var(--surface);
-  border: 1.5px solid var(--edge);
+  border: var(--ink-line) solid var(--edge);
   border-radius: var(--r-lg);
   box-shadow: var(--sh);
   padding: 18px 16px;
@@ -59,7 +59,7 @@
   justify-content: space-between;
   gap: 10px;
   padding-bottom: 12px;
-  border-bottom: 1.5px solid var(--line-soft);
+  border-bottom: 2px solid var(--edge);
 }
 
 .wb-btn-group {
@@ -104,7 +104,7 @@
   width: 100%;
   padding: 12px;
   border-radius: var(--r-sm);
-  border: 1.5px solid var(--edge);
+  border: 2px solid var(--edge);
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-mono);
@@ -121,7 +121,7 @@
   min-height: 220px;
   padding: 12px;
   border-radius: var(--r-sm);
-  border: 1.5px solid var(--edge);
+  border: 2px solid var(--edge);
   background: var(--paper);
   font-family: var(--font-mono);
   font-size: 13px;
@@ -134,11 +134,11 @@
 .wb-status-bar {
   padding: 10px 12px;
   border-radius: var(--r-sm);
-  border: 1.5px solid var(--edge);
-  background: var(--paper);
+  border: 2px solid var(--edge);
+  background: var(--mint-soft);
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -147,7 +147,7 @@
 }
 
 .wb-status-error {
-  background: color-mix(in srgb, var(--coral) 20%, var(--surface));
+  background: var(--poppy-soft);
 }
 
 .wb-metrics-row {
@@ -165,37 +165,39 @@
 .wb-metric-cell {
   padding: 12px;
   border-radius: var(--r-sm);
-  border: 1.5px solid var(--edge);
+  border: 2px solid var(--edge);
   background: var(--paper);
+  box-shadow: 2px 2px 0 var(--edge);
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
 
 .wb-metric-val {
-  font-size: 20px;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
   font-variant-numeric: tabular-nums;
 }
 
 .wb-metric-key {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
 .wb-match-highlight mark {
-  background: var(--yellow);
-  color: oklch(18.5% 0.012 65);
+  background: var(--banana);
+  color: oklch(17.5% 0.024 260);
   padding: 1px 4px;
   border-radius: 3px;
-  border: 1px solid var(--edge);
+  border: 1.5px solid var(--edge);
 }
 
 .wb-drop-area {
-  border: 1.5px dashed var(--edge);
+  border: var(--ink-line) dashed var(--edge);
   border-radius: var(--r);
   background: var(--paper);
   padding: 20px;

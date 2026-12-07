@@ -38,7 +38,7 @@ export default function CategoryPage() {
 
   return (
     <div className="home-stack" data-cat={category.id}>
-      <section className="cat-section-tinted">
+      <section className="cat-section-tinted halftone">
         <div
           style={{
             display: "flex",
@@ -117,8 +117,8 @@ export default function CategoryPage() {
               return (
                 <article key={tool.slug} className="feat-card press">
                   <div className="feat-card-top">
-                    <span className="feat-badge">
-                      <span className="feat-badge-dot" aria-hidden="true" />
+                    <span className="comic-stamp">
+                      
                       {tool.badge || category.name}
                     </span>
                     <button

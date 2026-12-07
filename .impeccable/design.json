@@ -1,57 +1,36 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T17:27:00Z",
-  "title": "Design System: Mirabilia",
+  "generatedAt": "2026-12-07T17:45:00Z",
+  "title": "Design System: Mirabilia — Ink & Halftone Studio",
   "extensions": {
     "colorMeta": {
       "paper-ground": {
         "role": "neutral",
-        "displayName": "Warm Limestone Vellum",
-        "canonical": "oklch(94.8% 0.013 95)",
-        "tonalRamp": ["#181d27", "#3a4150", "#596070", "#7c8392", "#a5ab9c", "#cfc9b8", "#e6e1d3", "#f3f0e6"]
+        "displayName": "Bristol Comic Board",
+        "canonical": "oklch(96.4% 0.015 90)",
+        "tonalRamp": ["#161a24", "#363c4d", "#535a6e", "#767e92", "#a5ab9c", "#d4ccb8", "#eae3d2", "#f5f1e6"]
       },
-      "accent-vermilion": {
+      "accent-banana": {
         "role": "primary",
-        "displayName": "Signal Vermilion",
-        "canonical": "oklch(64% 0.21 28)",
-        "tonalRamp": ["#3d1007", "#691d0d", "#992b14", "#c73a1d", "#e84c2b", "#f3765b", "#f9a795", "#fde2dc"]
+        "displayName": "Electric Banana",
+        "canonical": "oklch(91% 0.19 96)",
+        "tonalRamp": ["#3b3000", "#665400", "#997e00", "#cca800", "#f5cb14", "#ffe14d", "#ffea80", "#fff5c2"]
       },
-      "accent-brass": {
+      "accent-poppy": {
         "role": "secondary",
-        "displayName": "Acid Brass",
-        "canonical": "oklch(90% 0.18 112)",
-        "tonalRamp": ["#2d3604", "#506108", "#768f0e", "#9ec015", "#c5e628", "#d9f24f", "#e8f888", "#f6fcd2"]
+        "displayName": "Poppy Ink Red",
+        "canonical": "oklch(65% 0.22 25)",
+        "tonalRamp": ["#3d0d06", "#6b170b", "#9e2311", "#cf321b", "#ff5c47", "#ff8272", "#ffaca1", "#ffd9d4"]
       }
     },
-    "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero and chamber titles." },
-      "headline": { "displayName": "Section Headline", "purpose": "Chamber section headers." },
-      "body": { "displayName": "Body", "purpose": "Descriptions and UI copy." },
-      "mono": { "displayName": "Technical Mono", "purpose": "Counts, ranked indices, keycaps, and format tags." }
-    },
     "shadows": [
-      { "name": "sh-sm", "value": "2px 2px 0 var(--edge)", "purpose": "Buttons, keycaps, compact tiles." },
-      { "name": "sh", "value": "4px 4px 0 var(--edge)", "purpose": "Featured cards and elevated panels." },
-      { "name": "sh-lg", "value": "7px 7px 0 var(--edge)", "purpose": "Command palette and preview drawer." }
-    ],
-    "motion": [
-      { "name": "ease-out-quint", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Mechanical press and panel reveal transitions." }
-    ],
-    "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" },
-      { "name": "xl", "value": "1280px" }
+      { "name": "sh-sm", "value": "3px 3px 0 var(--edge)", "purpose": "Buttons, keycaps, comic stamps, compact rows." },
+      { "name": "sh", "value": "5px 5px 0 var(--edge)", "purpose": "Comic panels, drop-tray, featured cards." },
+      { "name": "sh-lg", "value": "8px 8px 0 var(--edge)", "purpose": "Command palette and mobile chamber drawer." }
     ]
   },
   "narrative": {
-    "northStar": "The Tactile Browser Instrumentarium",
-    "overview": "Mirabilia pairs warm limestone vellum surfaces with deep Prussian iron-gall ink borders, tabular monospace ledger indices, and Signal Vermilion + Acid Brass mechanical accents. Every instrument card, keycap shortcut, and specimen drop-tray behaves like a precision drafting tool arranged on an architect's workbench.",
-    "keyCharacteristics": [
-      "Warm OKLCH-tinted limestone vellum ground paired with Prussian ink borders and observatory slate dark mode.",
-      "Full palette of 12 chamber accents used strictly for chamber badges, mini-diagrams, and section markers.",
-      "Mechanical press micro-interactions with exponential ease-out timing.",
-      "Alternating section topologies plus Showcase and Ledger density switching."
-    ]
+    "northStar": "Ink & Halftone Studio",
+    "overview": "Cel-shaded cartoon and neo-brutalist comic browser-local studio with 2.5px India-ink outlines, Ben-Day halftone dot matrices, tilted stamp badges, and snappy squash-and-stretch press interactions."
   }
 }

@@ -14,14 +14,7 @@ Mirabilia is a browser-local utility studio offering **100 tools across 12 categ
 - **Command Search (`Cmd/Ctrl + K` or `/`)** with instant filtering, pinned tools, and recent history stored locally in your browser (`localStorage`)
 - **Self-hosted assets & icons** (`Rye`, `Alfa Slab One`, `Teko`, `Hanken Grotesk`, and `JetBrains Mono` in `public/fonts/`, plus `public/logo.png`, `public/favicon.ico`, and `public/site.webmanifest`)
 
-## Future Tools
 
-Additional browser-local utilities planned as dedicated workbenches expand beyond the current 100-tool catalog:
-
-- **Full PDF & Media Processing** — Client-side PDF page merging/splitting/signing, audio waveform trimming, video frame extraction, and GIF creation
-- **Spreadsheet & Data Pipelines** — Larger CSV/JSON transformations, visual chart exports, and schema validation
-- **Developer & Security Workflows** — Deeper diff views, JWT signature checks, regex explainers, and secret/key helpers
-- **Dedicated Single-Purpose Workbenches** — Individual interactive runners for every catalog tool tracked in `TOOLS_TODO.md`
 
 ## All 100 Tools by Category
 
@@ -162,3 +155,11 @@ Additional browser-local utilities planned as dedicated workbenches expand beyon
 - **Token Inspector** (`token-inspector`) — Check a JWT's claims and expiry before using it
 
 
+## Future Tools
+
+Additional browser-local utilities planned as dedicated workbenches expand beyond the current 100-tool catalog:
+
+- **Full PDF & Media Processing** — Client-side PDF page merging/splitting/signing, audio waveform trimming, video frame extraction, and GIF creation
+- **Spreadsheet & Data Pipelines** — Larger CSV/JSON transformations, visual chart exports, and schema validation
+- **Developer & Security Workflows** — Deeper diff views, JWT signature checks, regex explainers, and secret/key helpers
+- **Dedicated Single-Purpose Workbenches** — Individual interactive runners for every catalog tool tracked in `TOOLS_TODO.md`

@@ -8,25 +8,64 @@
         "role": "neutral",
         "displayName": "Bristol Comic Board",
         "canonical": "oklch(96.4% 0.015 90)",
-        "tonalRamp": ["#161a24", "#363c4d", "#535a6e", "#767e92", "#a5ab9c", "#d4ccb8", "#eae3d2", "#f5f1e6"]
+        "tonalRamp": [
+          "#161a24",
+          "#363c4d",
+          "#535a6e",
+          "#767e92",
+          "#a5ab9c",
+          "#d4ccb8",
+          "#eae3d2",
+          "#f5f1e6"
+        ]
       },
       "accent-banana": {
         "role": "primary",
         "displayName": "Electric Banana",
         "canonical": "oklch(91% 0.19 96)",
-        "tonalRamp": ["#3b3000", "#665400", "#997e00", "#cca800", "#f5cb14", "#ffe14d", "#ffea80", "#fff5c2"]
+        "tonalRamp": [
+          "#3b3000",
+          "#665400",
+          "#997e00",
+          "#cca800",
+          "#f5cb14",
+          "#ffe14d",
+          "#ffea80",
+          "#fff5c2"
+        ]
       },
       "accent-poppy": {
         "role": "secondary",
         "displayName": "Poppy Ink Red",
         "canonical": "oklch(65% 0.22 25)",
-        "tonalRamp": ["#3d0d06", "#6b170b", "#9e2311", "#cf321b", "#ff5c47", "#ff8272", "#ffaca1", "#ffd9d4"]
+        "tonalRamp": [
+          "#3d0d06",
+          "#6b170b",
+          "#9e2311",
+          "#cf321b",
+          "#ff5c47",
+          "#ff8272",
+          "#ffaca1",
+          "#ffd9d4"
+        ]
       }
     },
     "shadows": [
-      { "name": "sh-sm", "value": "3px 3px 0 var(--edge)", "purpose": "Buttons, keycaps, comic stamps, compact rows." },
-      { "name": "sh", "value": "5px 5px 0 var(--edge)", "purpose": "Comic panels, drop-tray, featured cards." },
-      { "name": "sh-lg", "value": "8px 8px 0 var(--edge)", "purpose": "Command palette and mobile chamber drawer." }
+      {
+        "name": "sh-sm",
+        "value": "3px 3px 0 var(--edge)",
+        "purpose": "Buttons, keycaps, comic stamps, compact rows."
+      },
+      {
+        "name": "sh",
+        "value": "5px 5px 0 var(--edge)",
+        "purpose": "Comic panels, drop-tray, featured cards."
+      },
+      {
+        "name": "sh-lg",
+        "value": "8px 8px 0 var(--edge)",
+        "purpose": "Command palette and mobile chamber drawer."
+      }
     ]
   },
   "narrative": {

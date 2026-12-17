@@ -39,7 +39,11 @@ function CopyButton({ text, label = "Copy" }) {
       className="btn btn-secondary btn-sm press"
       onClick={handleCopy}
     >
-      {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+      {copied ? (
+        <Check size={14} aria-hidden="true" />
+      ) : (
+        <Copy size={14} aria-hidden="true" />
+      )}
       {copied ? "Copied" : label}
     </button>
   );
@@ -49,7 +53,7 @@ function CopyButton({ text, label = "Copy" }) {
 function JsonFormatterRunner({ initialText }) {
   const [raw, setRaw] = useState(
     initialText ||
-      '{\n  "product": "Mirabilia",\n  "mode": "browser-local",\n  "uploads": 0,\n  "categories": ["Images", "PDF", "Data", "Developer"]\n}'
+      '{\n  "product": "Mirabilia",\n  "mode": "browser-local",\n  "uploads": 0,\n  "categories": ["Images", "PDF", "Data", "Developer"]\n}',
   );
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
@@ -74,7 +78,8 @@ function JsonFormatterRunner({ initialText }) {
       const formatted = JSON.stringify(target, null, indent);
       setOutput(formatted);
       setError("");
-      const keyCount = JSON.stringify(parsed).match(/"[^"]+"\s*:/g)?.length || 0;
+      const keyCount =
+        JSON.stringify(parsed).match(/"[^"]+"\s*:/g)?.length || 0;
       setStats({ keys: keyCount, bytes: new Blob([formatted]).size });
     } catch (err) {
       setError(err.message);
@@ -133,14 +138,22 @@ function JsonFormatterRunner({ initialText }) {
         <div className="wb-field">
           <span className="wb-label">
             <span>Formatted Result</span>
-            <span className="tabular">{stats.keys} keys · {formatBytes(stats.bytes)}</span>
+            <span className="tabular">
+              {stats.keys} keys · {formatBytes(stats.bytes)}
+            </span>
           </span>
-          <pre className="wb-output-box">{error ? `Syntax error: ${error}` : output}</pre>
+          <pre className="wb-output-box">
+            {error ? `Syntax error: ${error}` : output}
+          </pre>
         </div>
       </div>
 
       <div className={`wb-status-bar ${error ? "wb-status-error" : ""}`}>
-        <span>{error ? `Invalid JSON: ${error}` : "Valid JSON · Parsed locally in RAM"}</span>
+        <span>
+          {error
+            ? `Invalid JSON: ${error}`
+            : "Valid JSON · Parsed locally in RAM"}
+        </span>
         <span className="tabular">0 bytes sent to network</span>
       </div>
     </>
@@ -152,7 +165,7 @@ function RegexTesterRunner() {
   const [pattern, setPattern] = useState("\\d{4}-\\d{2}");
   const [flags, setFlags] = useState("g");
   const [sample, setSample] = useState(
-    "Release schedules: 2026-03, 2026-04, and archive 2025-12."
+    "Release schedules: 2026-03, 2026-04, and archive 2025-12.",
   );
 
   const evaluation = useMemo(() => {
@@ -180,7 +193,11 @@ function RegexTesterRunner() {
       }
       return { error: null, matches, parts };
     } catch (err) {
-      return { error: err.message, matches: [], parts: [{ text: sample, hit: false }] };
+      return {
+        error: err.message,
+        matches: [],
+        parts: [{ text: sample, hit: false }],
+      };
     }
   }, [pattern, flags, sample]);
 
@@ -232,15 +249,24 @@ function RegexTesterRunner() {
             <span>Highlighted Matches</span>
             <span className="tabular">{evaluation.matches.length} matches</span>
           </span>
-          <div className="wb-output-box wb-match-highlight" style={{ minHeight: "140px" }}>
+          <div
+            className="wb-output-box wb-match-highlight"
+            style={{ minHeight: "140px" }}
+          >
             {evaluation.parts.map((p, idx) =>
-              p.hit ? <mark key={idx}>{p.text}</mark> : <span key={idx}>{p.text}</span>
+              p.hit ? (
+                <mark key={idx}>{p.text}</mark>
+              ) : (
+                <span key={idx}>{p.text}</span>
+              ),
             )}
           </div>
         </div>
       </div>
 
-      <div className={`wb-status-bar ${evaluation.error ? "wb-status-error" : ""}`}>
+      <div
+        className={`wb-status-bar ${evaluation.error ? "wb-status-error" : ""}`}
+      >
         <span>
           {evaluation.error
             ? `Regex error: ${evaluation.error}`
@@ -255,7 +281,7 @@ function RegexTesterRunner() {
 function TextWorkbenchRunner({ initialText }) {
   const [text, setText] = useState(
     initialText ||
-      "Mirabilia processes every file right inside your browser.\nContact support@mirabilia.site or call 555-019-2834 for examples."
+      "Mirabilia processes every file right inside your browser.\nContact support@mirabilia.site or call 555-019-2834 for examples.",
   );
 
   const metrics = useMemo(() => {
@@ -373,7 +399,9 @@ function CodecWorkbenchRunner() {
       } else if (mode === "jwt-decode") {
         const parts = input.trim().split(".");
         if (parts.length < 2) {
-          setOutput("Paste a standard 3-part JWT (header.payload.signature) to inspect claims.");
+          setOutput(
+            "Paste a standard 3-part JWT (header.payload.signature) to inspect claims.",
+          );
         } else {
           const decodePart = (str) =>
             JSON.parse(atob(str.replace(/-/g, "+").replace(/_/g, "/")));
@@ -381,8 +409,8 @@ function CodecWorkbenchRunner() {
             JSON.stringify(
               { header: decodePart(parts[0]), payload: decodePart(parts[1]) },
               null,
-              2
-            )
+              2,
+            ),
           );
         }
       }
@@ -509,7 +537,10 @@ function SecurityGeneratorRunner() {
           <span>Cryptographic Password (~{entropyBits} bits entropy)</span>
           <CopyButton text={password} label="Copy password" />
         </div>
-        <div className="wb-output-box" style={{ minHeight: "auto", fontSize: "15px", fontWeight: 800 }}>
+        <div
+          className="wb-output-box"
+          style={{ minHeight: "auto", fontSize: "15px", fontWeight: 800 }}
+        >
           {password}
         </div>
       </div>
@@ -538,13 +569,13 @@ function SecurityGeneratorRunner() {
   );
 }
 
-/* 6. Color & OKLCH Studio */
+/* 6. Color Studio */
 function ColorStudioRunner() {
-  const [hex, setHex] = useState("#ffd84d");
+  const [hex, setHex] = useState("#EA7424");
 
   const rgb = useMemo(() => {
     const clean = hex.replace("#", "");
-    if (clean.length !== 6) return { r: 255, g: 216, b: 77 };
+    if (clean.length !== 6) return { r: 234, g: 116, b: 36 };
     return {
       r: parseInt(clean.slice(0, 2), 16) || 0,
       g: parseInt(clean.slice(2, 4), 16) || 0,
@@ -560,7 +591,7 @@ function ColorStudioRunner() {
     return 0.2126 * chan[0] + 0.7152 * chan[1] + 0.0722 * chan[2];
   }, [rgb]);
 
-  const contrastOnDarkInk = ((luminance + 0.05) / (0.011 + 0.05)).toFixed(2);
+  const contrastOnDarkInk = ((luminance + 0.05) / (0.01224 + 0.05)).toFixed(2);
 
   return (
     <div className="wb-grid-2">
@@ -599,19 +630,19 @@ function ColorStudioRunner() {
             borderRadius: "var(--r)",
             border: "1.5px solid var(--edge)",
             background: hex,
-            color: "oklch(18.5% 0.012 65)",
-            fontWeight: 800,
+            color: "var(--indigo-900)",
+            fontWeight: 600,
           }}
         >
-          Dark Ink (#1a1917) Contrast Ratio: {contrastOnDarkInk}:1 (
-          {Number(contrastOnDarkInk) >= 4.5 ? "WCAG AA Pass" : "Low contrast"})
+          Indigo ink (#151A3C) contrast ratio: {contrastOnDarkInk}:1 (
+          {Number(contrastOnDarkInk) >= 4.5 ? "WCAG AA pass" : "Low contrast"})
         </div>
       </div>
 
       <div className="wb-field">
-        <span className="wb-label">CSS Token Formats</span>
+        <span className="wb-label">CSS token formats</span>
         <div className="wb-output-box" style={{ minHeight: "150px" }}>
-          {`HEX: ${hex.toUpperCase()}\nRGB: rgb(${rgb.r} ${rgb.g} ${rgb.b})\nContrast vs #1a1917: ${contrastOnDarkInk}:1`}
+          {`HEX: ${hex.toUpperCase()}\nRGB: rgb(${rgb.r} ${rgb.g} ${rgb.b})\nContrast vs #151A3C: ${contrastOnDarkInk}:1`}
         </div>
       </div>
     </div>
@@ -672,7 +703,7 @@ function FileAndImageRunner({ initialFile }) {
           setCompressedUrl(URL.createObjectURL(blob));
         },
         "image/webp",
-        quality
+        quality,
       );
     };
     img.src = fileInfo.objectUrl;
@@ -691,7 +722,14 @@ function FileAndImageRunner({ initialFile }) {
             if (f) inspectLocalFile(f);
           }}
         />
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "10px",
+            alignItems: "center",
+          }}
+        >
           <button
             type="button"
             className="btn btn-primary press"
@@ -719,7 +757,9 @@ function FileAndImageRunner({ initialFile }) {
             <div className="wb-field">
               <span className="wb-label">
                 <span>WebP Browser Compression</span>
-                <span className="tabular">Quality {Math.round(quality * 100)}%</span>
+                <span className="tabular">
+                  Quality {Math.round(quality * 100)}%
+                </span>
               </span>
               <input
                 type="range"
@@ -729,7 +769,14 @@ function FileAndImageRunner({ initialFile }) {
                 value={quality}
                 onChange={(e) => setQuality(Number(e.target.value))}
               />
-              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "6px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  gap: "8px",
+                  flexWrap: "wrap",
+                  marginTop: "6px",
+                }}
+              >
                 <button
                   type="button"
                   className="btn btn-primary btn-sm press"
@@ -845,7 +892,8 @@ function QrGeneratorRunner() {
           (r < 8 && c >= dim - 8) ||
           (r >= dim - 8 && c < 8);
         if (inFinder) continue;
-        const ch = payload.charCodeAt((r * dim + c) % Math.max(1, payload.length)) || 42;
+        const ch =
+          payload.charCodeAt((r * dim + c) % Math.max(1, payload.length)) || 42;
         const bit = ((hash >>> ((r + c) % 24)) ^ (ch + r * 17 + c * 31)) & 1;
         grid[r][c] = Boolean(bit);
       }
@@ -859,11 +907,13 @@ function QrGeneratorRunner() {
     for (let r = 0; r < dim; r++) {
       for (let c = 0; c < dim; c++) {
         if (cells[r][c]) {
-          rects.push(`<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#1a1917"/>`);
+          rects.push(
+            `<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="#151A3C"/>`,
+          );
         }
       }
     }
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim + 4} ${dim + 4}" width="${size}" height="${size}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fbf9f5"/>${rects.join("")}</svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim + 4} ${dim + 4}" width="${size}" height="${size}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#FFF7EA"/>${rects.join("")}</svg>`;
   }, [cells, size]);
 
   const svgDataUrl = `data:image/svg+xml;utf8,${encodeURIComponent(svgMarkup)}`;
@@ -881,7 +931,11 @@ function QrGeneratorRunner() {
           value={payload}
           onChange={(e) => setPayload(e.target.value)}
         />
-        <label htmlFor="wb-qr-size" className="wb-label" style={{ marginTop: "8px" }}>
+        <label
+          htmlFor="wb-qr-size"
+          className="wb-label"
+          style={{ marginTop: "8px" }}
+        >
           <span>Export Size</span>
           <span className="tabular">{size}px SVG</span>
         </label>
@@ -894,7 +948,14 @@ function QrGeneratorRunner() {
           value={size}
           onChange={(e) => setSize(Number(e.target.value))}
         />
-        <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "8px" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: "8px",
+            flexWrap: "wrap",
+            marginTop: "8px",
+          }}
+        >
           <a
             href={svgDataUrl}
             download="mirabilia-qr.svg"
@@ -937,7 +998,8 @@ function QrGeneratorRunner() {
 export default function ToolWorkbenchPage() {
   const { slug } = useParams();
   const tool = TOOL_MAP[slug];
-  const { isFavorite, toggleFavorite, recordToolOpen, droppedPayload } = useWorkspace();
+  const { isFavorite, toggleFavorite, recordToolOpen, droppedPayload } =
+    useWorkspace();
 
   useEffect(() => {
     if (tool) {
@@ -949,7 +1011,11 @@ export default function ToolWorkbenchPage() {
     return (
       <div className="section-block">
         <h1 className="section-h2">Tool not found</h1>
-        <Link to="/" className="btn btn-primary" style={{ width: "fit-content" }}>
+        <Link
+          to="/"
+          className="btn btn-primary"
+          style={{ width: "fit-content" }}
+        >
           <ArrowLeft size={16} aria-hidden="true" />
           Back to dashboard
         </Link>
@@ -966,11 +1032,15 @@ export default function ToolWorkbenchPage() {
   const renderRunner = () => {
     switch (tool.runner) {
       case "json-formatter":
-        return <JsonFormatterRunner initialText={droppedPayload?.text || null} />;
+        return (
+          <JsonFormatterRunner initialText={droppedPayload?.text || null} />
+        );
       case "regex-tester":
         return <RegexTesterRunner />;
       case "text-workbench":
-        return <TextWorkbenchRunner initialText={droppedPayload?.text || null} />;
+        return (
+          <TextWorkbenchRunner initialText={droppedPayload?.text || null} />
+        );
       case "codec-workbench":
         return <CodecWorkbenchRunner />;
       case "security-generator":
@@ -979,7 +1049,9 @@ export default function ToolWorkbenchPage() {
         return <ColorStudioRunner />;
       case "image-inspector":
       case "file-inspector":
-        return <FileAndImageRunner initialFile={droppedPayload?.file || null} />;
+        return (
+          <FileAndImageRunner initialFile={droppedPayload?.file || null} />
+        );
       case "qr-generator":
         return <QrGeneratorRunner />;
       case "unit-timestamp":
@@ -1041,7 +1113,10 @@ export default function ToolWorkbenchPage() {
         </div>
       </header>
 
-      <section className="workbench-stage" aria-label={`${tool.name} interactive workspace`}>
+      <section
+        className="workbench-stage"
+        aria-label={`${tool.name} interactive workspace`}
+      >
         {renderRunner()}
       </section>
 

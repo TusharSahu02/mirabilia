@@ -20,7 +20,8 @@ export const CATEGORIES = [
     index: "02",
     name: "PDF",
     title: "PDF tools",
-    tagline: "Work with PDFs privately. Merge, split, organize, sign and convert.",
+    tagline:
+      "Work with PDFs privately. Merge, split, organize, sign and convert.",
     totalCount: 62,
     layout: "tinted-band",
     accentName: "Coral",
@@ -100,7 +101,8 @@ export const CATEGORIES = [
     index: "10",
     name: "Social",
     title: "Social media tools",
-    tagline: "Post images, captions, hashtags and character limits for every platform.",
+    tagline:
+      "Post images, captions, hashtags and character limits for every platform.",
     totalCount: 33,
     layout: "aspect-tiles",
     accentName: "Rose",
@@ -120,7 +122,8 @@ export const CATEGORIES = [
     index: "12",
     name: "Security",
     title: "Privacy & Security tools",
-    tagline: "Generate keys, redact sensitive text, inspect tokens and strip metadata.",
+    tagline:
+      "Generate keys, redact sensitive text, inspect tokens and strip metadata.",
     totalCount: 36,
     layout: "privacy-pillars",
     accentName: "Teal",
@@ -129,7 +132,7 @@ export const CATEGORIES = [
 
 export const TOTAL_TOOLS_COUNT = CATEGORIES.reduce(
   (sum, c) => sum + c.totalCount,
-  0
+  0,
 );
 
 export const DROP_FILE_TYPES = [
@@ -138,7 +141,12 @@ export const DROP_FILE_TYPES = [
     label: "Image",
     exts: [".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".bmp"],
     category: "images",
-    recommendedSlugs: ["photo-editor", "image-compressor", "image-converter", "exif-remover"],
+    recommendedSlugs: [
+      "photo-editor",
+      "image-compressor",
+      "image-converter",
+      "exif-remover",
+    ],
   },
   {
     id: "pdf",
@@ -152,56 +160,96 @@ export const DROP_FILE_TYPES = [
     label: "CSV",
     exts: [".csv", ".tsv"],
     category: "data",
-    recommendedSlugs: ["csv-studio", "csv-cleaner", "csv-charts", "duplicate-row-finder"],
+    recommendedSlugs: [
+      "csv-studio",
+      "csv-cleaner",
+      "csv-charts",
+      "duplicate-row-finder",
+    ],
   },
   {
     id: "json",
     label: "JSON",
     exts: [".json", ".geojson", ".ndjson"],
     category: "data",
-    recommendedSlugs: ["json-formatter", "json-studio", "yaml-json", "diff-checker"],
+    recommendedSlugs: [
+      "json-formatter",
+      "json-studio",
+      "yaml-json",
+      "diff-checker",
+    ],
   },
   {
     id: "zip",
     label: "ZIP",
     exts: [".zip", ".tar", ".gz"],
     category: "files",
-    recommendedSlugs: ["zip-extractor", "file-inspector", "file-type-detector", "zip-creator"],
+    recommendedSlugs: [
+      "zip-extractor",
+      "file-inspector",
+      "file-type-detector",
+      "zip-creator",
+    ],
   },
   {
     id: "text",
     label: "Text",
     exts: [".txt", ".md", ".markdown", ".tex", ".log", ".sql", ".yaml", ".yml"],
     category: "text",
-    recommendedSlugs: ["markdown-editor", "text-cleaner", "word-counter", "text-redactor"],
+    recommendedSlugs: [
+      "markdown-editor",
+      "text-cleaner",
+      "word-counter",
+      "text-redactor",
+    ],
   },
   {
     id: "audio",
     label: "Audio",
     exts: [".mp3", ".wav", ".ogg", ".flac", ".m4a", ".aac"],
     category: "media",
-    recommendedSlugs: ["audio-inspector", "audio-trimmer", "waveform-viewer", "audio-spectrogram"],
+    recommendedSlugs: [
+      "audio-inspector",
+      "audio-trimmer",
+      "waveform-viewer",
+      "audio-spectrogram",
+    ],
   },
   {
     id: "video",
     label: "Video",
     exts: [".mp4", ".webm", ".mov", ".mkv", ".avi"],
     category: "media",
-    recommendedSlugs: ["video-frame-extractor", "video-to-gif", "trim-video", "compress-video"],
+    recommendedSlugs: [
+      "video-frame-extractor",
+      "video-to-gif",
+      "trim-video",
+      "compress-video",
+    ],
   },
   {
     id: "svg",
     label: "SVG",
     exts: [".svg"],
     category: "images",
-    recommendedSlugs: ["image-converter", "file-inspector", "color-picker", "image-optimizer"],
+    recommendedSlugs: [
+      "image-converter",
+      "file-inspector",
+      "color-picker",
+      "image-optimizer",
+    ],
   },
   {
     id: "font",
     label: "Font",
     exts: [".woff", ".woff2", ".ttf", ".otf"],
     category: "design",
-    recommendedSlugs: ["font-pairing", "type-scale", "file-inspector", "file-type-detector"],
+    recommendedSlugs: [
+      "font-pairing",
+      "type-scale",
+      "file-inspector",
+      "file-type-detector",
+    ],
   },
 ];
 
@@ -326,7 +374,8 @@ export const TOOLS = [
     name: "PDF Editor",
     category: "pdf",
     badge: "PDF",
-    shortDesc: "Add text, images and signatures, fill forms, organize pages and redact PDFs",
+    shortDesc:
+      "Add text, images and signatures, fill forms, organize pages and redact PDFs",
     featured: true,
     rank: 5,
     previewType: "pdf-sign",
@@ -385,7 +434,8 @@ export const TOOLS = [
     name: "Unlock PDF",
     category: "pdf",
     badge: "PDF",
-    shortDesc: "Remove owner restrictions and open password-protected PDFs locally",
+    shortDesc:
+      "Remove owner restrictions and open password-protected PDFs locally",
     rank: 8,
     runner: "file-inspector",
     tags: ["decrypt", "password", "permissions"],
@@ -687,7 +737,8 @@ export const TOOLS = [
     name: "LaTeX Editor",
     category: "text",
     badge: "Text",
-    shortDesc: "Write LaTeX and compile real PDFs in your browser with TeX Live",
+    shortDesc:
+      "Write LaTeX and compile real PDFs in your browser with TeX Live",
     featured: true,
     previewType: "latex-formula",
     runner: "text-workbench",
@@ -895,7 +946,8 @@ export const TOOLS = [
     name: "Scientific Calculator Pro",
     category: "utilities",
     badge: "Math",
-    shortDesc: "Full scientific calculator: trig, logs, powers, roots, factorials, memory and history",
+    shortDesc:
+      "Full scientific calculator: trig, logs, powers, roots, factorials, memory and history",
     featured: true,
     runner: "unit-timestamp",
     tags: ["math", "trig", "log", "factorial", "ncr"],
@@ -954,7 +1006,8 @@ export const TOOLS = [
     name: "Invoice Generator",
     category: "business",
     badge: "Business",
-    shortDesc: "Professional invoices with line items, tax and discounts, saved as PDF",
+    shortDesc:
+      "Professional invoices with line items, tax and discounts, saved as PDF",
     featured: true,
     previewType: "invoice-doc",
     runner: "unit-timestamp",
@@ -1025,7 +1078,8 @@ export const TOOLS = [
     name: "Social Character Counter",
     category: "social",
     badge: "Social",
-    shortDesc: "Live limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS",
+    shortDesc:
+      "Live limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS",
     featured: true,
     previewType: "social-limits",
     runner: "text-workbench",
@@ -1211,13 +1265,15 @@ export const TOOLS = [
 ];
 
 export const TOOL_MAP = Object.fromEntries(TOOLS.map((t) => [t.slug, t]));
-export const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
+export const CATEGORY_MAP = Object.fromEntries(
+  CATEGORIES.map((c) => [c.id, c]),
+);
 
 export const QUICK_ACTION_TOOLS = TOOLS.filter((t) => t.quickAction);
 
-export const MOST_USED_TOOLS = TOOLS.filter((t) => typeof t.rank === "number").sort(
-  (a, b) => a.rank - b.rank
-);
+export const MOST_USED_TOOLS = TOOLS.filter(
+  (t) => typeof t.rank === "number",
+).sort((a, b) => a.rank - b.rank);
 
 export function getToolsByCategory(categoryId) {
   return TOOLS.filter((t) => t.category === categoryId);
@@ -1238,7 +1294,10 @@ export function detectInputPayload({ file, pastedText }) {
         typeSpec: DROP_FILE_TYPES.find((d) => d.id === "svg"),
       };
     }
-    if (mime.startsWith("image/") || /\.(png|jpe?g|webp|avif|gif|bmp)$/.test(name)) {
+    if (
+      mime.startsWith("image/") ||
+      /\.(png|jpe?g|webp|avif|gif|bmp)$/.test(name)
+    ) {
       return {
         detectedType: "Image",
         summary: `${file.name} (${formatBytes(file.size)})`,
@@ -1252,14 +1311,22 @@ export function detectInputPayload({ file, pastedText }) {
         typeSpec: DROP_FILE_TYPES.find((d) => d.id === "pdf"),
       };
     }
-    if (name.endsWith(".csv") || name.endsWith(".tsv") || mime.includes("csv")) {
+    if (
+      name.endsWith(".csv") ||
+      name.endsWith(".tsv") ||
+      mime.includes("csv")
+    ) {
       return {
         detectedType: "CSV",
         summary: `${file.name} (${formatBytes(file.size)})`,
         typeSpec: DROP_FILE_TYPES.find((d) => d.id === "csv"),
       };
     }
-    if (name.endsWith(".json") || name.endsWith(".geojson") || mime.includes("json")) {
+    if (
+      name.endsWith(".json") ||
+      name.endsWith(".geojson") ||
+      mime.includes("json")
+    ) {
       return {
         detectedType: "JSON",
         summary: `${file.name} (${formatBytes(file.size)})`,
@@ -1273,7 +1340,10 @@ export function detectInputPayload({ file, pastedText }) {
         typeSpec: DROP_FILE_TYPES.find((d) => d.id === "zip"),
       };
     }
-    if (mime.startsWith("audio/") || /\.(mp3|wav|ogg|flac|m4a|aac)$/.test(name)) {
+    if (
+      mime.startsWith("audio/") ||
+      /\.(mp3|wav|ogg|flac|m4a|aac)$/.test(name)
+    ) {
       return {
         detectedType: "Audio",
         summary: `${file.name} (${formatBytes(file.size)})`,
@@ -1346,7 +1416,10 @@ export function detectInputPayload({ file, pastedText }) {
 export function formatBytes(bytes) {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
   const units = ["B", "KB", "MB", "GB"];
-  const idx = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+  const idx = Math.min(
+    Math.floor(Math.log(bytes) / Math.log(1024)),
+    units.length - 1,
+  );
   const val = bytes / Math.pow(1024, idx);
   return `${val >= 10 || idx === 0 ? val.toFixed(0) : val.toFixed(1)} ${units[idx]}`;
 }

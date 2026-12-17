@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ArrowRight, Star, Trash2, LayoutGrid, List } from "lucide-react";
+import { ArrowUpRight, Star, Trash2 } from "lucide-react";
 import {
   CATEGORIES,
   TOOLS,
@@ -11,7 +11,12 @@ import {
   TOTAL_TOOLS_COUNT,
 } from "../data/toolsCatalog";
 import { useWorkspace } from "../hooks/useMirabiliaWorkspace";
-import { CategoryIcon, MirabiliaLogo } from "../components/CategoryIcon";
+import {
+  CategoryIcon,
+  ChhatriEmptyIcon,
+  DiyaIcon,
+  MirabiliaLogo,
+} from "../components/CategoryIcon";
 import HeroDropzone from "../components/HeroDropzone";
 import CategorySections from "../components/CategorySections";
 import "./HomePage.css";
@@ -43,24 +48,31 @@ export default function HomePage() {
     );
   }, [inlineQuery]);
 
+  const isLedgerView = viewMode === "compact";
+
   return (
     <div className="home-stack">
-      {/* 1. Comic Splash Hero + Drop-Tray */}
+      {/* 1. Weighted asymmetric hero (calm sky left, pointed-arch dusk scene right) */}
       <HeroDropzone
         inlineQuery={inlineQuery}
         onInlineQueryChange={setInlineQuery}
       />
 
-      {/* Live Inline Filter Results when user types in Hero */}
+      {/* Live inline search results */}
       {inlineQuery.trim() && (
-        <section className="section-block" aria-live="polite" aria-label="Filtered tools">
+        <section
+          className="section-block"
+          aria-live="polite"
+          aria-label="Filtered tools"
+        >
           <div className="section-head-row">
             <h2 className="section-h2">
-              Matching tools (<span className="tabular">{liveMatches.length}</span>)
+              Matching tools (
+              <span className="tabular">{liveMatches.length}</span>)
             </h2>
             <button
               type="button"
-              className="btn btn-secondary btn-sm"
+              className="btn btn-outline btn-sm"
               onClick={() => setInlineQuery("")}
             >
               Clear filter
@@ -68,9 +80,12 @@ export default function HomePage() {
           </div>
 
           {liveMatches.length === 0 ? (
-            <div className="workspace-empty">
-              No tools matched &ldquo;{inlineQuery}&rdquo;. Try searching by
-              format such as PDF, CSV, JSON, SVG, EXIF, OKLCH, or UUID.
+            <div className="workspace-empty-card">
+              <ChhatriEmptyIcon size={44} />
+              <p>
+                No tools matched &ldquo;{inlineQuery}&rdquo;. Try searching by
+                format such as PDF, CSV, JSON, SVG, EXIF, OKLCH, or UUID.
+              </p>
             </div>
           ) : (
             <div className="featured-grid featured-grid-three">
@@ -81,19 +96,22 @@ export default function HomePage() {
                   <article
                     key={tool.slug}
                     data-cat={tool.category}
-                    className="feat-card press"
+                    className="feat-card"
                   >
                     <div className="feat-card-top">
-                      <span className="comic-stamp">{cat?.name}</span>
+                      <span className="sandhya-badge">{cat?.name}</span>
                       <button
                         type="button"
                         className="tile-star-btn"
                         aria-pressed={pinned}
-                        aria-label={pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
+                        aria-label={
+                          pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`
+                        }
                         onClick={() => toggleFavorite(tool.slug, tool.name)}
                       >
                         <Star
-                          size={15}
+                          size={16}
+                          strokeWidth={1.75}
                           fill={pinned ? "currentColor" : "none"}
                           aria-hidden="true"
                         />
@@ -113,11 +131,10 @@ export default function HomePage() {
                     <div className="feat-card-foot">
                       <Link
                         to={`/tool/${tool.slug}`}
-                        className="feat-open-link"
+                        className="btn btn-outline btn-sm"
                         onClick={() => recordToolOpen(tool.slug)}
                       >
                         Open tool
-                        <ArrowRight size={14} aria-hidden="true" />
                       </Link>
                     </div>
                   </article>
@@ -128,32 +145,35 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 2. Personal Browser Tray (Recent + Pinned) */}
-      <section className="workspace-split" aria-label="Personal browser tray">
+      {/* 2. Personal workspace split (Recent & Pinned) */}
+      <section className="workspace-split" aria-label="Personal workspace">
         <div className="workspace-panel">
           <div className="workspace-panel-head">
-            <h2 className="workspace-panel-title">Recent bench activity</h2>
+            <h2 className="workspace-panel-title">Recent activity</h2>
             <div className="workspace-panel-actions">
               {recentTools.length > 0 && (
                 <button
                   type="button"
-                  className="btn btn-secondary btn-sm"
+                  className="btn btn-ghost btn-sm"
                   onClick={clearRecent}
                 >
-                  <Trash2 size={13} aria-hidden="true" />
+                  <Trash2 size={15} strokeWidth={1.75} aria-hidden="true" />
                   Clear
                 </button>
               )}
-              <Link to="/recent" className="btn btn-secondary btn-sm">
-                Log →
+              <Link to="/recent" className="btn btn-ghost btn-sm">
+                View log
               </Link>
             </div>
           </div>
 
           {recentTools.length === 0 ? (
             <div className="workspace-empty">
-              <strong>Bench log is clear.</strong> Tools and files you open
-              appear here automatically. Stored strictly in this browser.
+              <ChhatriEmptyIcon size={40} />
+              <p>
+                Tools and files you open appear here automatically. Everything
+                stays inside this browser.
+              </p>
             </div>
           ) : (
             <div className="workspace-chip-list">
@@ -165,7 +185,7 @@ export default function HomePage() {
                     key={entry.slug}
                     to={`/tool/${tool.slug}`}
                     data-cat={tool.category}
-                    className="workspace-item-chip press"
+                    className="workspace-item-chip"
                     onClick={() => recordToolOpen(tool.slug, entry.fileName)}
                   >
                     <span className="quick-pill-dot" aria-hidden="true" />
@@ -180,15 +200,18 @@ export default function HomePage() {
         <div className="workspace-panel">
           <div className="workspace-panel-head">
             <h2 className="workspace-panel-title">Pinned tools</h2>
-            <Link to="/favorites" className="btn btn-secondary btn-sm">
-              Tray ({favorites.length}) →
+            <Link to="/favorites" className="btn btn-ghost btn-sm">
+              View pinned (<span className="tabular">{favorites.length}</span>)
             </Link>
           </div>
 
           {favorites.length === 0 ? (
             <div className="workspace-empty">
-              <strong>Build your personal tray.</strong> Tap the star on any
-              tool to pin it here for one-tap offline access.
+              <ChhatriEmptyIcon size={40} />
+              <p>
+                No pinned tools yet. Select the star icon on any tool to keep it
+                ready for quick offline access.
+              </p>
             </div>
           ) : (
             <div className="workspace-chip-list">
@@ -200,7 +223,7 @@ export default function HomePage() {
                     key={slug}
                     to={`/tool/${tool.slug}`}
                     data-cat={tool.category}
-                    className="workspace-item-chip press"
+                    className="workspace-item-chip"
                     onClick={() => recordToolOpen(tool.slug)}
                   >
                     <span className="quick-pill-dot" aria-hidden="true" />
@@ -213,65 +236,90 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Essential Tools Index (01 - 16) */}
+      {/* 3. Most reached-for tools — Sandhya Ledger Table (Section 9.6) */}
       <section className="section-block" aria-labelledby="essential-heading">
         <div className="section-head-row">
           <div>
-            <span className="comic-stamp comic-stamp-sky">TOP 16 PICKS</span>
-            <h2 id="essential-heading" className="section-h2" style={{ marginTop: "6px" }}>
+            <h2 id="essential-heading" className="section-h2">
               Most reached-for tools
             </h2>
+            <p className="section-sub">
+              Sixteen high-frequency utilities curated for daily browser work.
+            </p>
           </div>
-          <span className="section-sub">
-            High-frequency utilities curated for daily browser workflows.
-          </span>
         </div>
 
-        <div className="most-used-grid">
-          {MOST_USED_TOOLS.map((tool) => {
-            const cat = CATEGORY_MAP[tool.category];
-            const pinned = isFavorite(tool.slug);
-            return (
-              <div key={tool.slug} data-cat={tool.category} className="rank-row press">
-                <Link
-                  to={`/tool/${tool.slug}`}
-                  className="rank-row-link"
-                  onClick={() => recordToolOpen(tool.slug)}
-                >
-                  <span className="rank-num tabular">
-                    #{String(tool.rank).padStart(2, "0")}
-                  </span>
-                  <span className="rank-copy">
-                    <span className="rank-name">{tool.name}</span>
-                    <span className="rank-cat">{cat?.name}</span>
-                  </span>
-                </Link>
-                <button
-                  type="button"
-                  className="tile-star-btn"
-                  aria-pressed={pinned}
-                  aria-label={pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
-                  onClick={() => toggleFavorite(tool.slug, tool.name)}
-                >
-                  <Star
-                    size={14}
-                    fill={pinned ? "currentColor" : "none"}
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
-            );
-          })}
+        <div className="ledger-table-wrap">
+          <table className="sandhya-table">
+            <thead>
+              <tr>
+                <th className="col-rank">No.</th>
+                <th>Tool</th>
+                <th className="col-cat">Category</th>
+                <th className="col-pin">Pin</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MOST_USED_TOOLS.map((tool) => {
+                const cat = CATEGORY_MAP[tool.category];
+                const pinned = isFavorite(tool.slug);
+                return (
+                  <tr key={tool.slug} data-cat={tool.category}>
+                    <td className="col-rank tabular">
+                      {String(tool.rank).padStart(2, "0")}
+                    </td>
+                    <td>
+                      <Link
+                        to={`/tool/${tool.slug}`}
+                        className="ledger-tool-link"
+                        onClick={() => recordToolOpen(tool.slug)}
+                      >
+                        {tool.name}
+                      </Link>
+                    </td>
+                    <td className="col-cat">
+                      <span className="ledger-cat-cell">
+                        <span className="quick-pill-dot" aria-hidden="true" />
+                        {cat?.name}
+                      </span>
+                    </td>
+                    <td className="col-pin">
+                      <button
+                        type="button"
+                        className="tile-star-btn"
+                        aria-pressed={pinned}
+                        aria-label={
+                          pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`
+                        }
+                        onClick={() => toggleFavorite(tool.slug, tool.name)}
+                      >
+                        <Star
+                          size={16}
+                          strokeWidth={1.75}
+                          fill={pinned ? "currentColor" : "none"}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </section>
 
-      {/* 4. Instant Launchers */}
+      {/* 4. Direct launchers */}
       <section className="section-block" aria-labelledby="quick-launch-heading">
         <div className="section-head-row">
-          <h2 id="quick-launch-heading" className="section-h2">
-            Direct launchers
-          </h2>
-          <span className="section-sub">Zero setup · Instant client-side execution</span>
+          <div>
+            <h2 id="quick-launch-heading" className="section-h2">
+              Direct launchers
+            </h2>
+            <p className="section-sub">
+              Open a utility straight in this tab without setup.
+            </p>
+          </div>
         </div>
 
         <div className="quick-actions-grid">
@@ -280,7 +328,7 @@ export default function HomePage() {
               key={tool.slug}
               to={`/tool/${tool.slug}`}
               data-cat={tool.category}
-              className="quick-pill-link press"
+              className="quick-pill-link"
               onClick={() => recordToolOpen(tool.slug)}
             >
               <span className="quick-pill-dot" aria-hidden="true" />
@@ -290,7 +338,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Interactive Chamber Navigator & View Mode Switcher */}
+      {/* Jali lattice section divider */}
+      <div className="jali-strip" aria-hidden="true" />
+
+      {/* 5. Category navigator (underline tabs + sun-disc switch) */}
       <section
         id="browse-categories"
         className="section-block"
@@ -298,134 +349,144 @@ export default function HomePage() {
       >
         <div className="section-head-row">
           <div>
-            <span className="comic-stamp">12 COMIC CHAMBERS</span>
-            <h2 id="chambers-heading" className="section-h2" style={{ marginTop: "6px" }}>
+            <h2 id="chambers-heading" className="section-h2">
               Explore <span className="tabular">{TOTAL_TOOLS_COUNT}</span> tools
             </h2>
+            <p className="section-sub">
+              Filter by category or switch between featured panels and the
+              compact ledger.
+            </p>
           </div>
-          <span className="section-sub">
-            Filter by chamber or switch between Comic Panels and Compact Ledger
-          </span>
+
+          {/* Sandhya switch with saffron sun-disc thumb (Section 9.2) */}
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isLedgerView}
+            className="sandhya-switch"
+            onClick={() => setViewMode(isLedgerView ? "editorial" : "compact")}
+          >
+            <span className="switch-label-text">Compact ledger</span>
+            <span className="sandhya-switch-track" aria-hidden="true">
+              <span className="sandhya-switch-thumb" />
+            </span>
+          </button>
         </div>
 
-        <div className="chamber-control-bar">
-          <div
-            className="chamber-pills-scroll"
-            role="group"
-            aria-label="Filter dashboard by chamber"
+        <div
+          className="underline-tabs-scroll"
+          role="tablist"
+          aria-label="Filter sections by category"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={selectedChamber === "all"}
+            className="underline-tab"
+            onClick={() => setSelectedChamber("all")}
           >
+            All categories
+          </button>
+          {CATEGORIES.map((cat) => (
             <button
+              key={cat.id}
               type="button"
-              className="cmd-cat-chip"
-              aria-pressed={selectedChamber === "all"}
-              onClick={() => setSelectedChamber("all")}
+              role="tab"
+              aria-selected={selectedChamber === cat.id}
+              className="underline-tab"
+              onClick={() =>
+                setSelectedChamber((prev) => (prev === cat.id ? "all" : cat.id))
+              }
             >
-              All 12 Chambers
+              {cat.name}
             </button>
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                data-cat={cat.id}
-                className="cmd-cat-chip"
-                aria-pressed={selectedChamber === cat.id}
-                onClick={() =>
-                  setSelectedChamber((prev) => (prev === cat.id ? "all" : cat.id))
-                }
-              >
-                <span className="cmd-cat-dot" aria-hidden="true" />
-                {cat.name}
-              </button>
-            ))}
-          </div>
-
-          <div className="view-mode-toggle" role="group" aria-label="Layout density">
-            <button
-              type="button"
-              className="view-mode-btn"
-              aria-pressed={viewMode === "editorial"}
-              onClick={() => setViewMode("editorial")}
-            >
-              <LayoutGrid size={13} aria-hidden="true" />
-              Panels
-            </button>
-            <button
-              type="button"
-              className="view-mode-btn"
-              aria-pressed={viewMode === "compact"}
-              onClick={() => setViewMode("compact")}
-            >
-              <List size={13} aria-hidden="true" />
-              Ledger
-            </button>
-          </div>
+          ))}
         </div>
 
         {selectedChamber === "all" && (
-          <div className="cat-matrix-grid">
+          <div className="cat-directory-grid">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
                 data-cat={cat.id}
-                className="cat-matrix-tile press"
-                style={{ textAlign: "left" }}
+                className="cat-directory-item"
                 onClick={() => {
                   const el = document.getElementById(`section-${cat.id}`);
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
               >
-                <div className="cat-matrix-top">
-                  <span className="cat-badge cat-matrix-badge">
-                    <CategoryIcon categoryId={cat.id} size={16} />
+                <span className="arch-icon-frame is-sm">
+                  <CategoryIcon
+                    categoryId={cat.id}
+                    size={20}
+                    strokeWidth={1.75}
+                  />
+                </span>
+                <span className="cat-directory-copy">
+                  <span className="cat-directory-name">{cat.name}</span>
+                  <span className="cat-directory-count tabular">
+                    {cat.totalCount} tools
                   </span>
-                  <span className="cat-matrix-count tabular">{cat.totalCount}</span>
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                  }}
-                >
-                  <span className="cat-matrix-name">{cat.name}</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </div>
+                </span>
+                <ArrowUpRight
+                  size={16}
+                  strokeWidth={1.75}
+                  className="cat-directory-arrow"
+                  aria-hidden="true"
+                />
               </button>
             ))}
           </div>
         )}
       </section>
 
-      {/* 6. All 12 Alternating Chamber Sections + Live Local Diagnostics */}
-      <CategorySections
-        selectedChamber={selectedChamber}
-        viewMode={viewMode}
-      />
+      {/* 6. All 12 category sections with varied visual rhythm */}
+      <CategorySections selectedChamber={selectedChamber} viewMode={viewMode} />
 
-      {/* 7. Studio Footer */}
-      <footer className="site-footer">
-        <div className="site-footer-top">
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <MirabiliaLogo size={30} />
-            <strong>Mirabilia.</strong>
-            <span style={{ color: "var(--ink-3)", fontSize: "13.5px" }}>
-              Ink &amp; Halftone Studio · Zero uploads, 100% browser-local.
-            </span>
+      {/* 7. Sandhya indigo footer (Section 9.7) */}
+      <footer className="sandhya-footer">
+        <div className="jali-strip footer-jali" aria-hidden="true" />
+        <div className="sandhya-footer-body">
+          <div className="footer-brand-row">
+            <div className="footer-brand-left">
+              <MirabiliaLogo size={32} />
+              <div>
+                <p className="footer-brand-name">Mirabilia</p>
+                <p className="footer-brand-note">
+                  Browser-local utility studio. Zero uploads, zero sign-up.
+                </p>
+              </div>
+            </div>
+
+            <div className="footer-diyas" aria-hidden="true">
+              <DiyaIcon size={28} className="animate-flicker" />
+              <DiyaIcon
+                size={24}
+                className="animate-flicker"
+                style={{ animationDelay: "0.7s" }}
+              />
+              <DiyaIcon
+                size={28}
+                className="animate-flicker"
+                style={{ animationDelay: "1.4s" }}
+              />
+            </div>
           </div>
-          <span className="local-pill">
-            <span className="local-dot" aria-hidden="true" />
-            0 KB Transmitted
-          </span>
-        </div>
 
-        <nav className="site-footer-links" aria-label="Footer chamber links">
-          {CATEGORIES.map((cat) => (
-            <Link key={cat.id} to={`/category/${cat.id}`}>
-              {cat.name}
-            </Link>
-          ))}
-        </nav>
+          <nav className="footer-links-grid" aria-label="Footer category links">
+            {CATEGORIES.map((cat) => (
+              <Link key={cat.id} to={`/category/${cat.id}`}>
+                {cat.name}
+              </Link>
+            ))}
+          </nav>
+
+          <p className="footer-legal">
+            All processing runs inside your local browser session. 0 KB
+            transmitted.
+          </p>
+        </div>
       </footer>
     </div>
   );

@@ -1,7 +1,11 @@
 import { useState, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Search, Star } from "lucide-react";
-import { CATEGORY_MAP, getToolsByCategory, CATEGORIES } from "../data/toolsCatalog";
+import {
+  CATEGORY_MAP,
+  getToolsByCategory,
+  CATEGORIES,
+} from "../data/toolsCatalog";
 import { useWorkspace } from "../hooks/useMirabiliaWorkspace";
 import { CategoryIcon } from "../components/CategoryIcon";
 
@@ -20,7 +24,7 @@ export default function CategoryPage() {
       (t) =>
         t.name.toLowerCase().includes(q) ||
         t.shortDesc.toLowerCase().includes(q) ||
-        (t.tags || []).some((tag) => tag.includes(q))
+        (t.tags || []).some((tag) => tag.includes(q)),
     );
   }, [category, filter]);
 
@@ -28,7 +32,11 @@ export default function CategoryPage() {
     return (
       <div className="section-block">
         <h1 className="section-h2">Chamber not found</h1>
-        <Link to="/" className="btn btn-primary" style={{ width: "fit-content" }}>
+        <Link
+          to="/"
+          className="btn btn-primary"
+          style={{ width: "fit-content" }}
+        >
           <ArrowLeft size={16} aria-hidden="true" />
           Back to dashboard
         </Link>
@@ -55,7 +63,8 @@ export default function CategoryPage() {
           </Link>
           <span className="local-pill">
             <span className="local-dot" aria-hidden="true" />
-            <span className="tabular">{category.totalCount}</span> browser-local tools
+            <span className="tabular">{category.totalCount}</span> browser-local
+            tools
           </span>
         </div>
 
@@ -80,7 +89,14 @@ export default function CategoryPage() {
           <label htmlFor="cat-filter-input" className="sr-only">
             Filter {category.name} tools
           </label>
-          <div className="cmd-input-row" style={{ border: "1.5px solid var(--edge)", borderRadius: "var(--r-sm)", background: "var(--surface)" }}>
+          <div
+            className="cmd-input-row"
+            style={{
+              border: "1.5px solid var(--edge)",
+              borderRadius: "var(--r-sm)",
+              background: "var(--surface)",
+            }}
+          >
             <Search size={16} className="cmd-input-icon" aria-hidden="true" />
             <input
               id="cat-filter-input"
@@ -95,10 +111,14 @@ export default function CategoryPage() {
         </div>
       </section>
 
-      <section className="section-block" aria-label={`${category.name} tools list`}>
+      <section
+        className="section-block"
+        aria-label={`${category.name} tools list`}
+      >
         <div className="section-head-row">
           <h2 className="section-h2">
-            Showing <span className="tabular">{tools.length}</span> core utilities
+            Showing <span className="tabular">{tools.length}</span> core
+            utilities
           </h2>
           <span className="section-sub">
             Zero uploads · Instant local launch
@@ -107,8 +127,8 @@ export default function CategoryPage() {
 
         {tools.length === 0 ? (
           <div className="workspace-empty">
-            No {category.name} tools matched "{filter}". Clear the filter to view
-            all utilities.
+            No {category.name} tools matched "{filter}". Clear the filter to
+            view all utilities.
           </div>
         ) : (
           <div className="featured-grid featured-grid-three">
@@ -118,14 +138,15 @@ export default function CategoryPage() {
                 <article key={tool.slug} className="feat-card press">
                   <div className="feat-card-top">
                     <span className="comic-stamp">
-                      
                       {tool.badge || category.name}
                     </span>
                     <button
                       type="button"
                       className="tile-star-btn"
                       aria-pressed={pinned}
-                      aria-label={pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
+                      aria-label={
+                        pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`
+                      }
                       onClick={() => toggleFavorite(tool.slug, tool.name)}
                     >
                       <Star

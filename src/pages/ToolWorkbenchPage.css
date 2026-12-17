@@ -1,13 +1,13 @@
 /* ==========================================================================
-   Browser-Local Interactive Tool Workbench — Ink & Halftone Studio
+   Browser-Local Interactive Tool Workbench — Sandhya Design System
    ========================================================================== */
 
 .workbench-header {
-  background: var(--surface);
-  border: var(--ink-line) solid var(--edge);
+  background: var(--bg-raised);
+  border: 1.5px solid var(--border);
   border-radius: var(--r-lg);
-  box-shadow: var(--sh);
-  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+  padding: 20px 16px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -15,7 +15,7 @@
 
 @media (min-width: 768px) {
   .workbench-header {
-    padding: 24px 24px;
+    padding: 24px;
   }
 }
 
@@ -36,11 +36,11 @@
 }
 
 .workbench-stage {
-  background: var(--surface);
-  border: var(--ink-line) solid var(--edge);
+  background: var(--bg-raised);
+  border: 1.5px solid var(--border);
   border-radius: var(--r-lg);
-  box-shadow: var(--sh);
-  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+  padding: 20px 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -59,7 +59,7 @@
   justify-content: space-between;
   gap: 10px;
   padding-bottom: 12px;
-  border-bottom: 2px solid var(--edge);
+  border-bottom: 1.5px solid var(--border-soft);
 }
 
 .wb-btn-group {
@@ -71,7 +71,7 @@
 .wb-grid-2 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 16px;
 }
 
 @media (min-width: 900px) {
@@ -87,12 +87,11 @@
 }
 
 .wb-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-2);
+  font-family: var(--font-body-stack);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -102,14 +101,23 @@
 .wb-input,
 .wb-select {
   width: 100%;
-  padding: 12px;
+  padding: 10px 14px;
   border-radius: var(--r-sm);
-  border: 2px solid var(--edge);
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.5;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono-stack);
+  font-size: 14px;
+  line-height: 1.55;
+  box-shadow: inset 2px 2px 0 rgb(30 36 80 / 0.08);
+}
+
+.wb-textarea:focus,
+.wb-input:focus,
+.wb-select:focus {
+  outline: none;
+  border-color: var(--terracotta-600);
+  box-shadow: 3px 3px 0 var(--saffron-400);
 }
 
 .wb-textarea {
@@ -119,12 +127,13 @@
 
 .wb-output-box {
   min-height: 220px;
-  padding: 12px;
+  padding: 12px 14px;
   border-radius: var(--r-sm);
-  border: 2px solid var(--edge);
-  background: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 13px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono-stack);
+  font-size: 14px;
   line-height: 1.55;
   white-space: pre-wrap;
   word-break: break-word;
@@ -132,13 +141,15 @@
 }
 
 .wb-status-bar {
-  padding: 10px 12px;
+  padding: 10px 14px;
   border-radius: var(--r-sm);
-  border: 2px solid var(--edge);
-  background: var(--mint-soft);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 800;
+  border: 1.5px solid var(--border);
+  border-left: 3px solid var(--success);
+  background: var(--success-bg);
+  color: var(--indigo-900);
+  font-family: var(--font-body-stack);
+  font-size: 14px;
+  font-weight: 600;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -147,13 +158,15 @@
 }
 
 .wb-status-error {
-  background: var(--poppy-soft);
+  border-left-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
 }
 
 .wb-metrics-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 @media (min-width: 640px) {
@@ -163,43 +176,41 @@
 }
 
 .wb-metric-cell {
-  padding: 12px;
-  border-radius: var(--r-sm);
-  border: 2px solid var(--edge);
-  background: var(--paper);
-  box-shadow: 2px 2px 0 var(--edge);
+  padding: 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  box-shadow: var(--shadow-xs);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .wb-metric-val {
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 900;
+  font-family: var(--font-display-stack);
+  font-size: 26px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
 
 .wb-metric-key {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--ink-3);
+  font-family: var(--font-body-stack);
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 .wb-match-highlight mark {
-  background: var(--banana);
-  color: oklch(17.5% 0.024 260);
+  background: var(--saffron-300);
+  color: var(--indigo-900);
   padding: 1px 4px;
-  border-radius: 3px;
-  border: 1.5px solid var(--edge);
+  border-radius: var(--r-xs);
 }
 
 .wb-drop-area {
-  border: var(--ink-line) dashed var(--edge);
-  border-radius: var(--r);
-  background: var(--paper);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg);
   padding: 20px;
   display: flex;
   flex-direction: column;

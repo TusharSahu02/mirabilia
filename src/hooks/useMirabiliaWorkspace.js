@@ -1,4 +1,10 @@
-import { useState, useEffect, useCallback, createContext, useContext } from "react";
+import {
+  useState,
+  useEffect,
+  useCallback,
+  createContext,
+  useContext,
+} from "react";
 
 const STORAGE_KEYS = {
   THEME: "mirabilia-theme",
@@ -24,19 +30,25 @@ export function useWorkspaceState() {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.THEME);
       if (saved === "dark" || saved === "light") return saved;
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
     } catch {
       return "light";
     }
   });
 
-  const [favorites, setFavorites] = useState(() => readJson(STORAGE_KEYS.FAVORITES, []));
-  const [recentTools, setRecentTools] = useState(() => readJson(STORAGE_KEYS.RECENT, []));
+  const [favorites, setFavorites] = useState(() =>
+    readJson(STORAGE_KEYS.FAVORITES, []),
+  );
+  const [recentTools, setRecentTools] = useState(() =>
+    readJson(STORAGE_KEYS.RECENT, []),
+  );
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() =>
-    readJson(STORAGE_KEYS.SIDEBAR, false)
+    readJson(STORAGE_KEYS.SIDEBAR, false),
   );
   const [viewMode, setViewMode] = useState(() =>
-    readJson(STORAGE_KEYS.VIEW_MODE, "editorial")
+    readJson(STORAGE_KEYS.VIEW_MODE, "editorial"),
   );
   const [commandOpen, setCommandOpen] = useState(false);
   const [browseOpen, setBrowseOpen] = useState(false);
@@ -70,7 +82,10 @@ export function useWorkspaceState() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEYS.SIDEBAR, JSON.stringify(sidebarCollapsed));
+      localStorage.setItem(
+        STORAGE_KEYS.SIDEBAR,
+        JSON.stringify(sidebarCollapsed),
+      );
     } catch {
       // Ignore
     }
@@ -92,7 +107,9 @@ export function useWorkspaceState() {
       } else if (
         e.key === "/" &&
         !commandOpen &&
-        !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)
+        !["INPUT", "TEXTAREA", "SELECT"].includes(
+          document.activeElement?.tagName,
+        )
       ) {
         e.preventDefault();
         setCommandOpen(true);
@@ -130,12 +147,18 @@ export function useWorkspaceState() {
     });
   }, []);
 
-  const isFavorite = useCallback((slug) => favorites.includes(slug), [favorites]);
+  const isFavorite = useCallback(
+    (slug) => favorites.includes(slug),
+    [favorites],
+  );
 
   const recordToolOpen = useCallback((slug, fileName = null) => {
     setRecentTools((prev) => {
       const filtered = prev.filter((entry) => entry.slug !== slug);
-      return [{ slug, fileName, openedAt: Date.now() }, ...filtered].slice(0, 12);
+      return [{ slug, fileName, openedAt: Date.now() }, ...filtered].slice(
+        0,
+        12,
+      );
     });
   }, []);
 
@@ -178,7 +201,9 @@ export function useWorkspaceState() {
 export function useWorkspace() {
   const ctx = useContext(WorkspaceContext);
   if (!ctx) {
-    throw new Error("useWorkspace must be used inside WorkspaceContext.Provider");
+    throw new Error(
+      "useWorkspace must be used inside WorkspaceContext.Provider",
+    );
   }
   return ctx;
 }

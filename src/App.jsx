@@ -1,6 +1,9 @@
 import { useEffect } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
-import { WorkspaceContext, useWorkspaceState } from "./hooks/useMirabiliaWorkspace";
+import {
+  WorkspaceContext,
+  useWorkspaceState,
+} from "./hooks/useMirabiliaWorkspace";
 import AppShell from "./components/AppShell";
 import HomePage from "./pages/HomePage";
 import CategoryPage from "./pages/CategoryPage";
@@ -26,7 +29,10 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/category/:categoryId" element={<CategoryPage />} />
           <Route path="/tool/:slug" element={<ToolWorkbenchPage />} />
-          <Route path="/recent" element={<WorkspaceListsPage mode="recent" />} />
+          <Route
+            path="/recent"
+            element={<WorkspaceListsPage mode="recent" />}
+          />
           <Route
             path="/favorites"
             element={<WorkspaceListsPage mode="favorites" />}

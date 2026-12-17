@@ -19,13 +19,13 @@ A clean, modern single-page React application that displays a curated list of st
 
 ## 🛠 Tech Stack
 
-| Technology | Purpose |
-|-----------|---------|
-| React 18 | UI library (functional components + hooks) |
-| Vite | Build tool & dev server |
-| React Router DOM v6 | Client-side routing |
-| Plain CSS | Styling (no Tailwind, no styled-components) |
-| JSON | Data source for links |
+| Technology          | Purpose                                     |
+| ------------------- | ------------------------------------------- |
+| React 18            | UI library (functional components + hooks)  |
+| Vite                | Build tool & dev server                     |
+| React Router DOM v6 | Client-side routing                         |
+| Plain CSS           | Styling (no Tailwind, no styled-components) |
+| JSON                | Data source for links                       |
 
 ---
 
@@ -89,8 +89,8 @@ Simply edit `src/data/links.js` and add a new entry to the `movies` array:
 const linksData = {
   movies: [
     { id: 1, name: "Aethoflix", url: "https://aethoflix.world/" },
-    { id: 8, name: "New Site", url: "https://newsite.com/" }
-  ]
+    { id: 8, name: "New Site", url: "https://newsite.com/" },
+  ],
 };
 ```
 
@@ -149,6 +149,7 @@ function Games() {
 If you prefer to store links in a plain text file (one URL per line) instead of JSON, you can use `fetch()`:
 
 **Example `links.txt`:**
+
 ```
 https://aethoflix.world/
 https://thugtv.online/
@@ -156,6 +157,7 @@ https://bingr.one/home
 ```
 
 **Example fetch logic:**
+
 ```jsx
 import { useEffect, useState } from "react";
 
@@ -184,15 +186,15 @@ function Movies() {
 
 ## 📎 Quick Reference — Current Movie URLs
 
-| # | Name | URL |
-|---|------|-----|
-| 1 | Aethoflix | `https://aethoflix.world/` |
-| 2 | Thug TV | `https://thugtv.online/` |
-| 3 | Bingr | `https://bingr.one/home` |
-| 4 | Vidbox | `https://vidbox.wtf/home` |
-| 5 | WatchOTT | `https://watchott.org/` |
-| 6 | The OG Pirate Bot | `https://theogpiratebot.online` |
-| 7 | 4Movie | `https://4movie.in` |
+| #   | Name              | URL                             |
+| --- | ----------------- | ------------------------------- |
+| 1   | Aethoflix         | `https://aethoflix.world/`      |
+| 2   | Thug TV           | `https://thugtv.online/`        |
+| 3   | Bingr             | `https://bingr.one/home`        |
+| 4   | Vidbox            | `https://vidbox.wtf/home`       |
+| 5   | WatchOTT          | `https://watchott.org/`         |
+| 6   | The OG Pirate Bot | `https://theogpiratebot.online` |
+| 7   | 4Movie            | `https://4movie.in`             |
 
 ---
 

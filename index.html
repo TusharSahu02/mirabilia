@@ -2,23 +2,37 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Mirabilia: Precision Browser-Local Instruments</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Mirabilia — Browser-local utility studio</title>
     <meta
       name="description"
-      content="Mirabilia: 548 browser-local instruments for images, PDFs, data, code, text, design, files, security, and media. Zero uploads, zero sign-up."
+      content="Mirabilia: 548 browser-local tools for images, PDFs, data, code, text, design, files, security, and media. Zero uploads, zero sign-up."
     />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1' y='1' width='26' height='26' rx='7' fill='%23181d27'/%3E%3Ccircle cx='14' cy='14' r='8.5' fill='none' stroke='%23d9f24f' stroke-width='2'/%3E%3Cpolygon points='14,6 17,14 14,22 11,14' fill='%23e84c2b'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23fcfaf4'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='%23151A3C'/%3E%3Cpath d='M6 26V15c0-5 5-8 10-12 5 4 10 7 10 12v11Z' fill='%23FCE9CF'/%3E%3Ccircle cx='16' cy='18' r='6' fill='%23EA7424' stroke='%23151A3C' stroke-width='1.5'/%3E%3Cpath d='M6 22h20v4H6Z' fill='%231E2450'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bakbak+One&family=BioRhyme+Expanded:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Rye&family=Teko:wght@500;600;700&display=swap"
+      rel="stylesheet"
     />
     <script>
       (function () {
         try {
           var saved = localStorage.getItem("mirabilia-theme");
-          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = saved === "dark" || (saved !== "light" && prefersDark) ? "dark" : "light";
+          var prefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)"
+          ).matches;
+          var theme =
+            saved === "dark" || (saved !== "light" && prefersDark)
+              ? "dark"
+              : "light";
           document.documentElement.dataset.theme = theme;
         } catch (e) {
           document.documentElement.dataset.theme = "light";
@@ -26,6 +40,7 @@
       })();
     </script>
   </head>
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

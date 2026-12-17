@@ -17,7 +17,9 @@ export default function WorkspaceListsPage({ mode = "recent" }) {
 
   const isFavorites = mode === "favorites";
   const items = isFavorites
-    ? favorites.map((slug) => ({ slug, tool: TOOL_MAP[slug] })).filter((x) => x.tool)
+    ? favorites
+        .map((slug) => ({ slug, tool: TOOL_MAP[slug] }))
+        .filter((x) => x.tool)
     : recentTools
         .map((entry) => ({ ...entry, tool: TOOL_MAP[entry.slug] }))
         .filter((x) => x.tool);
@@ -107,7 +109,9 @@ export default function WorkspaceListsPage({ mode = "recent" }) {
                       type="button"
                       className="tile-star-btn"
                       aria-pressed={pinned}
-                      aria-label={pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
+                      aria-label={
+                        pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`
+                      }
                       onClick={() => toggleFavorite(slug, tool.name)}
                     >
                       <Star

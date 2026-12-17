@@ -1,13 +1,12 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Star, Shield, UserX, Cpu, WifiOff, CheckCircle2 } from "lucide-react";
+import { Star, Shield, UserX, Cpu, WifiOff, CheckCircle2 } from "lucide-react";
 import { CATEGORIES, getToolsByCategory } from "../data/toolsCatalog";
 import { useWorkspace } from "../hooks/useMirabiliaWorkspace";
 import { CategoryIcon } from "./CategoryIcon";
 
 /**
- * Edge-to-edge halftone specimen strip inside featured comic panels
- * (no nested bordered cards inside cards).
+ * Edge-to-edge halftone specimen strips inside featured panels (Sandhya palette).
  */
 function ToolSpecimen({ tool }) {
   switch (tool.previewType) {
@@ -15,14 +14,14 @@ function ToolSpecimen({ tool }) {
       return (
         <div className="specimen-strip halftone" aria-hidden="true">
           <div className="specimen-slider-row">
-            <span>EXPOSURE</span>
-            <span className="tabular">+14 EV</span>
+            <span>Exposure</span>
+            <span className="tabular">+1.4 EV</span>
           </div>
           <div className="specimen-track">
             <div className="specimen-fill" style={{ width: "68%" }} />
           </div>
-          <div className="specimen-slider-row" style={{ marginTop: "6px" }}>
-            <span>CONTRAST</span>
+          <div className="specimen-slider-row" style={{ marginTop: "8px" }}>
+            <span>Contrast</span>
             <span className="tabular">+8%</span>
           </div>
           <div className="specimen-track">
@@ -33,73 +32,98 @@ function ToolSpecimen({ tool }) {
 
     case "screenshot-frame":
       return (
-        <div className="specimen-strip halftone specimen-frame-stage" aria-hidden="true">
+        <div className="specimen-strip halftone" aria-hidden="true">
           <div className="specimen-window-bar">
             <span />
             <span />
             <span />
           </div>
-          <div className="specimen-window-body">1440 x 900 · 2x CEL FRAME</div>
+          <div className="specimen-window-body tabular">
+            1440 x 900 at 2x scale
+          </div>
         </div>
       );
 
     case "size-delta":
       return (
-        <div className="specimen-strip halftone specimen-delta" aria-hidden="true">
-          <span className="specimen-size-old tabular">{tool.previewMeta?.before}</span>
-          <span className="specimen-arrow">→</span>
-          <span className="specimen-size-new tabular">{tool.previewMeta?.after}</span>
-          <span className="specimen-savings tabular">{tool.previewMeta?.savings}</span>
+        <div
+          className="specimen-strip halftone specimen-delta"
+          aria-hidden="true"
+        >
+          <span className="specimen-size-old tabular">
+            {tool.previewMeta?.before}
+          </span>
+          <span className="specimen-size-new tabular">
+            {tool.previewMeta?.after}
+          </span>
+          <span className="specimen-savings tabular">
+            {tool.previewMeta?.savings}
+          </span>
         </div>
       );
 
     case "pdf-sign":
       return (
-        <div className="specimen-strip halftone specimen-sign-box" aria-hidden="true">
-          <span className="specimen-sign-tag">SIGN HERE!</span>
-          <span className="specimen-sign-script">Mirabilia Studio Seal</span>
+        <div
+          className="specimen-strip halftone specimen-sign-box"
+          aria-hidden="true"
+        >
+          <span className="sandhya-badge">Signature line</span>
+          <span className="specimen-sign-script">Mirabilia Studio</span>
         </div>
       );
 
     case "pdf-pages":
       return (
-        <div className="specimen-strip halftone specimen-pages-row" aria-hidden="true">
-          <span className="specimen-page-tile tabular">P.01</span>
-          <span className="specimen-page-tile tabular">P.02</span>
-          <span className="specimen-page-tile is-accent tabular">P.03 ↻</span>
+        <div
+          className="specimen-strip halftone specimen-pages-row"
+          aria-hidden="true"
+        >
+          <span className="specimen-page-tile tabular">Page 1</span>
+          <span className="specimen-page-tile tabular">Page 2</span>
+          <span className="specimen-page-tile is-accent tabular">Page 3</span>
         </div>
       );
 
     case "csv-table":
       return (
-        <div className="specimen-strip halftone specimen-table-wrap" aria-hidden="true">
+        <div
+          className="specimen-strip halftone specimen-table-wrap"
+          aria-hidden="true"
+        >
           <table className="specimen-mini-table">
             <thead>
               <tr>
-                <th>id</th>
-                <th>issue</th>
-                <th>studio</th>
-                <th>qty</th>
+                <th>Id</th>
+                <th>Edition</th>
+                <th>City</th>
+                <th style={{ textAlign: "right" }}>Qty</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td className="tabular">01</td>
                 <td>Halftone</td>
-                <td>Kyoto</td>
-                <td className="tabular">12</td>
+                <td>Varanasi</td>
+                <td className="tabular" style={{ textAlign: "right" }}>
+                  12
+                </td>
               </tr>
               <tr>
                 <td className="tabular">02</td>
-                <td>Cel-Ink</td>
-                <td>Brussels</td>
-                <td className="tabular">08</td>
+                <td>Terracotta</td>
+                <td>Jaipur</td>
+                <td className="tabular" style={{ textAlign: "right" }}>
+                  08
+                </td>
               </tr>
               <tr>
                 <td className="tabular">03</td>
-                <td>Bristol</td>
+                <td>Indigo</td>
                 <td>Bengaluru</td>
-                <td className="tabular">21</td>
+                <td className="tabular" style={{ textAlign: "right" }}>
+                  21
+                </td>
               </tr>
             </tbody>
           </table>
@@ -108,15 +132,23 @@ function ToolSpecimen({ tool }) {
 
     case "json-code":
       return (
-        <pre className="specimen-strip halftone specimen-code" aria-hidden="true">
+        <pre
+          className="specimen-strip halftone specimen-code"
+          aria-hidden="true"
+        >
           {`{\n  "studio": "mirabilia",\n  "local": true,\n  "uploads": 0\n}`}
         </pre>
       );
 
     case "regex-box":
       return (
-        <div className="specimen-strip halftone specimen-regex" aria-hidden="true">
-          <code className="specimen-regex-pat">/\d&#123;4&#125;-\d&#123;2&#125;/g</code>
+        <div
+          className="specimen-strip halftone specimen-regex"
+          aria-hidden="true"
+        >
+          <code className="specimen-regex-pat">
+            /\d&#123;4&#125;-\d&#123;2&#125;/g
+          </code>
           <div className="specimen-regex-line">
             issued <mark>2026-03</mark> or <mark>2026-12</mark>
           </div>
@@ -126,38 +158,47 @@ function ToolSpecimen({ tool }) {
     case "markdown-split":
       return (
         <div className="specimen-strip halftone specimen-md" aria-hidden="true">
-          <code># Title · **bold**</code>
-          <span>→</span>
-          <strong>Title · bold</strong>
+          <code># Title, **bold**</code>
+          <strong>Title, bold</strong>
         </div>
       );
 
     case "latex-formula":
       return (
-        <div className="specimen-strip halftone specimen-latex" aria-hidden="true">
-          <code>\sum_&#123;i=1&#125;^n i = \frac&#123;n(n+1)&#125;&#123;2&#125;</code>
+        <div
+          className="specimen-strip halftone specimen-code"
+          aria-hidden="true"
+        >
+          <code>
+            \sum_&#123;i=1&#125;^n i = \frac&#123;n(n+1)&#125;&#123;2&#125;
+          </code>
         </div>
       );
 
     case "text-stats":
       return (
-        <div className="specimen-strip halftone specimen-delta" aria-hidden="true">
+        <div
+          className="specimen-strip halftone specimen-delta"
+          aria-hidden="true"
+        >
           <span className="tabular">42 lines</span>
-          <span>→</span>
           <span className="specimen-size-new tabular">31 unique</span>
         </div>
       );
 
     case "oklch-swatch":
       return (
-        <div className="specimen-strip halftone specimen-color" aria-hidden="true">
+        <div
+          className="specimen-strip halftone specimen-color"
+          aria-hidden="true"
+        >
           <span
             className="specimen-color-chip"
-            style={{ background: "oklch(65% 0.22 25)" }}
+            style={{ background: "var(--saffron-500)" }}
           />
           <div className="specimen-color-codes tabular">
-            <span>#FF5C47</span>
-            <span>oklch(65% .22 25)</span>
+            <span>#EA7424</span>
+            <span>Saffron 500</span>
           </div>
         </div>
       );
@@ -167,43 +208,49 @@ function ToolSpecimen({ tool }) {
         <div className="specimen-strip halftone" aria-hidden="true">
           <div
             className="specimen-grad-strip"
-            style={{
-              background:
-                "linear-gradient(90deg, oklch(91% 0.19 96), oklch(65% 0.22 25), oklch(84% 0.14 222))",
-            }}
+            style={{ background: "var(--sky-dusk)" }}
           />
           <div className="specimen-slider-row" style={{ marginTop: "6px" }}>
-            <span>linear-gradient(90deg)</span>
-            <span>3 stops</span>
+            <span>Dusk horizon</span>
+            <span>4 stops</span>
           </div>
         </div>
       );
 
     case "invoice-doc":
       return (
-        <div className="specimen-strip halftone specimen-doc" aria-hidden="true">
+        <div
+          className="specimen-strip halftone specimen-doc"
+          aria-hidden="true"
+        >
           <div className="specimen-doc-row">
-            <strong>INVOICE #001</strong>
+            <strong>Invoice 001</strong>
             <span className="tabular">$3,480.00</span>
           </div>
-          <div className="specimen-doc-sub">PDF ready · Local render</div>
+          <div className="specimen-doc-sub">Local PDF export</div>
         </div>
       );
 
     case "receipt-doc":
       return (
-        <div className="specimen-strip halftone specimen-doc" aria-hidden="true">
+        <div
+          className="specimen-strip halftone specimen-doc"
+          aria-hidden="true"
+        >
           <div className="specimen-doc-row">
-            <span>Bristol · Ink · Seal</span>
-            <strong className="tabular">PAID $8.32</strong>
+            <span>Paper, ink, print</span>
+            <strong className="tabular">Paid $8.32</strong>
           </div>
-          <div className="specimen-doc-sub">Printable thermal or A4 PDF</div>
+          <div className="specimen-doc-sub">Thermal or A4 format</div>
         </div>
       );
 
     case "aspect-ratios":
       return (
-        <div className="specimen-strip halftone specimen-ratios" aria-hidden="true">
+        <div
+          className="specimen-strip halftone specimen-ratios"
+          aria-hidden="true"
+        >
           <span className="specimen-ratio-pill tabular">1:1</span>
           <span className="specimen-ratio-pill tabular">9:16</span>
           <span className="specimen-ratio-pill tabular">16:9</span>
@@ -212,15 +259,21 @@ function ToolSpecimen({ tool }) {
 
     case "social-limits":
       return (
-        <div className="specimen-strip halftone specimen-delta" aria-hidden="true">
-          <strong className="tabular">1,248</strong>
-          <span>chars · 5 min read</span>
+        <div
+          className="specimen-strip halftone specimen-delta"
+          aria-hidden="true"
+        >
+          <strong className="tabular">1,248 characters</strong>
+          <span>5 min read</span>
         </div>
       );
 
     case "waveform":
       return (
-        <div className="specimen-strip halftone specimen-wave" aria-hidden="true">
+        <div
+          className="specimen-strip halftone specimen-wave"
+          aria-hidden="true"
+        >
           {[32, 68, 92, 48, 84, 100, 60, 42, 78, 90, 52, 36].map((h, i) => (
             <span key={i} style={{ height: `${h}%` }} />
           ))}
@@ -229,16 +282,22 @@ function ToolSpecimen({ tool }) {
 
     case "trim-region":
       return (
-        <div className="specimen-strip halftone specimen-trim" aria-hidden="true">
+        <div
+          className="specimen-strip halftone specimen-trim"
+          aria-hidden="true"
+        >
           <span className="tabular">00:12.4</span>
           <span className="specimen-trim-bar" />
-          <span className="tabular">00:48.0 WAV</span>
+          <span className="tabular">00:48.0</span>
         </div>
       );
 
     case "filmstrip":
       return (
-        <div className="specimen-strip halftone specimen-pages-row" aria-hidden="true">
+        <div
+          className="specimen-strip halftone specimen-pages-row"
+          aria-hidden="true"
+        >
           <span className="specimen-page-tile tabular">00:01</span>
           <span className="specimen-page-tile is-accent tabular">00:05</span>
           <span className="specimen-page-tile tabular">00:10</span>
@@ -257,11 +316,13 @@ function FeaturedToolCard({ tool, category, isSpotlight = false }) {
   return (
     <article
       data-cat={category.id}
-      className={`feat-card press ${isSpotlight ? "is-spotlight" : ""}`}
+      className={`feat-card ${isSpotlight ? "is-spotlight" : ""}`}
     >
       <div className="feat-card-top">
-        <span className={`comic-stamp ${isSpotlight ? "comic-stamp-poppy" : ""}`}>
-          {isSpotlight ? "SPOTLIGHT!" : `${category.name} · PICK`}
+        <span
+          className={`sandhya-badge ${isSpotlight ? "feat-badge-warm" : ""}`}
+        >
+          {isSpotlight ? "Featured" : category.name}
         </span>
         <button
           type="button"
@@ -270,7 +331,12 @@ function FeaturedToolCard({ tool, category, isSpotlight = false }) {
           aria-label={pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
           onClick={() => toggleFavorite(tool.slug, tool.name)}
         >
-          <Star size={15} fill={pinned ? "currentColor" : "none"} aria-hidden="true" />
+          <Star
+            size={16}
+            strokeWidth={1.75}
+            fill={pinned ? "currentColor" : "none"}
+            aria-hidden="true"
+          />
         </button>
       </div>
 
@@ -278,7 +344,10 @@ function FeaturedToolCard({ tool, category, isSpotlight = false }) {
 
       <div className="feat-card-body">
         <h3 className="feat-card-title">
-          <Link to={`/tool/${tool.slug}`} onClick={() => recordToolOpen(tool.slug)}>
+          <Link
+            to={`/tool/${tool.slug}`}
+            onClick={() => recordToolOpen(tool.slug)}
+          >
             {tool.name}
           </Link>
         </h3>
@@ -288,11 +357,10 @@ function FeaturedToolCard({ tool, category, isSpotlight = false }) {
       <div className="feat-card-foot">
         <Link
           to={`/tool/${tool.slug}`}
-          className="feat-open-link"
+          className="btn btn-outline btn-sm"
           onClick={() => recordToolOpen(tool.slug)}
         >
           Open tool
-          <ArrowRight size={14} aria-hidden="true" />
         </Link>
       </div>
     </article>
@@ -304,7 +372,7 @@ function CompactToolRow({ tool }) {
   const pinned = isFavorite(tool.slug);
 
   return (
-    <div className="compact-tool-row press">
+    <div className="compact-tool-row">
       <Link
         to={`/tool/${tool.slug}`}
         className="compact-tool-link"
@@ -323,18 +391,27 @@ function CompactToolRow({ tool }) {
         aria-label={pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
         onClick={() => toggleFavorite(tool.slug, tool.name)}
       >
-        <Star size={14} fill={pinned ? "currentColor" : "none"} aria-hidden="true" />
+        <Star
+          size={16}
+          strokeWidth={1.75}
+          fill={pinned ? "currentColor" : "none"}
+          aria-hidden="true"
+        />
       </button>
     </div>
   );
 }
 
-export default function CategorySections({ selectedChamber = "all", viewMode = "editorial" }) {
+export default function CategorySections({
+  selectedChamber = "all",
+  viewMode = "editorial",
+}) {
   const { recordToolOpen, isFavorite, toggleFavorite } = useWorkspace();
 
   const browserDiagnostics = useMemo(() => {
     const hasCrypto =
-      typeof window !== "undefined" && Boolean(window.crypto && window.crypto.subtle);
+      typeof window !== "undefined" &&
+      Boolean(window.crypto && window.crypto.subtle);
     const hasCanvas = typeof document !== "undefined";
     const hasStorage = (() => {
       try {
@@ -364,33 +441,37 @@ export default function CategorySections({ selectedChamber = "all", viewMode = "
               key={cat.id}
               id={`section-${cat.id}`}
               data-cat={cat.id}
-              className="cat-section"
+              className="cat-section cat-section-ledger"
               aria-labelledby={`heading-${cat.id}`}
             >
               <header className="cat-section-header">
                 <div className="cat-header-left">
-                  <span className="cat-badge cat-header-badge">
-                    <CategoryIcon categoryId={cat.id} size={18} />
+                  <span className="arch-icon-frame">
+                    <CategoryIcon
+                      categoryId={cat.id}
+                      size={22}
+                      strokeWidth={1.75}
+                    />
                   </span>
                   <div>
-                    <span className="comic-stamp tabular">
-                      CHAMBER {cat.index} · {cat.name}
-                    </span>
-                    <h2 id={`heading-${cat.id}`} className="cat-section-title" style={{ marginTop: "6px" }}>
+                    <h2 id={`heading-${cat.id}`} className="cat-section-title">
                       {cat.title}
                     </h2>
+                    <p className="cat-section-sub">
+                      {cat.tagline} (
+                      <span className="tabular">{cat.totalCount}</span> tools)
+                    </p>
                   </div>
                 </div>
                 <Link
                   to={`/category/${cat.id}`}
-                  className="btn btn-secondary btn-sm press"
+                  className="btn btn-outline btn-sm"
                 >
-                  Open chamber (<span className="tabular">{cat.totalCount}</span>)
-                  <ArrowRight size={14} aria-hidden="true" />
+                  Open {cat.name}
                 </Link>
               </header>
 
-              <div className="compact-tools-grid">
+              <div className="compact-tools-list">
                 {tools.map((tool) => (
                   <CompactToolRow key={tool.slug} tool={tool} />
                 ))}
@@ -401,93 +482,136 @@ export default function CategorySections({ selectedChamber = "all", viewMode = "
 
         if (cat.id === "security") {
           return (
-            <section
-              key={cat.id}
-              id={`section-${cat.id}`}
-              data-cat={cat.id}
-              className="cat-section cat-section-privacy halftone"
-              aria-labelledby={`heading-${cat.id}`}
-            >
-              <header className="cat-section-header">
-                <div className="cat-header-left">
-                  <span className="cat-badge cat-header-badge">
-                    <CategoryIcon categoryId={cat.id} size={18} />
-                  </span>
-                  <div>
-                    <span className="comic-stamp comic-stamp-poppy tabular">
-                      CHAMBER {cat.index} · ZERO-UPLOAD GUARANTEE
+            <div key={cat.id} className="ghat-band-wrapper">
+              <div className="ghat-edge" aria-hidden="true" />
+              <section
+                id={`section-${cat.id}`}
+                data-cat={cat.id}
+                className="cat-section cat-section-indigo"
+                aria-labelledby={`heading-${cat.id}`}
+              >
+                <header className="cat-section-header">
+                  <div className="cat-header-left">
+                    <span className="arch-icon-frame is-inverse">
+                      <CategoryIcon
+                        categoryId={cat.id}
+                        size={22}
+                        strokeWidth={1.75}
+                      />
                     </span>
-                    <h2 id={`heading-${cat.id}`} className="cat-section-title" style={{ marginTop: "6px" }}>
-                      Local execution verified in this tab.
-                    </h2>
+                    <div>
+                      <h2
+                        id={`heading-${cat.id}`}
+                        className="cat-section-title"
+                      >
+                        Local execution verified in this tab
+                      </h2>
+                      <p className="cat-section-sub">{cat.tagline}</p>
+                    </div>
                   </div>
-                </div>
-                <Link
-                  to={`/category/${cat.id}`}
-                  className="btn btn-primary btn-sm press"
-                >
-                  All <span className="tabular">{cat.totalCount}</span> security tools
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </header>
+                  <Link
+                    to={`/category/${cat.id}`}
+                    className="btn btn-primary btn-sm"
+                  >
+                    Browse security tools
+                  </Link>
+                </header>
 
-              <div className="privacy-pillars-grid">
-                <div className="privacy-pillar-card">
-                  <div className="pillar-top-row">
-                    <Shield size={18} aria-hidden="true" />
-                    <span className="pillar-live-tag">
-                      <CheckCircle2 size={11} aria-hidden="true" />
-                      {browserDiagnostics.hasCanvas ? "Canvas Active" : "Active"}
-                    </span>
+                <div className="privacy-pillars-grid">
+                  <div className="privacy-pillar-item">
+                    <div className="pillar-top-row">
+                      <Shield size={20} strokeWidth={1.75} aria-hidden="true" />
+                      <span className="pillar-live-tag">
+                        <CheckCircle2
+                          size={13}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        {browserDiagnostics.hasCanvas
+                          ? "Canvas active"
+                          : "Active"}
+                      </span>
+                    </div>
+                    <h3>Zero uploads</h3>
+                    <p>
+                      Files remain in browser memory through Web APIs and are
+                      never sent to a remote server.
+                    </p>
                   </div>
-                  <h3>Zero uploads</h3>
-                  <p>
-                    Files stay in local browser RAM via Web APIs and never touch a remote server.
-                  </p>
-                </div>
-                <div className="privacy-pillar-card">
-                  <div className="pillar-top-row">
-                    <UserX size={18} aria-hidden="true" />
-                    <span className="pillar-live-tag">
-                      <CheckCircle2 size={11} aria-hidden="true" />
-                      {browserDiagnostics.hasStorage ? "Local Vault" : "Session"}
-                    </span>
-                  </div>
-                  <h3>No account</h3>
-                  <p>Nothing to sign up for. Pinned tools and history stay inside this browser.</p>
-                </div>
-                <div className="privacy-pillar-card">
-                  <div className="pillar-top-row">
-                    <Cpu size={18} aria-hidden="true" />
-                    <span className="pillar-live-tag">
-                      <CheckCircle2 size={11} aria-hidden="true" />
-                      {browserDiagnostics.hasCrypto ? "WebCrypto Ready" : "Active"}
-                    </span>
-                  </div>
-                  <h3>Hardware crypto</h3>
-                  <p>Passwords, hashes, and UUIDs run directly on native browser crypto primitives.</p>
-                </div>
-                <div className="privacy-pillar-card">
-                  <div className="pillar-top-row">
-                    <WifiOff size={18} aria-hidden="true" />
-                    <span className="pillar-live-tag">
-                      <CheckCircle2 size={11} aria-hidden="true" />
-                      Offline Ready
-                    </span>
-                  </div>
-                  <h3>Air-gapped safe</h3>
-                  <p>
-                    Once loaded, every Mirabilia tool continues running offline.
-                  </p>
-                </div>
-              </div>
 
-              <div className="compact-tools-grid">
-                {tools.map((tool) => (
-                  <CompactToolRow key={tool.slug} tool={tool} />
-                ))}
-              </div>
-            </section>
+                  <div className="privacy-pillar-item">
+                    <div className="pillar-top-row">
+                      <UserX size={20} strokeWidth={1.75} aria-hidden="true" />
+                      <span className="pillar-live-tag">
+                        <CheckCircle2
+                          size={13}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        {browserDiagnostics.hasStorage
+                          ? "Local storage"
+                          : "Session only"}
+                      </span>
+                    </div>
+                    <h3>No account</h3>
+                    <p>
+                      Nothing to sign up for. Pinned tools and recent activity
+                      stay inside this browser.
+                    </p>
+                  </div>
+
+                  <div className="privacy-pillar-item">
+                    <div className="pillar-top-row">
+                      <Cpu size={20} strokeWidth={1.75} aria-hidden="true" />
+                      <span className="pillar-live-tag">
+                        <CheckCircle2
+                          size={13}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        {browserDiagnostics.hasCrypto
+                          ? "WebCrypto ready"
+                          : "Active"}
+                      </span>
+                    </div>
+                    <h3>Browser crypto</h3>
+                    <p>
+                      Passwords, hashes, and UUIDs run directly on native
+                      browser cryptography APIs.
+                    </p>
+                  </div>
+
+                  <div className="privacy-pillar-item">
+                    <div className="pillar-top-row">
+                      <WifiOff
+                        size={20}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span className="pillar-live-tag">
+                        <CheckCircle2
+                          size={13}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        Offline ready
+                      </span>
+                    </div>
+                    <h3>Works offline</h3>
+                    <p>
+                      Once loaded, Mirabilia utilities continue working without
+                      an active network connection.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="compact-tools-list is-inverse">
+                  {tools.map((tool) => (
+                    <CompactToolRow key={tool.slug} tool={tool} />
+                  ))}
+                </div>
+              </section>
+            </div>
           );
         }
 
@@ -502,14 +626,15 @@ export default function CategorySections({ selectedChamber = "all", viewMode = "
             >
               <header className="cat-section-header">
                 <div className="cat-header-left">
-                  <span className="cat-badge cat-header-badge">
-                    <CategoryIcon categoryId={cat.id} size={18} />
+                  <span className="arch-icon-frame">
+                    <CategoryIcon
+                      categoryId={cat.id}
+                      size={22}
+                      strokeWidth={1.75}
+                    />
                   </span>
                   <div>
-                    <span className="comic-stamp tabular">
-                      CHAMBER {cat.index} · {cat.name}
-                    </span>
-                    <h2 id={`heading-${cat.id}`} className="cat-section-title" style={{ marginTop: "6px" }}>
+                    <h2 id={`heading-${cat.id}`} className="cat-section-title">
                       {cat.title}
                     </h2>
                     <p className="cat-section-sub">{cat.tagline}</p>
@@ -517,10 +642,10 @@ export default function CategorySections({ selectedChamber = "all", viewMode = "
                 </div>
                 <Link
                   to={`/category/${cat.id}`}
-                  className="btn btn-secondary btn-sm press"
+                  className="btn btn-outline btn-sm"
                 >
-                  All <span className="tabular">{cat.totalCount}</span> {cat.name} tools
-                  <ArrowRight size={14} aria-hidden="true" />
+                  All <span className="tabular">{cat.totalCount}</span>{" "}
+                  {cat.name.toLowerCase()} tools
                 </Link>
               </header>
 
@@ -531,11 +656,11 @@ export default function CategorySections({ selectedChamber = "all", viewMode = "
                     <article
                       key={tool.slug}
                       role="listitem"
-                      className="swimlane-card press"
+                      className="swimlane-card"
                     >
                       <div className="swimlane-card-top">
-                        <span className="swimlane-num tabular">
-                          PANEL 0{idx + 1} · {tool.badge}
+                        <span className="sandhya-badge tabular">
+                          {String(idx + 1).padStart(2, "0")}
                         </span>
                         <button
                           type="button"
@@ -547,7 +672,8 @@ export default function CategorySections({ selectedChamber = "all", viewMode = "
                           onClick={() => toggleFavorite(tool.slug, tool.name)}
                         >
                           <Star
-                            size={14}
+                            size={16}
+                            strokeWidth={1.75}
                             fill={pinned ? "currentColor" : "none"}
                             aria-hidden="true"
                           />
@@ -564,11 +690,11 @@ export default function CategorySections({ selectedChamber = "all", viewMode = "
                       <p className="feat-card-desc">{tool.shortDesc}</p>
                       <Link
                         to={`/tool/${tool.slug}`}
-                        className="feat-open-link"
+                        className="btn btn-outline btn-sm"
+                        style={{ alignSelf: "flex-start" }}
                         onClick={() => recordToolOpen(tool.slug)}
                       >
-                        Launch
-                        <ArrowRight size={14} aria-hidden="true" />
+                        Open tool
                       </Link>
                     </article>
                   );
@@ -579,7 +705,8 @@ export default function CategorySections({ selectedChamber = "all", viewMode = "
         }
 
         const isTintedBand = cat.layout === "tinted-band";
-        const isAsymmetricBento = cat.layout === "bento" && featured.length === 3;
+        const isAsymmetricBento =
+          cat.layout === "bento" && featured.length === 3;
         const isSplitTwo =
           cat.layout === "split-workbench" ||
           cat.layout === "swatch-stage" ||
@@ -590,62 +717,69 @@ export default function CategorySections({ selectedChamber = "all", viewMode = "
             key={cat.id}
             id={`section-${cat.id}`}
             data-cat={cat.id}
-            className={`cat-section ${isTintedBand ? "cat-section-tinted halftone" : ""}`}
+            className={`cat-section ${isTintedBand ? "cat-section-tinted" : ""}`}
             aria-labelledby={`heading-${cat.id}`}
           >
-            <header className="cat-section-header">
-              <div className="cat-header-left">
-                <span className="cat-badge cat-header-badge">
-                  <CategoryIcon categoryId={cat.id} size={18} />
-                </span>
-                <div>
-                  <span className="comic-stamp tabular">
-                    CHAMBER {cat.index} · {cat.name}
+            {isTintedBand && (
+              <div className="jali-strip band-top-jali" aria-hidden="true" />
+            )}
+
+            <div className={isTintedBand ? "cat-tinted-inner" : ""}>
+              <header className="cat-section-header">
+                <div className="cat-header-left">
+                  <span className="arch-icon-frame">
+                    <CategoryIcon
+                      categoryId={cat.id}
+                      size={22}
+                      strokeWidth={1.75}
+                    />
                   </span>
-                  <h2 id={`heading-${cat.id}`} className="cat-section-title" style={{ marginTop: "6px" }}>
-                    {cat.title}
-                  </h2>
-                  <p className="cat-section-sub">{cat.tagline}</p>
+                  <div>
+                    <h2 id={`heading-${cat.id}`} className="cat-section-title">
+                      {cat.title}
+                    </h2>
+                    <p className="cat-section-sub">{cat.tagline}</p>
+                  </div>
                 </div>
-              </div>
 
-              <Link
-                to={`/category/${cat.id}`}
-                className="btn btn-secondary btn-sm press"
-              >
-                All <span className="tabular">{cat.totalCount}</span> {cat.name} tools
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            </header>
+                <Link
+                  to={`/category/${cat.id}`}
+                  className="btn btn-outline btn-sm"
+                >
+                  All <span className="tabular">{cat.totalCount}</span>{" "}
+                  {cat.name.toLowerCase()} tools
+                </Link>
+              </header>
 
-            {featured.length > 0 && (
-              <div
-                className={`featured-grid ${
-                  isAsymmetricBento
-                    ? "featured-grid-bento"
-                    : isSplitTwo
-                    ? "featured-grid-two"
-                    : "featured-grid-three"
-                }`}
-              >
-                {featured.map((tool, idx) => (
-                  <FeaturedToolCard
-                    key={tool.slug}
-                    tool={tool}
-                    category={cat}
-                    isSpotlight={isAsymmetricBento && idx === 0}
-                  />
-                ))}
-              </div>
-            )}
+              {featured.length > 0 && (
+                <div
+                  className={`featured-grid ${
+                    isAsymmetricBento
+                      ? "featured-grid-bento"
+                      : isSplitTwo
+                        ? "featured-grid-two"
+                        : "featured-grid-three"
+                  }`}
+                >
+                  {featured.map((tool, idx) => (
+                    <FeaturedToolCard
+                      key={tool.slug}
+                      tool={tool}
+                      category={cat}
+                      isSpotlight={isAsymmetricBento && idx === 0}
+                    />
+                  ))}
+                </div>
+              )}
 
-            {rest.length > 0 && (
-              <div className="compact-tools-grid">
-                {rest.map((tool) => (
-                  <CompactToolRow key={tool.slug} tool={tool} />
-                ))}
-              </div>
-            )}
+              {rest.length > 0 && (
+                <div className="compact-tools-list">
+                  {rest.map((tool) => (
+                    <CompactToolRow key={tool.slug} tool={tool} />
+                  ))}
+                </div>
+              )}
+            </div>
           </section>
         );
       })}

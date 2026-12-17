@@ -1,15 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  Upload,
-  ClipboardPaste,
-  ShieldCheck,
-  Search,
-  ArrowRight,
-  FileCheck2,
-  X,
-  Sparkles,
-} from "lucide-react";
+import { Upload, ClipboardPaste, Search, FileCheck2, X } from "lucide-react";
 import {
   CATEGORIES,
   DROP_FILE_TYPES,
@@ -18,7 +9,7 @@ import {
   detectInputPayload,
 } from "../data/toolsCatalog";
 import { useWorkspace } from "../hooks/useMirabiliaWorkspace";
-import { ComicStarburstSeal } from "./CategoryIcon";
+import { BoatSilhouette, DiyaIcon } from "./CategoryIcon";
 
 export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
   const { setCommandOpen, setDroppedPayload, recordToolOpen, commandOpen } =
@@ -44,7 +35,7 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
         detectedType: result?.detectedType || "File",
       });
     },
-    [setDroppedPayload]
+    [setDroppedPayload],
   );
 
   const processPastedText = useCallback(
@@ -55,12 +46,12 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
       setDroppedPayload({
         kind: "text",
         text,
-        name: "Pasted specimen",
+        name: "Pasted text",
         detectedType: result?.detectedType || "Text",
       });
       setPasteMode(false);
     },
-    [setDroppedPayload]
+    [setDroppedPayload],
   );
 
   useEffect(() => {
@@ -114,92 +105,88 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
   };
 
   return (
-    <section className="hero-bench" aria-labelledby="hero-heading">
-      {/* Left Comic Splash Panel */}
-      <div className="comic-splash-panel halftone">
-        <div className="hero-eyebrow-row">
-          <span className="comic-stamp comic-stamp-poppy">
-            <Sparkles size={12} aria-hidden="true" />
-            ISSUE #01 · MIRABILIA STUDIO
-          </span>
-          <span className="local-pill">
-            <span className="local-dot" aria-hidden="true" />
-            100% Browser-Local
-          </span>
-        </div>
+    <section className="hero-asymmetric" aria-labelledby="hero-heading">
+      {/* Left 7 columns — Calm open sky zone */}
+      <div className="hero-calm-zone">
+        <p className="hero-kicker">Browser-local utility studio</p>
 
-        <div className="hero-headline-stage">
-          <h1 id="hero-heading" className="hero-title">
-            Pocket-sized{" "}
-            <span className="hero-comic-mark">super-tools.</span> Zero cloud
-            uploads.
-          </h1>
-          <ComicStarburstSeal />
-        </div>
+        <h1 id="hero-heading" className="hero-title">
+          Everyday tools that stay inside your browser tab.
+        </h1>
 
         <p className="hero-lead">
-          Welcome to <strong>Mirabilia</strong>: a cel-shaded studio of{" "}
-          <span className="tabular">{TOTAL_TOOLS_COUNT}</span> browser-local
-          utilities across <span className="tabular">{CATEGORIES.length}</span>{" "}
-          chambers. Edit photos, merge PDFs, clean CSV &amp; JSON, test regex,
-          generate keys, and convert media right in your tab.
+          Mirabilia gathers <span className="tabular">{TOTAL_TOOLS_COUNT}</span>{" "}
+          client-side tools across{" "}
+          <span className="tabular">{CATEGORIES.length}</span> categories. Edit
+          images, merge PDFs, clean CSV and JSON, test regex, and convert media
+          with nothing uploaded.
         </p>
 
-        {/* Comic Caption Live Filter */}
-        <div className="hero-inline-search">
-          <Search size={18} className="cmd-input-icon" aria-hidden="true" />
-          <label htmlFor="mirabilia-inline-filter" className="sr-only">
-            Filter tools by name, format, or action
+        {/* Live inline search field (Sandhya Section 9.2) */}
+        <div className="hero-search-group">
+          <label
+            htmlFor="mirabilia-inline-filter"
+            className="hero-search-label"
+          >
+            Search tools by name or format
           </label>
-          <input
-            id="mirabilia-inline-filter"
-            type="text"
-            className="hero-inline-input"
-            placeholder="Find a tool fast (JSON, EXIF, PDF, OKLCH, UUID)..."
-            value={inlineQuery}
-            onChange={(e) => onInlineQueryChange(e.target.value)}
-          />
-          {inlineQuery ? (
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={() => onInlineQueryChange("")}
-            >
-              Reset
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="hero-kbd-trigger"
-              onClick={() => setCommandOpen(true)}
-              aria-label="Open Command-K palette"
-            >
-              <kbd className="kbd">⌘</kbd>
-              <kbd className="kbd">K</kbd>
-            </button>
-          )}
+          <div className="hero-search-bar">
+            <Search
+              size={20}
+              strokeWidth={1.75}
+              className="hero-search-icon"
+              aria-hidden="true"
+            />
+            <input
+              id="mirabilia-inline-filter"
+              type="text"
+              className="sandhya-input hero-search-input"
+              placeholder="Try JSON, EXIF, PDF, OKLCH, or UUID"
+              value={inlineQuery}
+              onChange={(e) => onInlineQueryChange(e.target.value)}
+            />
+            {inlineQuery ? (
+              <button
+                type="button"
+                className="btn btn-outline btn-sm hero-search-action"
+                onClick={() => onInlineQueryChange("")}
+              >
+                Clear
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="hero-kbd-trigger"
+                onClick={() => setCommandOpen(true)}
+                aria-label="Open command search (Command K)"
+              >
+                <kbd className="kbd">⌘</kbd>
+                <kbd className="kbd">K</kbd>
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* 3-Panel Color-Blocked Comic Stats */}
-        <dl className="hero-telemetry-grid">
-          <div className="telemetry-cell is-banana">
-            <dt className="telemetry-label">Total Tools</dt>
-            <dd className="telemetry-value tabular">{TOTAL_TOOLS_COUNT}</dd>
+        {/* Quiet typographic stat strip (Section 9.6 — no neon boxed counters) */}
+        <dl className="hero-stats-row">
+          <div className="hero-stat">
+            <dt className="hero-stat-label">Tools ready</dt>
+            <dd className="hero-stat-value tabular">{TOTAL_TOOLS_COUNT}</dd>
           </div>
-          <div className="telemetry-cell is-sky">
-            <dt className="telemetry-label">Chambers</dt>
-            <dd className="telemetry-value tabular">{CATEGORIES.length}</dd>
+          <div className="hero-stat">
+            <dt className="hero-stat-label">Categories</dt>
+            <dd className="hero-stat-value tabular">{CATEGORIES.length}</dd>
           </div>
-          <div className="telemetry-cell is-mint">
-            <dt className="telemetry-label">Uploaded</dt>
-            <dd className="telemetry-value tabular">0 KB</dd>
+          <div className="hero-stat">
+            <dt className="hero-stat-label">Data uploaded</dt>
+            <dd className="hero-stat-value tabular">0 KB</dd>
           </div>
         </dl>
       </div>
 
-      {/* Right Comic Drop-Tray Panel */}
+      {/* Right 5 columns — Dense pointed-arch dusk scene + drop-tray */}
       <div
-        className={`comic-drop-panel ${isDragging ? "is-dragging" : ""}`}
+        className={`hero-arch-scene halftone-coarse ${isDragging ? "is-dragging" : ""}`}
         onDragOver={(e) => {
           e.preventDefault();
           setIsDragging(true);
@@ -212,25 +199,48 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
           if (file) processFile(file);
         }}
       >
-        <div className="specimen-tray-tab">
-          <span className="comic-stamp comic-stamp-sky">DROP PANEL</span>
-          <span className="local-pill">
-            <ShieldCheck size={13} aria-hidden="true" />
-            RAM Only
-          </span>
+        {/* Single memorable orchestrated element: rising saffron sun */}
+        <div className="hero-sky-stage" aria-hidden="true">
+          <div className="hero-sun-disc halftone-coarse animate-sunrise" />
+          <div className="hero-ghat-horizon">
+            <svg
+              viewBox="0 0 420 64"
+              preserveAspectRatio="none"
+              className="hero-ghat-steps-svg"
+            >
+              <path
+                d="M0 64V38h44V28h56v12h38V18h26V10h12V2h4v8h12v14h42v12h54V26h62v14h70v24Z"
+                fill="#1E2450"
+              />
+            </svg>
+            <div className="hero-river-band">
+              <BoatSilhouette className="hero-boat" />
+              <div className="hero-diya-pair">
+                <DiyaIcon size={24} className="animate-flicker" />
+                <DiyaIcon
+                  size={18}
+                  className="animate-flicker"
+                  style={{ animationDelay: "1.1s" }}
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="speech-bubble">
-          Drop or paste any file below, and I&apos;ll sniff its bytes locally
-          and open the right tool!
-        </div>
+        {/* Crisp paper drop-tray card anchored in the arch */}
+        <div className="hero-drop-card">
+          <h2 className="hero-drop-title">Drop a file or paste text</h2>
+          <p className="hero-drop-sub">
+            Bytes are inspected locally to suggest a matching tool.
+          </p>
 
-        <div className="specimen-tray-well halftone-pop">
-          <h2 className="dropzone-heading">Drop anything here!</h2>
-
-          <div className="dropzone-format-chips" aria-label="Supported artifact types">
+          <div className="dropzone-format-chips" aria-label="Supported formats">
             {DROP_FILE_TYPES.map((ft) => (
-              <span key={ft.id} data-cat={ft.category} className="drop-format-chip">
+              <span
+                key={ft.id}
+                data-cat={ft.category}
+                className="drop-format-chip"
+              >
                 <span className="drop-format-dot" aria-hidden="true" />
                 {ft.label}
               </span>
@@ -251,48 +261,47 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
             />
             <button
               type="button"
-              className="btn btn-poppy press"
+              className="btn btn-primary"
               onClick={() => fileInputRef.current?.click()}
             >
-              <Upload size={16} aria-hidden="true" />
+              <Upload size={18} strokeWidth={1.75} aria-hidden="true" />
               Choose file
             </button>
 
             <button
               type="button"
-              className="btn btn-primary press"
+              className="btn btn-outline"
               onClick={handlePasteButton}
             >
-              <ClipboardPaste size={16} aria-hidden="true" />
+              <ClipboardPaste size={18} strokeWidth={1.75} aria-hidden="true" />
               Paste
-              <kbd className="kbd">⌘V</kbd>
             </button>
           </div>
 
           {pasteMode && (
             <div className="dropzone-paste-box">
               <label htmlFor="drop-paste-area" className="sr-only">
-                Paste JSON, CSV, SVG, or text snippet
+                Paste JSON, CSV, SVG, or text
               </label>
               <textarea
                 id="drop-paste-area"
                 rows={3}
                 className="dropzone-paste-textarea"
-                placeholder="Paste JSON, CSV rows, SVG markup, or text..."
+                placeholder="Paste JSON, CSV rows, SVG markup, or plain text"
                 value={pasteDraft}
                 onChange={(e) => setPasteDraft(e.target.value)}
               />
-              <div style={{ display: "flex", gap: "8px", justifyContent: "flex-end" }}>
+              <div className="dropzone-paste-actions">
                 <button
                   type="button"
-                  className="btn btn-secondary btn-sm"
+                  className="btn btn-outline btn-sm"
                   onClick={() => setPasteMode(false)}
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
-                  className="btn btn-primary btn-sm"
+                  className="btn btn-secondary-ink btn-sm"
                   onClick={() => processPastedText(pasteDraft)}
                 >
                   Detect format
@@ -304,10 +313,12 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
           {detection && (
             <div className="dropzone-result" role="status" aria-live="polite">
               <div className="dropzone-result-head">
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                  <FileCheck2 size={16} aria-hidden="true" />
-                  <strong>Sniffed {detection.detectedType}:</strong>{" "}
-                  <span className="dropzone-result-name">{detection.summary}</span>
+                <span className="dropzone-result-meta">
+                  <FileCheck2 size={16} strokeWidth={1.75} aria-hidden="true" />
+                  <span>
+                    <strong>Detected {detection.detectedType}:</strong>{" "}
+                    {detection.summary}
+                  </span>
                 </span>
                 <button
                   type="button"
@@ -318,7 +329,7 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
                     setDroppedPayload(null);
                   }}
                 >
-                  <X size={14} aria-hidden="true" />
+                  <X size={16} strokeWidth={1.75} aria-hidden="true" />
                 </button>
               </div>
               <div className="dropzone-result-tools">
@@ -329,12 +340,10 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
                     <button
                       key={slug}
                       type="button"
-                      data-cat={t.category}
-                      className="drop-rec-btn press"
+                      className="btn btn-outline btn-sm"
                       onClick={() => openRecommendedTool(slug)}
                     >
                       Open {t.name}
-                      <ArrowRight size={13} aria-hidden="true" />
                     </button>
                   );
                 })}

@@ -1,7 +1,12 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, Star, CornerDownLeft, X } from "lucide-react";
-import { CATEGORIES, TOOLS, MOST_USED_TOOLS, CATEGORY_MAP } from "../data/toolsCatalog";
+import {
+  CATEGORIES,
+  TOOLS,
+  MOST_USED_TOOLS,
+  CATEGORY_MAP,
+} from "../data/toolsCatalog";
 import { useWorkspace } from "../hooks/useMirabiliaWorkspace";
 import { CategoryIcon } from "./CategoryIcon";
 import "./CommandSearchModal.css";
@@ -81,14 +86,14 @@ export default function CommandSearchModal() {
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setActiveIndex((prev) =>
-        filteredTools.length > 0 ? (prev + 1) % filteredTools.length : 0
+        filteredTools.length > 0 ? (prev + 1) % filteredTools.length : 0,
       );
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setActiveIndex((prev) =>
         filteredTools.length > 0
           ? (prev - 1 + filteredTools.length) % filteredTools.length
-          : 0
+          : 0,
       );
     } else if (e.key === "Enter" && filteredTools[activeIndex]) {
       e.preventDefault();
@@ -152,7 +157,11 @@ export default function CommandSearchModal() {
           </button>
         </div>
 
-        <div className="cmd-filter-strip" role="group" aria-label="Filter by category">
+        <div
+          className="cmd-filter-strip"
+          role="group"
+          aria-label="Filter by category"
+        >
           <button
             type="button"
             className="cmd-cat-chip"
@@ -169,7 +178,9 @@ export default function CommandSearchModal() {
               className="cmd-cat-chip"
               aria-pressed={selectedCategory === cat.id}
               onClick={() =>
-                setSelectedCategory((prev) => (prev === cat.id ? "all" : cat.id))
+                setSelectedCategory((prev) =>
+                  prev === cat.id ? "all" : cat.id,
+                )
               }
             >
               <span className="cmd-cat-dot" aria-hidden="true" />
@@ -184,8 +195,8 @@ export default function CommandSearchModal() {
               {query.trim()
                 ? `Matches (${filteredTools.length})`
                 : selectedCategory === "all"
-                ? "Most reached for"
-                : `${CATEGORY_MAP[selectedCategory]?.title} (${filteredTools.length})`}
+                  ? "Most reached for"
+                  : `${CATEGORY_MAP[selectedCategory]?.title} (${filteredTools.length})`}
             </span>
             <span>Runs locally</span>
           </div>
@@ -228,7 +239,9 @@ export default function CommandSearchModal() {
                     type="button"
                     className="cmd-star-btn"
                     aria-pressed={pinned}
-                    aria-label={pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`}
+                    aria-label={
+                      pinned ? `Unpin ${tool.name}` : `Pin ${tool.name}`
+                    }
                     onClick={() => toggleFavorite(tool.slug, tool.name)}
                   >
                     <Star

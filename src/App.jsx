@@ -5,6 +5,7 @@ import {
   useWorkspaceState,
 } from "./hooks/useMirabiliaWorkspace";
 import AppShell from "./components/AppShell";
+import SplashScreen from "./components/SplashScreen";
 import HomePage from "./pages/HomePage";
 import CategoryPage from "./pages/CategoryPage";
 import ToolWorkbenchPage from "./pages/ToolWorkbenchPage";
@@ -23,6 +24,7 @@ function App() {
 
   return (
     <WorkspaceContext.Provider value={workspace}>
+      <SplashScreen />
       <ScrollManager />
       <AppShell>
         <Routes>

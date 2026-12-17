@@ -211,7 +211,7 @@ export default function HomePage() {
               <ChhatriEmptyIcon size={40} />
               <p>
                 No pinned tools yet. Select the star icon on any tool to keep it
-                ready for quick offline access.
+                ready for quick browser access.
               </p>
             </div>
           ) : (

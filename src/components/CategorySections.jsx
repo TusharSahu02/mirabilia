@@ -595,13 +595,13 @@ export default function CategorySections({
                           strokeWidth={1.75}
                           aria-hidden="true"
                         />
-                        Offline ready
+                        In-browser
                       </span>
                     </div>
-                    <h3>Works offline</h3>
+                    <h3>Runs in your browser</h3>
                     <p>
-                      Once loaded, Mirabilia utilities continue working without
-                      an active network connection.
+                      Tools process inputs directly in your browser tab rather
+                      than shipping files to a remote backend.
                     </p>
                   </div>
                 </div>

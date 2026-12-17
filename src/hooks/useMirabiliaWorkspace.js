@@ -7,7 +7,6 @@ import {
 } from "react";
 
 const STORAGE_KEYS = {
-  THEME: "mirabilia-theme",
   FAVORITES: "mirabilia-favorites",
   RECENT: "mirabilia-recent",
   SIDEBAR: "mirabilia-sidebar-collapsed",
@@ -26,18 +25,6 @@ function readJson(key, fallback) {
 export const WorkspaceContext = createContext(null);
 
 export function useWorkspaceState() {
-  const [theme, setTheme] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
-      if (saved === "dark" || saved === "light") return saved;
-      return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    } catch {
-      return "light";
-    }
-  });
-
   const [favorites, setFavorites] = useState(() =>
     readJson(STORAGE_KEYS.FAVORITES, []),
   );
@@ -54,15 +41,6 @@ export function useWorkspaceState() {
   const [browseOpen, setBrowseOpen] = useState(false);
   const [toast, setToast] = useState(null);
   const [droppedPayload, setDroppedPayload] = useState(null);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem(STORAGE_KEYS.THEME, theme);
-    } catch {
-      // Ignore storage quota issues
-    }
-  }, [theme]);
 
   useEffect(() => {
     try {
@@ -128,10 +106,6 @@ export function useWorkspaceState() {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
-  }, []);
-
   const toggleFavorite = useCallback((slug, toolName) => {
     setFavorites((prev) => {
       const exists = prev.includes(slug);
@@ -175,8 +149,6 @@ export function useWorkspaceState() {
   }, []);
 
   return {
-    theme,
-    toggleTheme,
     favorites,
     toggleFavorite,
     isFavorite,

@@ -29,34 +29,36 @@ _Sandhya_ (संध्या) means twilight. The system is reverse-engineered 
 
 ```css
 :root {
-  /* Paper (backgrounds, the cream and sand of the print stock) */
-  --paper-50: #fff7ea; /* page background */
-  --paper-100: #fce9cf; /* raised surface, nav, cards */
-  --paper-200: #f6d3aa; /* sunken surface, disabled, hover wash */
+  color-scheme: light;
+
+  /* Paper (warm cotton rag stock; smooth raised cards sit cleanly on top) */
+  --paper-50: #faf0df; /* page background: warm rag cream */
+  --paper-100: #fff8ec; /* raised surface, nav, cards: crisp top stock */
+  --paper-200: #f1dec1; /* sunken surface, chips, table header, hover wash */
   --paper-300: #edb885; /* peach sky tone, decorative only */
 
   /* Saffron (the sun, flags, diya glow: the primary action color) */
   --saffron-300: #f7a866;
   --saffron-400: #f28f43;
-  --saffron-500: #ea7424; /* primary brand / sun */
+  --saffron-500: #ec7420; /* primary brand / sun (5.48:1 w/ indigo-900) */
   --saffron-600: #cf5e14; /* pressed, large text on paper only */
 
   /* Terracotta (sandstone walls and arches: secondary warm) */
   --terracotta-500: #c2532b;
-  --terracotta-600: #a64322; /* links, text accents on paper (5.7:1) */
-  --terracotta-700: #85341b;
+  --terracotta-600: #b54322; /* links, text accents (4.91:1 on paper-50, 5.25:1 on paper-100) */
+  --terracotta-700: #8d3117; /* high-contrast terracotta on sunken stock */
 
   /* Indigo (the ink: text, borders, silhouettes) */
   --indigo-400: #5560a8;
   --indigo-500: #3a4690;
-  --indigo-600: #2f3a7a;
+  --indigo-600: #3b436e; /* muted text (8.40:1 on paper-50, 8.98:1 on paper-100) */
   --indigo-700: #272f66;
-  --indigo-800: #1e2450; /* borders, strong text */
-  --indigo-900: #151a3c; /* body text, darkest surface */
-  --indigo-950: #0d1030; /* shadows in dark mode */
+  --indigo-800: #1e254b; /* borders, strong architectural bands */
+  --indigo-900: #171e3f; /* body text, darkest ink surface */
+  --indigo-950: #0f142d; /* deepest ink accents */
 
   /* Lapis (the cool leaf blue from the terrace artwork: info, focus) */
-  --lapis-500: #2c4a80;
+  --lapis-500: #26467a; /* 8.30:1 on paper-50 */
   --lapis-300: #8fa6d0;
 
   /* Functional (muted to sit inside the print palette) */
@@ -85,7 +87,7 @@ _Sandhya_ (संध्या) means twilight. The system is reverse-engineered 
   --text-link-hover: var(--terracotta-700);
 
   --border: var(--indigo-800); /* the "ink line" */
-  --border-soft: rgb(30 36 80 / 0.25);
+  --border-soft: rgb(23 30 63 / 0.2);
 
   --accent: var(--saffron-500);
   --accent-ink: var(
@@ -104,34 +106,19 @@ _Sandhya_ (संध्या) means twilight. The system is reverse-engineered 
 }
 ```
 
-### 2.3 Dark mode ("Night ghat")
+### 2.3 Light mode only
 
-```css
-:root[data-theme="dark"] {
-  --bg: var(--indigo-900);
-  --bg-raised: var(--indigo-800);
-  --bg-sunken: var(--indigo-950);
-  --text: var(--paper-100);
-  --text-muted: var(--paper-300);
-  --text-link: var(--saffron-300);
-  --border: rgb(252 233 207 / 0.55);
-  --border-soft: rgb(252 233 207 / 0.18);
-  --focus: var(--saffron-300);
-  --shadow-ink: var(--indigo-950);
-}
-```
-
-In dark mode the saffron stays saffron and glows like a diya. Do not invert to pure black.
+Mirabilia is intentionally **light mode only** (`color-scheme: light`). The visual identity depends on warm cream rag paper taking up most of the canvas with deep indigo used strictly as ink, shadows, and architectural bands (such as the Security band and footer). Do not add a dark-mode toggle or invert the canvas.
 
 ### 2.4 Gradients (only two exist)
 
 ```css
 --sky-dusk: linear-gradient(
   180deg,
-  #b8735f 0%,
-  #e58f5e 40%,
-  #f6b27e 75%,
-  #fad2a4 100%
+  #d9682b 0%,
+  #ee914e 36%,
+  #faba70 72%,
+  #fde3b8 100%
 ); /* ghat sky */
 --sky-day: linear-gradient(180deg, #f2c9a0 0%, #f8ddba 100%); /* terrace sky */
 ```
@@ -294,9 +281,10 @@ The halftone screen is the print soul of the artwork. It is a surface treatment,
 
 Rules:
 
-1. Apply the halftone to the page background at 0.12 opacity, to hero scenes, the sun and image frames.
-2. Never layer the texture over body text, inputs or form controls. Keep it behind with `z-index`.
-3. The texture is off when `prefers-contrast: more` is set.
+1. Apply the laid cotton-rag paper texture (`--paper-vignette`, `--paper-laid`, fine `--paper-tooth` — no low-frequency cloud mottle) to the raw `body` background and `--bg-sunken` bands; keep raised cards (`--bg-raised`) smooth so they separate cleanly off the stock like cut paper overlays.
+2. Use a rotated `28deg` SVG `<pattern>` halftone screen on hero scenes, the sun, and specimen strips to avoid 90-degree screen-door moire.
+3. Never layer texture over body text, inputs or form controls. Keep pseudo-element screens behind content with `z-index: -1`.
+4. All textures are off when `prefers-contrast: more` is set.
 
 ### 4.1 Photography and imagery
 
@@ -796,34 +784,33 @@ Variants:
 import type { Config } from "tailwindcss";
 
 export default {
-  darkMode: ["class", '[data-theme="dark"]'],
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         paper: {
-          50: "#FFF7EA",
-          100: "#FCE9CF",
-          200: "#F6D3AA",
+          50: "#FAF0DF",
+          100: "#FFF8EC",
+          200: "#F1DEC1",
           300: "#EDB885",
         },
         saffron: {
           300: "#F7A866",
           400: "#F28F43",
-          500: "#EA7424",
+          500: "#EC7420",
           600: "#CF5E14",
         },
-        terracotta: { 500: "#C2532B", 600: "#A64322", 700: "#85341B" },
+        terracotta: { 500: "#C2532B", 600: "#B54322", 700: "#8D3117" },
         indigo: {
           400: "#5560A8",
           500: "#3A4690",
-          600: "#2F3A7A",
+          600: "#3B436E",
           700: "#272F66",
-          800: "#1E2450",
-          900: "#151A3C",
-          950: "#0D1030",
+          800: "#1E254B",
+          900: "#171E3F",
+          950: "#0F142D",
         },
-        lapis: { 300: "#8FA6D0", 500: "#2C4A80" },
+        lapis: { 300: "#8FA6D0", 500: "#26467A" },
         sage: { 100: "#E3EBD6", 600: "#4F7040" },
         marigold: { 100: "#FBEBC2", 500: "#E2A32A" },
         vermilion: { 100: "#F8D9D2", 600: "#B3261E" },

@@ -1,36 +1,38 @@
 /* ==========================================================================
-   Sandhya Design System — Tokens (strictly per DESIGN.md)
+   Sandhya Design System — Light-Mode Paper & Indigo Tokens
    ========================================================================== */
 
 :root {
-  /* Paper (backgrounds, the cream and sand of the print stock) */
-  --paper-50: #fff7ea; /* page background */
-  --paper-100: #fce9cf; /* raised surface, nav, cards */
-  --paper-200: #f6d3aa; /* sunken surface, disabled, hover wash */
-  --paper-300: #edb885; /* peach sky tone, decorative only (dark muted text) */
+  color-scheme: light;
 
-  /* Saffron (the sun, flags, diya glow: the primary action color) */
+  /* Paper (warm cotton rag stock; smooth raised cards sit cleanly on top) */
+  --paper-50: #faf0df; /* page background: warm rag cream */
+  --paper-100: #fff8ec; /* raised surface, nav, cards: crisp top stock */
+  --paper-200: #f1dec1; /* sunken surface, chips, table header, hover wash */
+  --paper-300: #edb885; /* peach sky tone, decorative only */
+
+  /* Saffron (the sun, flags, diya glow: primary action color) */
   --saffron-300: #f7a866;
   --saffron-400: #f28f43;
-  --saffron-500: #ea7424; /* primary brand / sun */
-  --saffron-600: #cf5e14; /* pressed, large text on paper only */
+  --saffron-500: #ec7420; /* primary brand / sun (5.48:1 w/ indigo-900) */
+  --saffron-600: #cf5e14; /* pressed, large accents only */
 
   /* Terracotta (sandstone walls and arches: secondary warm) */
   --terracotta-500: #c2532b;
-  --terracotta-600: #a64322; /* links, text accents on paper (5.7:1) */
-  --terracotta-700: #85341b;
+  --terracotta-600: #b54322; /* links, text accents (4.91:1 on paper-50, 5.25:1 on paper-100) */
+  --terracotta-700: #8d3117; /* high-contrast terracotta on sunken stock */
 
   /* Indigo (the ink: text, borders, silhouettes) */
   --indigo-400: #5560a8;
   --indigo-500: #3a4690;
-  --indigo-600: #2f3a7a;
+  --indigo-600: #3b436e; /* muted text (8.40:1 on paper-50, 8.98:1 on paper-100) */
   --indigo-700: #272f66;
-  --indigo-800: #1e2450; /* borders, strong text */
-  --indigo-900: #151a3c; /* body text, darkest surface */
-  --indigo-950: #0d1030; /* shadows in dark mode */
+  --indigo-800: #1e254b; /* borders, strong architectural bands */
+  --indigo-900: #171e3f; /* body text, darkest ink surface */
+  --indigo-950: #0f142d; /* deepest ink accents */
 
-  /* Lapis (the cool leaf blue from the terrace artwork: info, focus) */
-  --lapis-500: #2c4a80;
+  /* Lapis (the cool leaf blue from the terrace artwork: info, secondary accent) */
+  --lapis-500: #26467a; /* 8.30:1 on paper-50 */
   --lapis-300: #8fa6d0;
 
   /* Functional (muted to sit inside the print palette) */
@@ -44,14 +46,14 @@
   /* Gradients (only two exist — scene or hero backgrounds only) */
   --sky-dusk: linear-gradient(
     180deg,
-    #b8735f 0%,
-    #e58f5e 40%,
-    #f6b27e 75%,
-    #fad2a4 100%
+    #d9682b 0%,
+    #ee914e 36%,
+    #faba70 72%,
+    #fde3b8 100%
   );
   --sky-day: linear-gradient(180deg, #f2c9a0 0%, #f8ddba 100%);
 
-  /* Typography — Indian Truck-Art & Hand-Painted Poster Hierarchy */
+  /* Typography — Hand-painted poster display paired with crisp Hanken Grotesk UI */
   --font-tuscan-stack: "Rye", "Alfa Slab One", Georgia, serif;
   --font-display-stack: "Alfa Slab One", Georgia, serif;
   --font-poster-stack: "Teko", "Hanken Grotesk", system-ui, sans-serif;
@@ -61,7 +63,7 @@
 
   /* Painted signboard hard-offset text shadows (zero blur) */
   --text-shadow-hero:
-    2.5px 2.5px 0 var(--saffron-500), 4px 4px 0 rgb(21 26 60 / 0.14);
+    2.5px 2.5px 0 var(--saffron-500), 4px 4px 0 rgb(23 30 63 / 0.14);
   --text-shadow-display: 2px 2px 0 var(--paper-200);
 
   /* Aliases for layout/component typography references */
@@ -85,17 +87,17 @@
   --space-24: 96px;
   --space-32: 128px;
 
-  /* Radii (Section 5.1) */
-  --r-xs: 4px; /* checkboxes, tags */
-  --r-sm: 8px; /* inputs, buttons */
-  --r-md: 12px; /* cards, dropdowns */
+  /* Radii (hierarchical: small controls tighter, large containers rounder) */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
   --r: var(--r-md);
-  --r-lg: 20px; /* modals, large panels */
+  --r-lg: 20px;
   --r-xl: 20px;
-  --r-full: 999px; /* switches, avatars */
-  --r-arch: 999px 999px 12px 12px; /* pointed-arch top */
+  --r-full: 999px;
+  --r-arch: 999px 999px 12px 12px;
 
-  /* Ink Linework (Section 5.2) */
+  /* Ink Linework */
   --ink-line: 1.5px;
 
   /* Layout Dimensions */
@@ -104,7 +106,7 @@
   --header-height: 64px;
   --mobile-nav-height: 68px;
 
-  /* Motion (Section 7) */
+  /* Motion */
   --ease-dusk: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-snap: cubic-bezier(0.3, 0, 0.2, 1);
   --ease-out: var(--ease-snap);
@@ -121,25 +123,23 @@
   --z-backdrop: 90;
   --z-modal: 100;
 
-  /* Semantic Tokens (Section 2.2) */
+  /* Semantic Tokens */
   --bg: var(--paper-50);
   --bg-raised: var(--paper-100);
   --bg-sunken: var(--paper-200);
   --bg-inverse: var(--indigo-900);
 
-  --text: var(--indigo-900); /* 15:1 on paper-50 */
-  --text-muted: var(--indigo-600); /* 8+:1 on paper-50 */
+  --text: var(--indigo-900);
+  --text-muted: var(--indigo-600);
   --text-inverse: var(--paper-50);
   --text-link: var(--terracotta-600);
   --text-link-hover: var(--terracotta-700);
 
-  --border: var(--indigo-800); /* the "ink line" */
-  --border-soft: rgb(30 36 80 / 0.25);
+  --border: var(--indigo-800);
+  --border-soft: rgb(23 30 63 / 0.2);
 
   --accent: var(--saffron-500);
-  --accent-ink: var(
-    --indigo-900
-  ); /* text ON saffron. Never white on saffron. */
+  --accent-ink: var(--indigo-900);
   --secondary: var(--terracotta-600);
   --focus: var(--indigo-500);
 
@@ -151,7 +151,7 @@
   --danger-bg: var(--vermilion-100);
   --info: var(--lapis-500);
 
-  /* Hard print offset shadows (Section 5.3 — never blur) */
+  /* Hard print offset shadows (never blur) */
   --shadow-ink: var(--indigo-900);
   --shadow-xs: 2px 2px 0 var(--shadow-ink);
   --shadow-sm: 3px 3px 0 var(--shadow-ink);
@@ -181,71 +181,40 @@
   --sh: var(--shadow-md);
   --sh-lg: var(--shadow-lg);
 
-  --dot-color: rgb(21 26 60 / 0.35);
-  --dot-pop: rgb(21 26 60 / 0.35);
-  --backdrop: rgb(21 26 60 / 0.6);
+  --dot-color: rgb(23 30 63 / 0.22);
+  --dot-pop: rgb(23 30 63 / 0.28);
+  --backdrop: rgb(23 30 63 / 0.56);
 
-  /* Paper print-stock grain, fibers & sand mottle (strictly DESIGN.md inks) */
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='g' x='0' y='0' width='220' height='220' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.082 0 0 0 0 0.102 0 0 0 0 0.235 0.42 0 0 0 -0.175'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
-  --paper-grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='gs' x='0' y='0' width='220' height='220' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.082 0 0 0 0 0.102 0 0 0 0 0.235 0.26 0 0 0 -0.105'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23gs)'/%3E%3C/svg%3E");
-  --paper-fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='f' x='0' y='0' width='240' height='240' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82 0.20' numOctaves='2' seed='13' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.761 0 0 0 0 0.325 0 0 0 0 0.169 0.22 0 0 0 -0.09'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
-  --paper-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cfilter id='m' x='0' y='0' width='380' height='380' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.032 0.042' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.929 0 0 0 0 0.722 0 0 0 0 0.522 0.52 0 0 0 -0.16'/%3E%3C/filter%3E%3Crect width='380' height='380' filter='url(%23m)'/%3E%3C/svg%3E");
-  --paper-halftone: radial-gradient(
-    circle,
-    rgb(21 26 60 / 0.042) 0.8px,
-    transparent 1.1px
+  /* Cotton-rag laid paper texture (fine tooth + subtle laid weave + faint vignette; no blotchy clouds) */
+  --paper-vignette: radial-gradient(
+    ellipse at 50% 0%,
+    transparent 55%,
+    rgb(23 30 63 / 0.05) 100%
   );
-  --paper-indigo-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='ig' x='0' y='0' width='220' height='220' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.988 0 0 0 0 0.914 0 0 0 0 0.812 0.24 0 0 0 -0.095'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23ig)'/%3E%3C/svg%3E");
+  --paper-laid: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgb(23 30 63 / 0.016) 2px,
+    rgb(23 30 63 / 0.016) 3px
+  );
+  --paper-tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='t' x='0' y='0' width='180' height='180' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.090 0 0 0 0 0.118 0 0 0 0 0.247 0.22 0 0 0 -0.10'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23t)'/%3E%3C/svg%3E");
+  --paper-indigo-tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='dt' x='0' y='0' width='160' height='160' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.94' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.059 0 0 0 0 0.078 0 0 0 0 0.176 0.34 0 0 0 -0.09'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23dt)'/%3E%3C/svg%3E");
 
   --bg-paper-layers:
-    var(--paper-grain), var(--paper-fibers), var(--paper-halftone),
-    var(--paper-mottle);
-  --bg-paper-sizes: 220px 220px, 240px 240px, 3px 3px, 380px 380px;
-  --bg-paper-card-layers: var(--paper-grain-soft), var(--paper-mottle);
-  --bg-paper-card-sizes: 220px 220px, 380px 380px;
+    var(--paper-vignette), var(--paper-laid), var(--paper-tooth);
+  --bg-paper-sizes: 100% 100%, 100% 3px, 180px 180px;
+
+  /* Clean raised stock for figure-ground separation */
+  --bg-paper-card-layers: none;
+  --bg-paper-card-sizes: auto;
+
+  /* Rotated 28deg SVG halftone screens (avoids 90deg screen-door moire) */
+  --halftone-fine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cdefs%3E%3Cpattern id='h' width='4' height='4' patternUnits='userSpaceOnUse' patternTransform='rotate(28)'%3E%3Ccircle cx='1.4' cy='1.4' r='0.65' fill='%23171E3F' fill-opacity='0.28'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='24' height='24' fill='url(%23h)'/%3E%3C/svg%3E");
+  --halftone-coarse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cdefs%3E%3Cpattern id='hc' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(28)'%3E%3Ccircle cx='2' cy='2' r='0.95' fill='%23171E3F' fill-opacity='0.26'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='28' height='28' fill='url(%23hc)'/%3E%3C/svg%3E");
 }
 
-/* Dark Theme ("Night ghat" — Section 2.3) */
-[data-theme="dark"] {
-  --bg: var(--indigo-900);
-  --bg-raised: var(--indigo-800);
-  --bg-sunken: var(--indigo-950);
-  --bg-inverse: var(--paper-100);
-
-  --text: var(--paper-100);
-  --text-muted: var(--paper-300);
-  --text-inverse: var(--indigo-900);
-  --text-link: var(--saffron-300);
-  --text-link-hover: var(--paper-100);
-
-  --border: rgb(252 233 207 / 0.55);
-  --border-soft: rgb(252 233 207 / 0.18);
-  --focus: var(--saffron-300);
-  --shadow-ink: var(--indigo-950);
-
-  --ink-4: var(--paper-300);
-  --dot-color: rgb(252 233 207 / 0.22);
-  --dot-pop: rgb(247 168 102 / 0.25);
-  --backdrop: rgb(21 26 60 / 0.6);
-
-  /* Dark mode painted signboard text shadows */
-  --text-shadow-hero:
-    2.5px 2.5px 0 var(--terracotta-600), 4.5px 4.5px 0 var(--indigo-950);
-  --text-shadow-display: 2px 2px 0 var(--indigo-950);
-
-  /* Dyed matte indigo paper grain ("Night ghat") */
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='dg' x='0' y='0' width='220' height='220' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.988 0 0 0 0 0.914 0 0 0 0 0.812 0.26 0 0 0 -0.105'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23dg)'/%3E%3C/svg%3E");
-  --paper-grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='dgs' x='0' y='0' width='220' height='220' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.988 0 0 0 0 0.914 0 0 0 0 0.812 0.16 0 0 0 -0.065'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23dgs)'/%3E%3C/svg%3E");
-  --paper-fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='df' x='0' y='0' width='240' height='240' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82 0.20' numOctaves='2' seed='13' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.929 0 0 0 0 0.722 0 0 0 0 0.522 0.14 0 0 0 -0.06'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23df)'/%3E%3C/svg%3E");
-  --paper-mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cfilter id='dm' x='0' y='0' width='380' height='380' filterUnits='userSpaceOnUse' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.032 0.042' numOctaves='3' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.333 0 0 0 0 0.376 0 0 0 0 0.659 0.34 0 0 0 -0.12'/%3E%3C/filter%3E%3Crect width='380' height='380' filter='url(%23dm)'/%3E%3C/svg%3E");
-  --paper-halftone: radial-gradient(
-    circle,
-    rgb(252 233 207 / 0.035) 0.8px,
-    transparent 1.1px
-  );
-}
-
-/* 12 Category Swatches — strictly core Sandhya print hues (paper, saffron, terracotta, indigo, lapis) */
+/* 12 Category Swatches — strictly Sandhya print hues (paper, saffron, terracotta, indigo, lapis) */
 [data-cat="images"] {
   --cat: var(--saffron-500);
   --cat-ink: var(--indigo-900);
@@ -253,17 +222,17 @@
 }
 [data-cat="pdf"] {
   --cat: var(--terracotta-600);
-  --cat-ink: var(--paper-50);
+  --cat-ink: var(--paper-100);
   --cat-soft: var(--paper-200);
 }
 [data-cat="data"] {
   --cat: var(--lapis-500);
-  --cat-ink: var(--paper-50);
+  --cat-ink: var(--paper-100);
   --cat-soft: var(--paper-100);
 }
 [data-cat="developer"] {
   --cat: var(--indigo-800);
-  --cat-ink: var(--paper-50);
+  --cat-ink: var(--paper-100);
   --cat-soft: var(--paper-100);
 }
 [data-cat="text"] {
@@ -273,7 +242,7 @@
 }
 [data-cat="design"] {
   --cat: var(--terracotta-700);
-  --cat-ink: var(--paper-50);
+  --cat-ink: var(--paper-100);
   --cat-soft: var(--paper-100);
 }
 [data-cat="files"] {
@@ -283,7 +252,7 @@
 }
 [data-cat="utilities"] {
   --cat: var(--indigo-700);
-  --cat-ink: var(--paper-50);
+  --cat-ink: var(--paper-100);
   --cat-soft: var(--paper-100);
 }
 [data-cat="business"] {
@@ -303,10 +272,6 @@
 }
 [data-cat="security"] {
   --cat: var(--indigo-900);
-  --cat-ink: var(--paper-50);
+  --cat-ink: var(--paper-100);
   --cat-soft: var(--paper-100);
-}
-
-[data-theme="dark"] [data-cat] {
-  --cat-soft: var(--indigo-800);
 }

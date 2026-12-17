@@ -71,12 +71,8 @@
 }
 
 .cmd-input::placeholder {
-  color: rgb(47 58 122 / 0.65);
+  color: rgb(59 67 110 / 0.78);
   font-weight: 400;
-}
-
-[data-theme="dark"] .cmd-input::placeholder {
-  color: rgb(237 184 133 / 0.65);
 }
 
 .cmd-clear-btn,

@@ -4,8 +4,6 @@ import {
   Home,
   Clock,
   Star,
-  Sun,
-  Moon,
   PanelLeftClose,
   PanelLeftOpen,
   LayoutGrid,
@@ -27,8 +25,6 @@ import "./AppShell.css";
 
 export default function AppShell({ children }) {
   const {
-    theme,
-    toggleTheme,
     favorites,
     recentTools,
     sidebarCollapsed,
@@ -107,22 +103,6 @@ export default function AppShell({ children }) {
               aria-label="Search tools"
             >
               <Search size={20} strokeWidth={1.75} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="icon-square-btn"
-              onClick={toggleTheme}
-              aria-label={
-                theme === "light"
-                  ? "Switch to dark theme"
-                  : "Switch to light theme"
-              }
-            >
-              {theme === "light" ? (
-                <Moon size={20} strokeWidth={1.75} aria-hidden="true" />
-              ) : (
-                <Sun size={20} strokeWidth={1.75} aria-hidden="true" />
-              )}
             </button>
           </div>
         </div>
@@ -311,23 +291,6 @@ export default function AppShell({ children }) {
                 <span className="local-dot" aria-hidden="true" />0 KB uploaded
               </span>
             )}
-            <button
-              type="button"
-              className="rail-collapse-btn"
-              onClick={toggleTheme}
-              aria-label={
-                theme === "light"
-                  ? "Switch to Night ghat dark theme"
-                  : "Switch to light theme"
-              }
-              title={theme === "light" ? "Night ghat (dark)" : "Paper (light)"}
-            >
-              {theme === "light" ? (
-                <Moon size={16} strokeWidth={1.75} aria-hidden="true" />
-              ) : (
-                <Sun size={16} strokeWidth={1.75} aria-hidden="true" />
-              )}
-            </button>
           </div>
         </div>
       </aside>

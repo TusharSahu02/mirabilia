@@ -1,68 +1,164 @@
-# Mirabilia
+![Mirabilia Open Graph Preview](public/og-image.png)
 
-A fast, browser-local utility studio built with React and Vite. Drop a file, search with `Cmd/Ctrl + K`, or browse 12 tool categories—all processing happens locally in your browser tab with no account required and no remote file uploads.
+<p align="center">
+  Process files, text, code, data, media, and security tasks directly inside your browser tab—no sign-up and no remote file uploads.<br />
+  <strong>Browser-local utility studio across 12 categories and 100 tools.</strong>
+</p>
 
-## Features
+## Overview
 
-- **100 implemented browser-local tools** across 12 categories (`Images`, `PDF`, `Data`, `Developer`, `Text`, `Design`, `Files`, `Utilities`, `Business`, `Social`, `Media`, and `Security`)
-- **Universal dropzone** that inspects dropped files or pasted text locally and recommends matching tools
-- **Keyboard-first command palette** (`Cmd/Ctrl + K` or `/`) with category filters, pinned favorites, and recent history stored in `localStorage`
-- **Sandhya light-mode design system** featuring warm cotton-rag paper stock, deep indigo ink, terracotta jali dividers, and rotated risograph halftone screens
-- **Accessible fallbacks** including a React `ErrorBoundary`, a custom `4 ☀ 4` not-found screen, and `prefers-reduced-motion` / `prefers-contrast` support
+Mirabilia is a browser-local utility studio offering **100 tools across 12 categories**—all running directly in your browser tab with **no login or sign-up** and **no remote file uploads**.
 
-## Tech Stack
+- **12 tool categories** covering images, PDFs, tabular/JSON data, developer utilities, text editing, design, files, everyday calculators/converters, business documents, social media, audio/video media, and privacy/security
+- **Universal Dropzone** that detects dropped files or pasted text locally and recommends matching tools
+- **Command Search (`Cmd/Ctrl + K` or `/`)** with instant filtering, pinned tools, and recent history stored locally in your browser (`localStorage`)
+- **Self-hosted assets & icons** (`Rye`, `Alfa Slab One`, `Teko`, `Hanken Grotesk`, and `JetBrains Mono` in `public/fonts/`, plus `public/logo.png`, `public/favicon.ico`, and `public/site.webmanifest`)
 
-| Technology | Purpose |
-|---|---|
-| React 18 | UI components & hooks |
-| Vite 6 | Dev server & production bundler |
-| React Router DOM v6 | Client-side routing (`HashRouter`) |
-| Lucide React | Outlined iconography (`strokeWidth: 1.75`) |
-| Plain CSS + custom tokens | Sandhya design system (`src/styles/tokens.css`) |
+## Future Tools
 
-## Project Structure
+Additional browser-local utilities planned as dedicated workbenches expand beyond the current 100-tool catalog:
 
-```text
-mirabilia/
-├── public/
-│   ├── _headers              # Static-host security & caching headers
-│   ├── robots.txt            # Crawler directives
-│   ├── site.webmanifest      # Web app manifest
-│   ├── sitemap.xml           # Site URLs
-│   └── og-image.svg          # Social preview card artwork
-├── src/
-│   ├── components/           # AppShell, HeroDropzone, CommandSearchModal, ErrorBoundary, SplashScreen
-│   ├── data/toolsCatalog.js  # Categories, tool metadata & local payload detection
-│   ├── hooks/                # Workspace state (pins, history, search modal)
-│   ├── pages/                # HomePage, CategoryPage, ToolWorkbenchPage, WorkspaceListsPage, NotFoundPage
-│   ├── styles/tokens.css     # Sandhya color, type, spacing & paper-texture tokens
-│   ├── App.jsx               # Routes & ErrorBoundary wrapper
-│   └── main.jsx              # Entry point
-├── DESIGN.md                 # Sandhya design system specification
-├── index.html                # Document metadata, OG/Twitter tags & fonts
-├── package.json
-└── vite.config.js
-```
+- **Full PDF & Media Processing** — Client-side PDF page merging/splitting/signing, audio waveform trimming, video frame extraction, and GIF creation
+- **Spreadsheet & Data Pipelines** — Larger CSV/JSON transformations, visual chart exports, and schema validation
+- **Developer & Security Workflows** — Deeper diff views, JWT signature checks, regex explainers, and secret/key helpers
+- **Dedicated Single-Purpose Workbenches** — Individual interactive runners for every catalog tool tracked in `TOOLS_TODO.md`
 
-## Local Development
+## All 100 Tools by Category
 
-```bash
-pnpm install
-pnpm dev
-```
+### 01. Images (11)
 
-Or with npm:
+- **Photo Editor** (`photo-editor`) — Crop, adjust, filter, annotate and layer photos
+- **Screenshot Studio** (`screenshot-studio`) — Frame screenshots with backgrounds, shadows and annotations
+- **Image Compressor** (`image-compressor`) — Make images smaller with a live quality preview
+- **Image Converter** (`image-converter`) — Convert between PNG, JPEG, WebP and AVIF
+- **Image Resizer** (`image-resizer`) — Resize by pixels or percentage with aspect lock
+- **Image Cropper** (`image-cropper`) — Crop to any aspect ratio, then export
+- **Image Rotator** (`image-rotator`) — Rotate, flip and straighten images
+- **Image Metadata** (`image-metadata`) — Inspect EXIF, camera, GPS and dimensions
+- **Remove Metadata** (`remove-metadata`) — Strip EXIF and GPS data without re-encoding
+- **Image Optimizer** (`image-optimizer`) — One-click WebP optimization for the web
+- **Batch Resize** (`batch-resize`) — Resize dozens of images at once
 
-```bash
-npm install
-npm run dev
-```
+### 02. PDF (12)
 
-## Production Build & Checks
+- **PDF Editor** (`pdf-editor`) — Add text, images and signatures, fill forms, organize pages and redact PDFs
+- **PDF Studio** (`pdf-studio`) — Organize, annotate, sign and watermark, all in one workspace
+- **Compress PDF** (`compress-pdf`) — Reduce PDF file size locally
+- **Merge PDF** (`merge-pdf`) — Combine multiple PDFs in any order into one document
+- **Split PDF** (`split-pdf`) — Split by ranges, every page or every N pages
+- **Unlock PDF** (`unlock-pdf`) — Remove owner restrictions and open password-protected PDFs locally
+- **Images to PDF** (`images-to-pdf`) — Combine images into a single PDF
+- **PDF Viewer** (`pdf-viewer`) — Fast, private PDF reading with zoom and search
+- **Extract Pages** (`extract-pages`) — Pick pages and save them as a new PDF
+- **Delete Pages** (`delete-pages`) — Remove unwanted pages
+- **Reorder Pages** (`reorder-pages`) — Drag pages into a new order
+- **Rotate Pages** (`rotate-pages`) — Turn individual pages or all of them
 
-```bash
-pnpm typecheck
-pnpm build
-```
+### 03. Data (9)
 
-Output is written to `dist/`.
+- **CSV Studio** (`csv-studio`) — Explore, profile, clean, chart and export tabular data
+- **JSON Studio** (`json-studio`) — Format, validate, explore and convert JSON
+- **JSON Formatter** (`json-formatter`) — Pretty-print, minify and validate JSON syntax with key counts
+- **CSV Analyzer** (`csv-analyzer`) — Column types, statistics, distributions and outliers
+- **CSV Cleaner** (`csv-cleaner`) — Trim, dedupe, rename, split and convert columns
+- **CSV Charts** (`csv-charts`) — Bar, line, histogram, scatter and pie charts
+- **Duplicate Row Finder** (`duplicate-row-finder`) — Count and remove exact duplicate rows
+- **Missing Value Analyzer** (`missing-value-analyzer`) — Find empty cells per column at a glance
+- **Column Splitter** (`column-splitter`) — Split one column into several by a delimiter
+
+### 04. Developer (14)
+
+- **Regex Tester** (`regex-tester`) — Live matching, capture groups and replace
+- **Diff Checker** (`diff-checker`) — Compare text, JSON or code side by side
+- **JWT Decoder** (`jwt-decoder`) — Decode header and claims, verify HMAC signatures
+- **Base64 Encoder** (`base64-encoder`) — Encode text or files as Base64 and data URLs
+- **Base64 Decoder** (`base64-decoder`) — Decode Base64 back to text or a file
+- **URL Encoder** (`url-encoder`) — Percent-encode text and parse query strings
+- **URL Decoder** (`url-decoder`) — Decode percent-encoded URLs and parameters
+- **HTML Encoder** (`html-encoder`) — Escape text as HTML entities
+- **Hash Generator** (`hash-generator`) — SHA-1, SHA-256, SHA-384, SHA-512 and HMAC
+- **UUID Generator** (`uuid-generator`) — Generate UUID v4 and time-ordered v7 IDs
+- **Nano ID Generator** (`nano-id-generator`) — Short, URL-safe random IDs with custom alphabets
+- **Timestamp Converter** (`timestamp-converter`) — Unix time, ISO 8601 and time zones
+- **SQL Formatter** (`sql-formatter`) — Format and highlight SQL for many dialects
+- **YAML / JSON Converter** (`yaml-json`) — Convert between YAML and JSON both ways
+
+### 05. Text (10)
+
+- **Markdown Editor** (`markdown-editor`) — Write Markdown with a live, sanitized preview
+- **LaTeX Editor** (`latex-editor`) — Write LaTeX and compile real PDFs in your browser with TeX Live
+- **Text Cleaner** (`text-cleaner`) — Trim, dedupe, sort and clean up messy text
+- **Word Counter** (`word-counter`) — Count words, characters, sentences and reading time live
+- **Text Analyzer** (`text-analyzer`) — Words, sentences, paragraphs, reading time
+- **Character Counter** (`character-counter`) — Characters with and without spaces, UTF-8 bytes
+- **Remove Duplicate Lines** (`remove-duplicate-lines`) — Keep the first of every repeated line
+- **Sort Lines** (`sort-lines`) — Alphabetical, natural or by length
+- **Extract URLs** (`extract-urls`) — Pull every link out of text
+- **Extract Emails** (`extract-emails`) — Find every email address
+
+### 06. Design (7)
+
+- **Color Picker** (`color-picker`) — Pick and convert HEX, RGB, HSL, HSV and OKLCH
+- **Gradient Generator** (`gradient-generator`) — Linear, radial and conic CSS gradients
+- **Palette Generator** (`palette-generator`) — Harmonies, shades, tints and full scales
+- **Shadow Generator** (`shadow-generator`) — Layered CSS box-shadows with live preview
+- **Contrast Checker** (`contrast-checker`) — WCAG 2 contrast ratio for text and UI
+- **Type Scale** (`type-scale`) — Modular typographic scale as CSS
+- **Font Pairing** (`font-pairing`) — Try heading and body font combinations
+
+### 07. Files (5)
+
+- **File Inspector** (`file-inspector`) — Type, signature, metadata and hex for any file
+- **ZIP Extractor** (`zip-extractor`) — Browse a ZIP and extract selected files
+- **Batch Image Processor** (`batch-image-processor`) — Resize, convert and compress many images to a ZIP
+- **ZIP Creator** (`zip-creator`) — Bundle files and folders into a ZIP
+- **File Type Detector** (`file-type-detector`) — Identify a file by its contents, not its name
+
+### 08. Utilities (6)
+
+- **Scientific Calculator Pro** (`scientific-calculator`) — Full scientific calculator: trig, logs, powers, roots, factorials, memory and history
+- **Unit Converter** (`unit-converter`) — Length, mass, temperature, data, speed and more
+- **QR Code Generator** (`qr-code-generator`) — Links, text, Wi-Fi, contacts and more, PNG or SVG
+- **Compound Interest** (`compound-interest`) — Growth with contributions, year by year
+- **Unix Timestamp** (`unix-timestamp`) — Current epoch time and conversions
+- **Aspect Ratio Calculator** (`aspect-ratio-calculator`) — Calculate and scale dimensions by ratio
+
+### 09. Business (6)
+
+- **Invoice Generator** (`invoice-generator`) — Professional invoices with line items, tax and discounts, saved as PDF
+- **Receipt Generator** (`receipt-generator`) — Payment receipts as printable PDFs
+- **Simple Bill Generator** (`simple-bill-generator`) — A quick bill for a customer
+- **Expense Report** (`expense-report`) — Itemized expenses for reimbursement
+- **Profit Margin Calculator** (`profit-margin-calculator`) — Margin, markup and profit from cost and price
+- **Break-even Calculator** (`break-even-calculator`) — Units and revenue needed to cover costs
+
+### 10. Social (6)
+
+- **Social Image Maker** (`social-image-maker`) — Post images for every platform, photo, background, headline
+- **Social Character Counter** (`social-character-counter`) — Live limits for X, Instagram, LinkedIn, TikTok, YouTube, SEO and SMS
+- **Caption Formatter** (`caption-formatter`) — Instagram-safe line breaks and tidy hashtags
+- **Social Image Resizer** (`social-image-resizer`) — Fit a photo to any platform size with safe areas
+- **Open Graph Image (1200x630)** (`open-graph-image`) — Link-preview images for websites and blogs
+- **Profile Picture Maker** (`profile-picture-maker`) — Square or round avatars from any photo
+
+### 11. Media (6)
+
+- **Audio Inspector** (`audio-inspector`) — Format, duration, sample rate, tags and waveform
+- **Audio Trimmer** (`audio-trimmer`) — Cut a section of audio and save it as WAV
+- **Video Frame Extractor** (`video-frame-extractor`) — Save frames at any time or interval as images
+- **Waveform Viewer** (`waveform-viewer`) — Render a waveform image for any audio file
+- **Video to GIF** (`video-to-gif`) — Turn a short clip into an animated GIF
+- **Trim Video** (`trim-video`) — Cut a clip out of a video and save it locally
+
+### 12. Security (8)
+
+- **Password Generator** (`password-generator`) — Strong random passwords with entropy estimate
+- **Text Redactor** (`text-redactor`) — Black out emails, phone numbers, cards and names
+- **Passphrase Generator** (`passphrase-generator`) — Memorable multi-word passphrases
+- **Random String Generator** (`random-string-generator`) — Random strings from any character set
+- **Secret Key Generator** (`secret-key-generator`) — 256-bit keys as hex, Base64 or Base64URL
+- **EXIF Viewer** (`exif-viewer`) — See exactly what your photos reveal
+- **EXIF Remover** (`exif-remover`) — Remove location and camera data from photos
+- **Token Inspector** (`token-inspector`) — Check a JWT's claims and expiry before using it
+
+

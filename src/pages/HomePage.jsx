@@ -451,7 +451,7 @@ export default function HomePage() {
         <div className="sandhya-footer-body">
           <div className="footer-brand-row">
             <div className="footer-brand-left">
-              <MirabiliaLogo size={32} />
+              <MirabiliaLogo size={40} />
               <div>
                 <p className="footer-brand-name">Mirabilia</p>
                 <p className="footer-brand-note">

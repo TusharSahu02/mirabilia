@@ -1,16 +1,16 @@
 ![Mirabilia Open Graph Preview](public/og-image.png)
 
-### One workspace. A hundred possibilities. Your privacy stays yours.
+### One workspace. 99 useful tools. Your privacy stays yours.
 
 A collection of powerful browser-based utilities for images, PDFs, data, developers, documents, media, and more.
 
-**100 tools · 12 categories · No sign-up · No remote file uploads**
+**Live app:** [mirabilia.tusharsahu.in](https://mirabilia.tusharsahu.in/) · **99 tools · 12 categories · No sign-up · No remote file uploads**
 
 <p align="center">
   <img src="https://img.shields.io/github/stars/tusharsahu02/mirabilia?style=flat" alt="Stars" />
   <img src="https://img.shields.io/github/license/tusharsahu02/mirabilia" alt="License" />
   <img src="https://img.shields.io/github/last-commit/tusharsahu02/mirabilia" alt="Last commit" />
-  <img src="https://img.shields.io/badge/tools-100-blue" alt="100 tools" />
+  <img src="https://img.shields.io/badge/tools-99-blue" alt="99 tools" />
   <img src="https://img.shields.io/badge/uploads-0-brightgreen" alt="Zero uploads" />
 </p>
 
@@ -18,14 +18,16 @@ A collection of powerful browser-based utilities for images, PDFs, data, develop
 
 **Mirabilia** is an all-in-one browser-local utility studio designed to make everyday digital tasks simpler, faster, and more private.
 
-From editing images and managing PDFs to analyzing datasets, formatting code, generating documents, and processing media — Mirabilia brings 100 useful tools together in one workspace.
+From editing images and managing PDFs to analyzing datasets, formatting code, generating documents, and processing media — Mirabilia brings 99 useful tools together in one workspace.
+
+**Base URL:** [https://mirabilia.tusharsahu.in/](https://mirabilia.tusharsahu.in/)
 
 Unlike traditional online utility websites, Mirabilia is built around a simple principle: **your files should stay yours.**
 
 - 🔒 **Privacy-first:** Process files directly in your browser without remote file uploads.
 - 🚫 **No account required:** Open the application and start using it.
 - ⚡ **Instant access:** No unnecessary registration or onboarding.
-- 🧰 **100 useful tools:** Twelve categories covering everyday and professional workflows.
+- 🧰 **99 useful tools:** Twelve categories covering everyday and professional workflows.
 - 🔍 **Universal search:** Find tools quickly using keyboard shortcuts.
 - 📂 **Universal Dropzone:** Drop files or paste text to discover relevant tools.
 - 💻 **Browser-native:** Take advantage of browser capabilities for local processing.
@@ -91,8 +93,7 @@ Unlike traditional online utility websites, Mirabilia is built around a simple p
 - **Regex Tester** (`regex-tester`) — Live matching, capture groups and replace
 - **Diff Checker** (`diff-checker`) — Compare text, JSON or code side by side
 - **JWT Decoder** (`jwt-decoder`) — Decode header and claims, verify HMAC signatures
-- **Base64 Encoder** (`base64-encoder`) — Encode text or files as Base64 and data URLs
-- **Base64 Decoder** (`base64-decoder`) — Decode Base64 back to text or a file
+- **Base64 Encoder & Decoder** (`base64`) — Encode and decode text or files, including Base64URL and data URLs
 - **URL Encoder** (`url-encoder`) — Percent-encode text and parse query strings
 - **URL Decoder** (`url-decoder`) — Decode percent-encoded URLs and parameters
 - **HTML Encoder** (`html-encoder`) — Escape text as HTML entities

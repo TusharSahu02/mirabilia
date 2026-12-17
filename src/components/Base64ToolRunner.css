@@ -1,0 +1,53 @@
+.base64-workbench {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.base64-direction-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1.5px solid var(--border-soft);
+}
+
+.base64-direction-tabs > button:not(.base64-swap-direction) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-bottom: 3px solid transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.base64-direction-tabs > button.is-active {
+  border-bottom-color: var(--terracotta-600);
+  color: var(--text);
+}
+
+.base64-swap-direction {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text-muted);
+}
+
+.base64-swap-direction:hover {
+  color: var(--text);
+  background: var(--bg-sunken);
+}
+
+@media (max-width: 560px) {
+  .base64-direction-tabs > button:not(.base64-swap-direction) {
+    flex: 1;
+    justify-content: center;
+  }
+}

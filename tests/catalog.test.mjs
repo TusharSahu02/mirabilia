@@ -4,10 +4,11 @@ import vm from "node:vm";
 
 function loadCatalog() {
   const code = fs.readFileSync("src/data/toolsCatalog.js", "utf8");
-  const transformed = code
-    .replace(/export\s+const\s+/g, "const ")
-    .replace(/export\s+function\s+/g, "function ")
-    + "\nmodule.exports = { CATEGORIES, TOOLS, TOOL_MAP, CATEGORY_MAP, TOTAL_TOOLS_COUNT, getToolsByCategory, formatBytes };";
+  const transformed =
+    code
+      .replace(/export\s+const\s+/g, "const ")
+      .replace(/export\s+function\s+/g, "function ") +
+    "\nmodule.exports = { CATEGORIES, TOOLS, TOOL_MAP, CATEGORY_MAP, TOTAL_TOOLS_COUNT, getToolsByCategory, formatBytes };";
   const sandbox = { module: { exports: {} }, exports: {} };
   vm.createContext(sandbox);
   vm.runInContext(transformed, sandbox, { timeout: 2000 });
@@ -15,8 +16,12 @@ function loadCatalog() {
 }
 
 const catalog = loadCatalog();
-assert.equal(catalog.TOOLS.length, 100, "Expected 100 tools in TOOLS catalog");
-assert.equal(catalog.TOTAL_TOOLS_COUNT, 100, "Expected TOTAL_TOOLS_COUNT to match TOOLS catalog (100)");
+assert.equal(catalog.TOOLS.length, 99, "Expected 99 tools in TOOLS catalog");
+assert.equal(
+  catalog.TOTAL_TOOLS_COUNT,
+  99,
+  "Expected TOTAL_TOOLS_COUNT to match TOOLS catalog (99)",
+);
 assert.equal(catalog.CATEGORIES.length, 12, "Expected 12 categories");
 
 const slugs = new Set();
@@ -24,12 +29,20 @@ for (const tool of catalog.TOOLS) {
   assert.ok(tool.slug && typeof tool.slug === "string", "Tool missing slug");
   assert.ok(!slugs.has(tool.slug), `Duplicate slug found: ${tool.slug}`);
   slugs.add(tool.slug);
-  assert.ok(catalog.CATEGORY_MAP[tool.category], `Unknown category "${tool.category}" on ${tool.slug}`);
+  assert.ok(
+    catalog.CATEGORY_MAP[tool.category],
+    `Unknown category "${tool.category}" on ${tool.slug}`,
+  );
   assert.ok(catalog.TOOL_MAP[tool.slug], `TOOL_MAP missing ${tool.slug}`);
 }
 
 assert.equal(catalog.formatBytes(0), "0 B");
 assert.equal(catalog.formatBytes(1024), "1.0 KB");
-assert.ok(catalog.getToolsByCategory("images").length > 0, "Expected image tools");
+assert.ok(
+  catalog.getToolsByCategory("images").length > 0,
+  "Expected image tools",
+);
 
-console.log("Catalog & utility tests passed: 100 tools, 12 categories, unique slugs verified.");
+console.log(
+  "Catalog & utility tests passed: 99 tools, 12 categories, unique slugs verified.",
+);

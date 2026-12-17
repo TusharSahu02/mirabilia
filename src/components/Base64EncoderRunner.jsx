@@ -54,7 +54,6 @@ export default function Base64EncoderRunner() {
     setError("");
     setOutput("");
     setHasOutput(false);
-    setHasOutput(false);
     setProgress(0);
     setCopied(false);
 

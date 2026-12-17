@@ -1,0 +1,9 @@
+.base64-decoder .base64-output {
+  min-height: 210px;
+}
+
+.base64-decoder .wb-status-bar > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}

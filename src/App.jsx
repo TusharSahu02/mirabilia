@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import {
   WorkspaceContext,
@@ -8,10 +8,11 @@ import AppShell from "./components/AppShell";
 import ErrorBoundary from "./components/ErrorBoundary";
 import SplashScreen from "./components/SplashScreen";
 import HomePage from "./pages/HomePage";
-import CategoryPage from "./pages/CategoryPage";
-import ToolWorkbenchPage from "./pages/ToolWorkbenchPage";
-import WorkspaceListsPage from "./pages/WorkspaceListsPage";
-import NotFoundPage from "./pages/NotFoundPage";
+
+const CategoryPage = lazy(() => import("./pages/CategoryPage"));
+const ToolWorkbenchPage = lazy(() => import("./pages/ToolWorkbenchPage"));
+const WorkspaceListsPage = lazy(() => import("./pages/WorkspaceListsPage"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 function ScrollManager() {
   const { pathname } = useLocation();
@@ -30,20 +31,28 @@ function App() {
         <SplashScreen />
         <ScrollManager />
         <AppShell>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/category/:categoryId" element={<CategoryPage />} />
-            <Route path="/tool/:slug" element={<ToolWorkbenchPage />} />
-            <Route
-              path="/recent"
-              element={<WorkspaceListsPage mode="recent" />}
-            />
-            <Route
-              path="/favorites"
-              element={<WorkspaceListsPage mode="favorites" />}
-            />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+          <Suspense
+            fallback={
+              <div className="wb-status-bar">
+                <span>Loading view…</span>
+              </div>
+            }
+          >
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/category/:categoryId" element={<CategoryPage />} />
+              <Route path="/tool/:slug" element={<ToolWorkbenchPage />} />
+              <Route
+                path="/recent"
+                element={<WorkspaceListsPage mode="recent" />}
+              />
+              <Route
+                path="/favorites"
+                element={<WorkspaceListsPage mode="favorites" />}
+              />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
         </AppShell>
       </WorkspaceContext.Provider>
     </ErrorBoundary>

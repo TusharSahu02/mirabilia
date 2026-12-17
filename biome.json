@@ -1,13 +1,50 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "files": {
-    "includes": ["**/*", "!**/dist/**", "!**/node_modules/**", "!**/.serena/**"]
+    "includes": [
+      "src/**/*",
+      "index.html",
+      "package.json",
+      "vite.config.js",
+      "TODO.md",
+      "TOOLS_TODO.md",
+      "!**/dist/**",
+      "!**/node_modules/**",
+      "!**/.serena/**"
+    ]
   },
   "formatter": {
     "enabled": false
   },
   "linter": {
-    "enabled": false
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "style": {
+        "noNonNullAssertion": "off",
+        "noDescendingSpecificity": "off",
+        "useExponentiationOperator": "off"
+      },
+      "suspicious": {
+        "noArrayIndexKey": "off",
+        "noAssignInExpressions": "off"
+      },
+      "a11y": {
+        "noStaticElementInteractions": "off",
+        "useSemanticElements": "off",
+        "useAriaPropsSupportedByRole": "off",
+        "noSvgWithoutTitle": "off",
+        "useKeyWithClickEvents": "off"
+      },
+      "complexity": {
+        "noImportantStyles": "off",
+        "noUselessSwitchCase": "off",
+        "useOptionalChain": "off"
+      },
+      "correctness": {
+        "useExhaustiveDependencies": "off"
+      }
+    }
   },
   "assist": {
     "enabled": false

@@ -774,9 +774,27 @@ export default function CategorySections({
 
               {rest.length > 0 && (
                 <div className="compact-tools-list">
-                  {rest.map((tool) => (
+                  {rest.slice(0, 6).map((tool) => (
                     <CompactToolRow key={tool.slug} tool={tool} />
                   ))}
+                  {rest.length > 6 && (
+                    <div className="compact-tool-row">
+                      <Link
+                        to={`/category/${cat.id}`}
+                        className="compact-tool-link"
+                      >
+                        <div className="compact-tool-head">
+                          <span className="compact-tool-name">
+                            +{rest.length - 6} more {cat.name.toLowerCase()} tools
+                          </span>
+                        </div>
+                        <p className="compact-tool-desc">
+                          Open the full {cat.name.toLowerCase()} directory to view all{" "}
+                          {tools.length} tools in this category.
+                        </p>
+                      </Link>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

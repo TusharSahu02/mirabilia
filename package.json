@@ -11,6 +11,8 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
+    "lint": "biome check src index.html package.json vite.config.js",
+    "test": "node --test tests/catalog.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

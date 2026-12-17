@@ -38,7 +38,7 @@ export default function CommandSearchModal() {
 
   const filteredTools = useMemo(() => {
     const q = query.trim().toLowerCase();
-    let pool =
+    const pool =
       selectedCategory === "all"
         ? TOOLS
         : TOOLS.filter((t) => t.category === selectedCategory);

@@ -175,6 +175,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  align-self: start;
   transition:
     transform var(--dur-fast) var(--ease-snap),
     box-shadow var(--dur-fast) var(--ease-snap);
@@ -189,18 +190,22 @@
   background-color: var(--bg-sunken);
   background-image: var(--paper-laid), var(--paper-tooth);
   background-size: 100% 3px, 180px 180px;
-  padding: 12px 12px 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   border-bottom: 1.5px solid var(--border);
 }
 
-.hero-ogee-svg {
+.hero-arch-img {
   width: 100%;
   height: auto;
   min-height: 220px;
   max-height: 268px;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.1);
+  transform-origin: center;
   display: block;
 }
 
@@ -213,10 +218,10 @@
   background-color: var(--bg-raised);
   background-image: none;
   color: var(--text);
-  padding: 20px;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .hero-drop-title {
@@ -273,8 +278,8 @@
 .dropzone-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 4px;
+  gap: 8px;
+  padding-top: 2px;
 }
 
 .dropzone-paste-box {

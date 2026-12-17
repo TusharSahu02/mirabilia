@@ -2,13 +2,17 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { CATEGORIES, TOTAL_TOOLS_COUNT } from "../data/toolsCatalog";
 import "./SplashScreen.css";
 
-const SPLASH_HOLD_MS = 1850;
-const SPLASH_EXIT_MS = 460;
+const SPLASH_HOLD_MS = 1100;
+const SPLASH_EXIT_MS = 380;
+const SPLASH_SEEN_KEY = "mirabilia_splash_seen_v1";
 
 function shouldSkipSplash() {
   if (typeof window === "undefined") return true;
   try {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return true;
+    }
+    return window.sessionStorage.getItem(SPLASH_SEEN_KEY) === "1";
   } catch {
     return false;
   }
@@ -58,6 +62,11 @@ export default function SplashScreen() {
   const dismiss = useCallback(() => {
     if (dismissedRef.current) return;
     dismissedRef.current = true;
+    try {
+      window.sessionStorage.setItem(SPLASH_SEEN_KEY, "1");
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
     setExiting(true);
     exitTimerRef.current = window.setTimeout(() => {
       setVisible(false);

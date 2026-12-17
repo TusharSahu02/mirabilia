@@ -1418,6 +1418,6 @@ export function formatBytes(bytes) {
     Math.floor(Math.log(bytes) / Math.log(1024)),
     units.length - 1,
   );
-  const val = bytes / Math.pow(1024, idx);
+  const val = bytes / 1024 ** idx;
   return `${val >= 10 || idx === 0 ? val.toFixed(0) : val.toFixed(1)} ${units[idx]}`;
 }

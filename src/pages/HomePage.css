@@ -840,6 +840,10 @@
   gap: 24px;
 }
 
+.cat-page-hero {
+  padding: 24px;
+}
+
 /* Stepped ghat transition into indigo security band */
 .ghat-band-wrapper {
   display: flex;
@@ -993,6 +997,45 @@
 
 .feat-card-foot {
   padding-top: 4px;
+}
+
+.feat-card-foot .btn,
+.feat-card-foot a,
+.swimlane-card .btn,
+.swimlane-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  transition:
+    transform var(--dur-fast) var(--ease-snap),
+    box-shadow var(--dur-fast) var(--ease-snap),
+    background-color var(--dur-fast) var(--ease-snap);
+}
+
+@media (hover: hover) {
+  .feat-card-foot .btn:hover,
+  .feat-card-foot a:hover,
+  .swimlane-card .btn:hover,
+  .swimlane-card a:hover {
+    background: var(--bg-raised);
+    box-shadow: var(--shadow-sm);
+    transform: translate(-1px, -1px);
+  }
+}
+
+.feat-card-foot .btn:active,
+.feat-card-foot a:active,
+.swimlane-card .btn:active,
+.swimlane-card a:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
 }
 
 /* Specimen strips (edge-to-edge inside card, Sandhya print hues) */

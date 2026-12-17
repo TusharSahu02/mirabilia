@@ -11,7 +11,7 @@ export const CATEGORIES = [
     name: "Images",
     title: "Image tools",
     tagline: "Edit, convert, optimize and transform images locally.",
-    totalCount: 99,
+    totalCount: 11,
     layout: "bento",
     accentName: "Amber",
   },
@@ -22,7 +22,7 @@ export const CATEGORIES = [
     title: "PDF tools",
     tagline:
       "Work with PDFs privately. Merge, split, organize, sign and convert.",
-    totalCount: 62,
+    totalCount: 12,
     layout: "tinted-band",
     accentName: "Coral",
   },
@@ -32,7 +32,7 @@ export const CATEGORIES = [
     name: "Data",
     title: "Data tools",
     tagline: "Explore, clean, chart and convert CSV and JSON.",
-    totalCount: 38,
+    totalCount: 9,
     layout: "split-workbench",
     accentName: "Mint",
   },
@@ -42,7 +42,7 @@ export const CATEGORIES = [
     name: "Developer",
     title: "Developer tools",
     tagline: "Formatters, encoders, decoders, generators and references.",
-    totalCount: 134,
+    totalCount: 14,
     layout: "mono-index",
     accentName: "Cobalt",
   },
@@ -52,7 +52,7 @@ export const CATEGORIES = [
     name: "Text",
     title: "Text tools",
     tagline: "Write, clean, count and transform text.",
-    totalCount: 69,
+    totalCount: 10,
     layout: "editorial-row",
     accentName: "Apricot",
   },
@@ -62,7 +62,7 @@ export const CATEGORIES = [
     name: "Design",
     title: "Design tools",
     tagline: "Color, gradients, CSS, SVG and typography.",
-    totalCount: 45,
+    totalCount: 7,
     layout: "swatch-stage",
     accentName: "Orchid",
   },
@@ -72,7 +72,7 @@ export const CATEGORIES = [
     name: "Files",
     title: "File tools",
     tagline: "Inspect, archive, rename, compare and analyze files.",
-    totalCount: 17,
+    totalCount: 5,
     layout: "snap-swimlane",
     accentName: "Lime",
   },
@@ -82,7 +82,7 @@ export const CATEGORIES = [
     name: "Utilities",
     title: "Utilities",
     tagline: "Unit converters and everyday calculators.",
-    totalCount: 91,
+    totalCount: 6,
     layout: "utility-matrix",
     accentName: "Cyan",
   },
@@ -92,7 +92,7 @@ export const CATEGORIES = [
     name: "Business",
     title: "Business tools",
     tagline: "Invoices, receipts, quotes and the numbers behind a business.",
-    totalCount: 32,
+    totalCount: 6,
     layout: "document-specimen",
     accentName: "Gold",
   },
@@ -103,7 +103,7 @@ export const CATEGORIES = [
     title: "Social media tools",
     tagline:
       "Post images, captions, hashtags and character limits for every platform.",
-    totalCount: 33,
+    totalCount: 6,
     layout: "aspect-tiles",
     accentName: "Rose",
   },
@@ -113,7 +113,7 @@ export const CATEGORIES = [
     name: "Media",
     title: "Media tools",
     tagline: "Inspect and trim audio, extract video frames, make GIFs.",
-    totalCount: 41,
+    totalCount: 6,
     layout: "waveform-strip",
     accentName: "Iris",
   },
@@ -124,16 +124,11 @@ export const CATEGORIES = [
     title: "Privacy & Security tools",
     tagline:
       "Generate keys, redact sensitive text, inspect tokens and strip metadata.",
-    totalCount: 36,
+    totalCount: 8,
     layout: "privacy-pillars",
     accentName: "Teal",
   },
 ];
-
-export const TOTAL_TOOLS_COUNT = CATEGORIES.reduce(
-  (sum, c) => sum + c.totalCount,
-  0,
-);
 
 export const DROP_FILE_TYPES = [
   {
@@ -1421,3 +1416,5 @@ export function formatBytes(bytes) {
   const val = bytes / 1024 ** idx;
   return `${val >= 10 || idx === 0 ? val.toFixed(0) : val.toFixed(1)} ${units[idx]}`;
 }
+
+export const TOTAL_TOOLS_COUNT = TOOLS.length;

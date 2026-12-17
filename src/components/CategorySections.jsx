@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { Star, Shield, UserX, Cpu, WifiOff, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Star, Shield, UserX, Cpu, WifiOff, CheckCircle2 } from "lucide-react";
 import { CATEGORIES, getToolsByCategory } from "../data/toolsCatalog";
 import { useWorkspace } from "../hooks/useMirabiliaWorkspace";
 import { CategoryIcon } from "./CategoryIcon";
@@ -360,7 +360,8 @@ function FeaturedToolCard({ tool, category, isSpotlight = false }) {
           className="btn btn-outline btn-sm"
           onClick={() => recordToolOpen(tool.slug)}
         >
-          Open tool
+          <span>Open tool</span>
+          <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
         </Link>
       </div>
     </article>
@@ -694,7 +695,8 @@ export default function CategorySections({
                         style={{ alignSelf: "flex-start" }}
                         onClick={() => recordToolOpen(tool.slug)}
                       >
-                        Open tool
+                        <span>Open tool</span>
+                        <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
                       </Link>
                     </article>
                   );

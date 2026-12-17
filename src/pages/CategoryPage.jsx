@@ -46,7 +46,7 @@ export default function CategoryPage() {
 
   return (
     <div className="home-stack" data-cat={category.id}>
-      <section className="cat-section-tinted halftone">
+      <section className="cat-section-tinted halftone cat-page-hero">
         <div
           style={{
             display: "flex",

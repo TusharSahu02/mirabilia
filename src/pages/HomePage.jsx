@@ -134,7 +134,8 @@ export default function HomePage() {
                         className="btn btn-outline btn-sm"
                         onClick={() => recordToolOpen(tool.slug)}
                       >
-                        Open tool
+                        <span>Open tool</span>
+                        <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
                       </Link>
                     </div>
                   </article>

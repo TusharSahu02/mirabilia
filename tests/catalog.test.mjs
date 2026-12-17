@@ -16,7 +16,7 @@ function loadCatalog() {
 
 const catalog = loadCatalog();
 assert.equal(catalog.TOOLS.length, 100, "Expected 100 tools in TOOLS catalog");
-assert.equal(catalog.TOTAL_TOOLS_COUNT, 697, "Expected TOTAL_TOOLS_COUNT to sum category totalCount (697)");
+assert.equal(catalog.TOTAL_TOOLS_COUNT, 100, "Expected TOTAL_TOOLS_COUNT to match TOOLS catalog (100)");
 assert.equal(catalog.CATEGORIES.length, 12, "Expected 12 categories");
 
 const slugs = new Set();

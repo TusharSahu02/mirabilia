@@ -1,20 +1,47 @@
 ![Mirabilia Open Graph Preview](public/og-image.png)
 
+### One workspace. A hundred possibilities. Your privacy stays yours.
+
+A collection of powerful browser-based utilities for images, PDFs, data, developers, documents, media, and more.
+
+**100 tools · 12 categories · No sign-up · No remote file uploads**
+
 <p align="center">
-  Process files, text, code, data, media, and security tasks directly inside your browser tab—no sign-up and no remote file uploads.<br />
-  <strong>Browser-local utility studio across 12 categories and 100 tools.</strong>
+  <img src="https://img.shields.io/github/stars/tusharsahu02/mirabilia?style=flat" alt="Stars" />
+  <img src="https://img.shields.io/github/license/tusharsahu02/mirabilia" alt="License" />
+  <img src="https://img.shields.io/github/last-commit/tusharsahu02/mirabilia" alt="Last commit" />
+  <img src="https://img.shields.io/badge/tools-100-blue" alt="100 tools" />
+  <img src="https://img.shields.io/badge/uploads-0-brightgreen" alt="Zero uploads" />
 </p>
 
 ## Overview
 
-Mirabilia is a browser-local utility studio offering **100 tools across 12 categories**—all running directly in your browser tab with **no login or sign-up** and **no remote file uploads**.
+**Mirabilia** is an all-in-one browser-local utility studio designed to make everyday digital tasks simpler, faster, and more private.
 
-- **12 tool categories** covering images, PDFs, tabular/JSON data, developer utilities, text editing, design, files, everyday calculators/converters, business documents, social media, audio/video media, and privacy/security
-- **Universal Dropzone** that detects dropped files or pasted text locally and recommends matching tools
-- **Command Search (`Cmd/Ctrl + K` or `/`)** with instant filtering, pinned tools, and recent history stored locally in your browser (`localStorage`)
-- **Self-hosted assets & icons** (`Rye`, `Alfa Slab One`, `Teko`, `Hanken Grotesk`, and `JetBrains Mono` in `public/fonts/`, plus `public/logo.png`, `public/favicon.ico`, and `public/site.webmanifest`)
+From editing images and managing PDFs to analyzing datasets, formatting code, generating documents, and processing media — Mirabilia brings 100 useful tools together in one workspace.
 
+Unlike traditional online utility websites, Mirabilia is built around a simple principle: **your files should stay yours.**
 
+- 🔒 **Privacy-first:** Process files directly in your browser without remote file uploads.
+- 🚫 **No account required:** Open the application and start using it.
+- ⚡ **Instant access:** No unnecessary registration or onboarding.
+- 🧰 **100 useful tools:** Twelve categories covering everyday and professional workflows.
+- 🔍 **Universal search:** Find tools quickly using keyboard shortcuts.
+- 📂 **Universal Dropzone:** Drop files or paste text to discover relevant tools.
+- 💻 **Browser-native:** Take advantage of browser capabilities for local processing.
+
+## Features
+
+| Feature                    | Description                                                                       |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| 100 Utilities              | A comprehensive collection of tools across 12 categories.                         |
+| Universal Dropzone         | Automatically detects dropped files or pasted text and recommends relevant tools. |
+| Command Search             | Quickly discover tools with `Cmd/Ctrl + K` or `/`.                                |
+| Pinned Tools               | Keep frequently used tools easily accessible.                                     |
+| Recent History             | Revisit recently used tools.                                                      |
+| Local Preferences          | Store pinned tools and recent history in browser local storage.                   |
+| Privacy-focused Processing | Keep file processing in the browser wherever supported.                           |
+| Self-hosted Assets         | Fonts, icons, and static assets served from the application itself.               |
 
 ## All 100 Tools by Category
 
@@ -153,13 +180,3 @@ Mirabilia is a browser-local utility studio offering **100 tools across 12 categ
 - **EXIF Viewer** (`exif-viewer`) — See exactly what your photos reveal
 - **EXIF Remover** (`exif-remover`) — Remove location and camera data from photos
 - **Token Inspector** (`token-inspector`) — Check a JWT's claims and expiry before using it
-
-
-## Future Tools
-
-Additional browser-local utilities planned as dedicated workbenches expand beyond the current 100-tool catalog:
-
-- **Full PDF & Media Processing** — Client-side PDF page merging/splitting/signing, audio waveform trimming, video frame extraction, and GIF creation
-- **Spreadsheet & Data Pipelines** — Larger CSV/JSON transformations, visual chart exports, and schema validation
-- **Developer & Security Workflows** — Deeper diff views, JWT signature checks, regex explainers, and secret/key helpers
-- **Dedicated Single-Purpose Workbenches** — Individual interactive runners for every catalog tool tracked in `TOOLS_TODO.md`

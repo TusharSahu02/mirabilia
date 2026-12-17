@@ -91,12 +91,13 @@ export default function SplashScreen() {
     >
       {/* Full-screen border frame artwork */}
       <img
-        src="/main.png"
+        src="/main.webp"
         alt=""
         className="splash-border-bg"
         aria-hidden="true"
         loading="eager"
-        decoding="async"
+        decoding="sync"
+        fetchPriority="high"
       />
 
       {/* Inner left & right architectural slides (positioned slightly inward) */}
@@ -105,18 +106,20 @@ export default function SplashScreen() {
         aria-hidden="true"
       >
         <img
-          src="/inner-left.png"
+          src="/inner-left.webp"
           alt=""
           className="splash-inner-panel is-left"
           loading="eager"
-          decoding="async"
+          decoding="sync"
+          fetchPriority="high"
         />
         <img
-          src="/inner-right.png"
+          src="/inner-right.webp"
           alt=""
           className="splash-inner-panel is-right"
           loading="eager"
-          decoding="async"
+          decoding="sync"
+          fetchPriority="high"
         />
       </div>
 

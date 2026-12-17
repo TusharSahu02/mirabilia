@@ -30,25 +30,12 @@
   pointer-events: none;
 }
 
-/* Full-screen border artwork */
-.splash-border-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  pointer-events: none;
-  z-index: 0;
-  animation: splash-border-in 520ms var(--ease-dusk) both;
-}
-
-/* Inner left & right architectural slides — offset slightly inward */
+/* Inner left & right architectural slides — tucked behind border artwork */
 .splash-inner-layers {
   position: absolute;
   inset: 5.5% 4.5%;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
   overflow: hidden;
 }
 
@@ -86,6 +73,19 @@
 .splash-inner-layers.is-revealed .splash-inner-panel.is-right {
   opacity: 1;
   transform: translateX(0);
+}
+
+/* Full-screen border frame artwork — above inner slides, below centered stage */
+.splash-border-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  z-index: 1;
+  animation: splash-border-in 520ms var(--ease-dusk) both;
 }
 
 /* Main centered composition inside the open frame */

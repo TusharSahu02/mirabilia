@@ -1,0 +1,236 @@
+.base64-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.base64-privacy-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--sage-600);
+  border-radius: var(--r-sm);
+  background: var(--sage-100);
+  color: var(--sage-600);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.base64-privacy-note svg {
+  flex: 0 0 auto;
+}
+
+.base64-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1.5px solid var(--border-soft);
+}
+
+.base64-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-bottom: 3px solid transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.base64-tabs button.is-active {
+  border-bottom-color: var(--terracotta-600);
+  color: var(--text);
+}
+
+.base64-input {
+  min-height: 190px;
+}
+
+.base64-helper,
+.base64-output-meta {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.base64-dropzone {
+  width: 100%;
+  min-height: 150px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px dashed var(--terracotta-600);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+}
+
+.base64-dropzone svg {
+  color: var(--terracotta-600);
+}
+
+.base64-dropzone strong {
+  font-size: 15px;
+}
+
+.base64-dropzone span {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.base64-file-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+}
+
+.base64-file-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--r-sm);
+  background: var(--bg-sunken);
+}
+
+.base64-file-info {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.base64-file-info strong {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.base64-file-info span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.base64-icon-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--r-sm);
+}
+
+.base64-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.base64-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--terracotta-600);
+}
+
+.base64-checkbox code {
+  font-family: var(--font-mono-stack);
+  font-size: 12px;
+}
+
+.base64-actions,
+.base64-output-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.base64-progress-label {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.base64-progress {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--bg-sunken);
+}
+
+.base64-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--terracotta-600);
+  transition: width 100ms linear;
+}
+
+.base64-spin {
+  animation: base64-rotate 1s linear infinite;
+}
+
+@keyframes base64-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.base64-output-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.base64-output-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.base64-output-heading > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.base64-output {
+  min-height: 210px;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+@media (max-width: 560px) {
+  .base64-output-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .base64-output-actions {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base64-spin {
+    animation: none;
+  }
+}

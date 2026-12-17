@@ -18,6 +18,7 @@ import {
 } from "../data/toolsCatalog";
 import { useWorkspace } from "../hooks/useMirabiliaWorkspace";
 import { CategoryIcon } from "../components/CategoryIcon";
+import Base64EncoderRunner from "../components/Base64EncoderRunner";
 import "./ToolWorkbenchPage.css";
 
 function CopyButton({ text, label = "Copy" }) {
@@ -1030,6 +1031,10 @@ export default function ToolWorkbenchPage() {
     .slice(0, 6);
 
   const renderRunner = () => {
+    if (tool.slug === "base64-encoder") {
+      return <Base64EncoderRunner />;
+    }
+
     switch (tool.runner) {
       case "json-formatter":
         return (

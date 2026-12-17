@@ -131,25 +131,14 @@
   border-radius: var(--r-sm);
 }
 
-.base64-checkbox {
+.base64-format-selector {
   display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 4px;
-  color: var(--text-muted);
-  font-size: 13px;
-  cursor: pointer;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.base64-checkbox input {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--terracotta-600);
-}
-
-.base64-checkbox code {
-  font-family: var(--font-mono-stack);
-  font-size: 12px;
+.base64-format-selector .base64-tabs {
+  flex-wrap: wrap;
 }
 
 .base64-actions,
@@ -190,6 +179,38 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+
+.base64-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.base64-stats-grid > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+}
+
+.base64-stats-grid span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.base64-stats-grid strong {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .base64-stats-grid { grid-template-columns: 1fr; }
 }
 
 .base64-output-section {

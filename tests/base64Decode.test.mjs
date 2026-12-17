@@ -1,6 +1,25 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { decodeBase64, decodeBase64Text } from "../src/utils/base64Decode.js";
+import { decodeBase64, decodeBase64Text, detectDecodedFileType } from "../src/utils/base64Decode.js";
+
+test("detects common binary file signatures and suggests extensions", () => {
+  assert.deepEqual(
+    detectDecodedFileType(Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])),
+    { mimeType: "image/png", extension: "png" },
+  );
+  assert.deepEqual(
+    detectDecodedFileType(Uint8Array.from([0xff, 0xd8, 0xff, 0x00])),
+    { mimeType: "image/jpeg", extension: "jpg" },
+  );
+  assert.deepEqual(
+    detectDecodedFileType(new TextEncoder().encode("hello")),
+    { mimeType: "text/plain;charset=utf-8", extension: "txt" },
+  );
+  assert.deepEqual(
+    detectDecodedFileType(Uint8Array.from([0, 255, 128])),
+    { mimeType: "application/octet-stream", extension: "bin" },
+  );
+});
 
 test("decodes UTF-8 text including emoji and non-Latin characters", () => {
   const input = btoa(unescape(encodeURIComponent("Hello 🌍 नमस्ते café")));
@@ -46,4 +65,22 @@ test("rejects malformed padding", () => {
 
 test("rejects empty input", () => {
   assert.throws(() => decodeBase64("  "), /Paste a Base64 value/);
+});
+
+test("ignores all whitespace characters while decoding", () => {
+  const result = decodeBase64("SGVs\tbG8=\n");
+  assert.equal(decodeBase64Text(result.bytes), "Hello");
+});
+
+test("rejects mixed standard and URL-safe alphabets", () => {
+  assert.throws(() => decodeBase64("+_8="), /mixture/);
+});
+
+test("rejects non-canonical padding bits", () => {
+  assert.throws(() => decodeBase64("AB=="), /padding bits are invalid/);
+});
+
+test("accepts empty-padded and unpadded Base64URL variants", () => {
+  assert.deepEqual([...decodeBase64("-_8").bytes], [251, 255]);
+  assert.deepEqual([...decodeBase64("-_8=").bytes], [251, 255]);
 });

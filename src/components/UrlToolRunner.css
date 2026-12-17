@@ -1,0 +1,14 @@
+.url-tool { display: grid; gap: 16px; }
+.url-tool-tabs, .url-tool-modes { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.url-tool-tabs { padding-bottom: 12px; border-bottom: 1px solid var(--edge); }
+.url-tool-tabs button, .url-tool-modes button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--edge); border-radius: 9px; padding: 9px 13px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.url-tool-tabs button.is-active, .url-tool-modes button.is-active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.url-tool-tabs .url-tool-swap { margin-left: auto; padding: 9px; }
+.url-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.url-tool-grid .wb-textarea { min-height: 220px; font-family: var(--font-mono, monospace); }
+.url-tool-output { min-height: 220px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.url-tool-output-label { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.url-tool-footer { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 12px; }
+.url-tool-error { margin: 7px 0 0; color: #dc2626; font-size: 12px; }
+.url-tool-hint { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+@media (max-width: 700px) { .url-tool-grid { grid-template-columns: 1fr; } .url-tool-grid .wb-textarea, .url-tool-output { min-height: 160px; } }

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   Check,
   Clipboard,
@@ -8,8 +8,22 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { formatBytes } from "../data/toolsCatalog";
-import { decodeBase64, decodeBase64Text } from "../utils/base64Decode";
+import { decodeBase64, decodeBase64Text, detectDecodedFileType } from "../utils/base64Decode";
+
 import "./Base64DecoderRunner.css";
+
+function suggestedFilename(sourceName, extension) {
+  const name = sourceName ? sourceName.split(/[\\/]/).pop() : "decoded-file";
+  const base = name.replace(/(?:\.base64|\.b64|\.txt)+$/i, "").replace(/\.[^.]+$/, "");
+  return `${base || "decoded-file"}.${extension}`;
+}
+
+function safeDownloadFilename(value, extension) {
+  const withoutControls = Array.from(value).filter((character) => character.charCodeAt(0) >= 32).join("");
+  const cleaned = withoutControls.trim().replace(/[<>:"/\\|?*]/g, "_").replace(/^\.+$/, "");
+  if (!cleaned) return `decoded-file.${extension}`;
+  return /\.[a-z0-9]{1,10}$/i.test(cleaned) ? cleaned : `${cleaned}.${extension}`;
+}
 
 function downloadBytes(bytes, filename, mimeType) {
   const blob = new Blob([bytes], { type: mimeType });
@@ -23,7 +37,7 @@ function downloadBytes(bytes, filename, mimeType) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function Base64DecoderRunner() {
+export default function Base64DecoderRunner({ inputType: sourceMode = "text" }) {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
   const [bytes, setBytes] = useState(null);
@@ -32,25 +46,55 @@ export default function Base64DecoderRunner() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [copied, setCopied] = useState(false);
-  const [sourceMode, setSourceMode] = useState("text");
   const [selectedFile, setSelectedFile] = useState(null);
   const fileInputRef = useRef(null);
   const outputRef = useRef(null);
+  const fileReadJobRef = useRef(0);
+  const liveDecode = useMemo(() => {
+    if (sourceMode !== "text" || !input.trim()) return null;
+    try {
+      const result = decodeBase64(input);
+      try {
+        return { result, text: decodeBase64Text(result.bytes), detected: detectDecodedFileType(result.bytes, result.mimeType), notice: "" };
+      } catch {
+        return {
+          result,
+          text: "",
+          detected: detectDecodedFileType(result.bytes, result.mimeType),
+          notice: "This data is not valid UTF-8 text. You can still download the decoded bytes as a file.",
+        };
+      }
+    } catch (err) {
+      return {
+        error: err instanceof Error ? err.message : "Unable to decode this input.",
+      };
+    }
+  }, [input, sourceMode]);
+  const activeBytes = sourceMode === "text" ? liveDecode?.result?.bytes ?? null : bytes;
+  const activeOutput = sourceMode === "text" ? liveDecode?.text ?? "" : output;
+  const activeDetected = sourceMode === "text" ? liveDecode?.detected : bytes ? detectDecodedFileType(bytes, mimeType) : null;
+  const activeMimeType = activeDetected?.mimeType ?? mimeType;
+  const activeError = sourceMode === "text" ? liveDecode?.error ?? "" : error;
+  const activeNotice = sourceMode === "text" ? liveDecode?.notice ?? "" : notice;
 
   const loadFile = async (file) => {
     if (!file) return;
+    const jobId = ++fileReadJobRef.current;
     setSelectedFile(file);
     setError("");
     setNotice("");
+    setInput("");
+    setOutput("");
+    setBytes(null);
+    setCopied(false);
     try {
       const content = await file.text();
+      if (jobId !== fileReadJobRef.current) return;
       setInput(content);
-      setOutput("");
-      setBytes(null);
     } catch {
-      setError(
-        "Unable to read this file. Choose a text file containing Base64 data.",
-      );
+      if (jobId === fileReadJobRef.current) {
+        setError("Unable to read this file. Choose a text file containing Base64 data.");
+      }
     }
   };
 
@@ -64,13 +108,9 @@ export default function Base64DecoderRunner() {
     try {
       const result = decodeBase64(input);
       setBytes(result.bytes);
-      setMimeType(result.mimeType);
-      setFilename((current) =>
-        current === "decoded-file" &&
-        result.mimeType !== "application/octet-stream"
-          ? `decoded-file.${result.mimeType.split("/")[1]?.split("+")[0] || "bin"}`
-          : current,
-      );
+      const detected = detectDecodedFileType(result.bytes, result.mimeType);
+      setMimeType(detected.mimeType);
+      setFilename(suggestedFilename(selectedFile?.name, detected.extension));
 
       try {
         setOutput(decodeBase64Text(result.bytes));
@@ -87,10 +127,10 @@ export default function Base64DecoderRunner() {
   };
 
   const copyOutput = async () => {
-    if (output === "") return;
+    if (activeOutput === "") return;
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(output);
+        await navigator.clipboard.writeText(activeOutput);
       } else {
         outputRef.current?.focus();
         outputRef.current?.select();
@@ -107,6 +147,7 @@ export default function Base64DecoderRunner() {
   };
 
   const clearAll = () => {
+    fileReadJobRef.current += 1;
     setInput("");
     setOutput("");
     setBytes(null);
@@ -128,31 +169,6 @@ export default function Base64DecoderRunner() {
         </span>
       </div>
 
-      <div
-        className="base64-tabs"
-        role="tablist"
-        aria-label="Decode input type"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={sourceMode === "text"}
-          className={sourceMode === "text" ? "is-active" : ""}
-          onClick={() => setSourceMode("text")}
-        >
-          Text input
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={sourceMode === "file"}
-          className={sourceMode === "file" ? "is-active" : ""}
-          onClick={() => setSourceMode("file")}
-        >
-          File input
-        </button>
-      </div>
-
       {sourceMode === "file" && (
         <div className="wb-field">
           <span className="wb-label">Choose a text file containing Base64</span>
@@ -160,22 +176,33 @@ export default function Base64DecoderRunner() {
             ref={fileInputRef}
             className="sr-only"
             type="file"
-            accept=".txt,.b64,.base64,text/plain"
-            onChange={(event) => loadFile(event.target.files?.[0])}
+            accept=".txt,.b64,.base64,text/*"
+            onChange={(event) => {
+              loadFile(event.target.files?.[0]);
+              event.target.value = "";
+            }}
           />
-          <button
-            type="button"
-            className="base64-dropzone"
-            onClick={() => fileInputRef.current?.click()}
+          <div
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={(event) => {
+              event.preventDefault();
+              loadFile(event.dataTransfer.files?.[0]);
+            }}
           >
-            <FileDown size={24} aria-hidden="true" />
-            <strong>
-              {selectedFile
-                ? "Choose a different file"
-                : "Drop a Base64 text file here or browse"}
-            </strong>
-            <span>TXT, B64 or BASE64 · Read locally in your browser</span>
-          </button>
+            <button
+              type="button"
+              className="base64-dropzone"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <FileDown size={24} aria-hidden="true" />
+              <strong>
+                {selectedFile
+                  ? "Choose a different file"
+                  : "Drop a Base64 text file here or browse"}
+              </strong>
+              <span>Text files · Read locally in your browser</span>
+            </button>
+          </div>
           {selectedFile && (
             <div className="base64-file-card">
               <div className="base64-file-icon">
@@ -202,6 +229,7 @@ export default function Base64DecoderRunner() {
           className="wb-textarea base64-input"
           value={input}
           onChange={(event) => {
+            fileReadJobRef.current += 1;
             setInput(event.target.value);
             setOutput("");
             setBytes(null);
@@ -222,33 +250,35 @@ export default function Base64DecoderRunner() {
       </div>
 
       <div className="base64-actions">
-        <button
-          type="button"
-          className="btn btn-primary press"
-          onClick={decode}
-          disabled={!input.trim()}
-        >
-          <RefreshCw size={15} aria-hidden="true" />
-          Decode Base64
-        </button>
+        {sourceMode === "file" && (
+          <button
+            type="button"
+            className="btn btn-primary press"
+            onClick={decode}
+            disabled={!input.trim()}
+          >
+            <RefreshCw size={15} aria-hidden="true" />
+            Decode Base64
+          </button>
+        )}
         <button
           type="button"
           className="btn btn-secondary press"
           onClick={clearAll}
-          disabled={!input && !bytes}
+          disabled={!input && !bytes && !selectedFile}
         >
           Clear
         </button>
       </div>
 
-      {error && (
+      {activeError && (
         <div className="wb-status-bar wb-status-error" role="alert">
-          {error}
+          {activeError}
         </div>
       )}
-      {notice && (
+      {activeNotice && (
         <div className="wb-status-bar" role="status">
-          {notice}
+          {activeNotice}
         </div>
       )}
 
@@ -257,8 +287,8 @@ export default function Base64DecoderRunner() {
           <div>
             <span className="wb-label">Decoded text (UTF-8)</span>
             <span className="base64-output-meta">
-              {bytes
-                ? `${formatBytes(bytes.byteLength)} decoded · ${mimeType}`
+              {activeBytes
+                ? `${formatBytes(activeBytes.byteLength)} decoded · ${activeMimeType} · .${activeDetected?.extension || "bin"}`
                 : "Your decoded result will appear here"}
             </span>
           </div>
@@ -267,7 +297,7 @@ export default function Base64DecoderRunner() {
               type="button"
               className="btn btn-secondary btn-sm press"
               onClick={copyOutput}
-              disabled={!bytes || output === ""}
+              disabled={!activeBytes || activeOutput === ""}
             >
               {copied ? <Check size={14} /> : <Clipboard size={14} />}
               {copied ? "Copied" : "Copy text"}
@@ -276,14 +306,14 @@ export default function Base64DecoderRunner() {
               type="button"
               className="btn btn-secondary btn-sm press"
               onClick={() =>
-                bytes &&
+                activeBytes &&
                 downloadBytes(
-                  bytes,
-                  filename.trim() || "decoded-file",
-                  mimeType,
+                  activeBytes,
+                  safeDownloadFilename(filename, activeDetected?.extension || "bin"),
+                  activeMimeType,
                 )
               }
-              disabled={!bytes}
+              disabled={!activeBytes}
             >
               <Download size={14} />
               Download file
@@ -293,7 +323,7 @@ export default function Base64DecoderRunner() {
         <textarea
           ref={outputRef}
           className="wb-textarea base64-output"
-          value={output}
+          value={activeOutput}
           readOnly
           placeholder="Decoded UTF-8 text… Binary data can be downloaded as a file."
           aria-label="Decoded text output"
@@ -301,7 +331,7 @@ export default function Base64DecoderRunner() {
         />
       </div>
 
-      {bytes && (
+      {activeBytes && (
         <div className="wb-field">
           <label className="wb-label" htmlFor="base64-decoder-filename">
             Download filename
@@ -318,9 +348,11 @@ export default function Base64DecoderRunner() {
 
       <div className="wb-status-bar">
         <span>
-          {bytes
+          {activeBytes
             ? "Decoding complete · Ready to copy or download"
-            : "Ready · No data is uploaded or stored"}
+            : sourceMode === "text" && input.trim()
+              ? "Waiting for valid Base64 input…"
+              : "Ready · No data is uploaded or stored"}
         </span>
         <span>
           <FileDown size={13} aria-hidden="true" /> 0 bytes sent to network

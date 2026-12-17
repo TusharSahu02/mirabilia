@@ -1,17 +1,15 @@
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   Check,
   Clipboard,
   Download,
   File,
-  FileText,
   RefreshCw,
   ShieldCheck,
   Upload,
   X,
 } from "lucide-react";
 import { formatBytes } from "../data/toolsCatalog";
-import { bytesToBase64 } from "../utils/base64";
 import "./Base64EncoderRunner.css";
 
 function saveTextFile(content, filename) {
@@ -23,14 +21,30 @@ function saveTextFile(content, filename) {
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function Base64EncoderRunner() {
-  const [tab, setTab] = useState("text");
+function encodeTextToBase64(text, urlSafe) {
+  const bytes = new TextEncoder().encode(text);
+  const parts = [];
+  const chunkSize = 0x6000;
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    const chunk = bytes.subarray(offset, Math.min(offset + chunkSize, bytes.length));
+    let binary = "";
+    for (let index = 0; index < chunk.length; index += 1) {
+      binary += String.fromCharCode(chunk[index]);
+    }
+    parts.push(btoa(binary));
+  }
+  let encoded = parts.join("");
+  if (urlSafe) encoded = encoded.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  return encoded;
+}
+
+export default function Base64EncoderRunner({ inputType: tab = "text" }) {
   const [input, setInput] = useState("");
   const [file, setFile] = useState(null);
-  const [includeDataUrl, setIncludeDataUrl] = useState(false);
+  const [format, setFormat] = useState("base64");
   const [output, setOutput] = useState("");
   const [hasOutput, setHasOutput] = useState(false);
   const [error, setError] = useState("");
@@ -39,66 +53,83 @@ export default function Base64EncoderRunner() {
   const [copied, setCopied] = useState(false);
   const fileInputRef = useRef(null);
   const outputRef = useRef(null);
+  const encodeJobRef = useRef(0);
+  const liveTextOutput = useMemo(() => {
+    if (tab !== "text" || !input.length) return "";
+    const encoded = encodeTextToBase64(input, format === "base64url");
+    return format === "data-url" ? `data:text/plain;charset=utf-8;base64,${encoded}` : encoded;
+  }, [input, tab, format]);
+  const displayedOutput = tab === "text" ? liveTextOutput : output;
+  const displayedHasOutput = tab === "text" ? input.length > 0 : hasOutput;
+  const originalBytes = tab === "text" ? new TextEncoder().encode(input).length : file?.size ?? 0;
+  const encodedPayload = displayedOutput.includes(",") && format === "data-url"
+    ? displayedOutput.slice(displayedOutput.indexOf(",") + 1)
+    : displayedOutput;
+  const encodedBytes = displayedHasOutput ? new Blob([encodedPayload]).size : 0;
+  const sizeIncrease = originalBytes > 0 && displayedHasOutput
+    ? Math.round(((encodedBytes - originalBytes) / originalBytes) * 100)
+    : null;
 
-  const chooseFile = (nextFile) => {
-    if (!nextFile) return;
-    setFile(nextFile);
-    setOutput("");
-    setHasOutput(false);
-    setError("");
-    setProgress(0);
-    setTab("file");
-  };
-
-  const encode = async () => {
+  const encodeFile = async (selectedFile, outputFormat = format) => {
+    const jobId = ++encodeJobRef.current;
+    setBusy(true);
     setError("");
     setOutput("");
     setHasOutput(false);
     setProgress(0);
     setCopied(false);
 
-    if (tab === "text" && input.length === 0) {
-      setError("Enter some text to encode.");
-      return;
-    }
-    if (tab === "file" && !file) {
-      setError("Choose a file before encoding.");
-      return;
-    }
-
-    setBusy(true);
     try {
-      let bytes;
-      let prefix = "";
-      if (tab === "text") {
-        bytes = new TextEncoder().encode(input);
-      } else {
-        bytes = new Uint8Array(await file.arrayBuffer());
-        if (includeDataUrl) {
-          prefix = `data:${file.type || "application/octet-stream"};base64,`;
+      const chunkSize = 768 * 1024; // divisible by three, so chunks concatenate without padding gaps
+      const parts = [];
+      const total = selectedFile.size;
+
+      for (let offset = 0; offset < total; offset += chunkSize) {
+        if (jobId !== encodeJobRef.current) return;
+        const end = Math.min(offset + chunkSize, total);
+        const buffer = await selectedFile.slice(offset, end).arrayBuffer();
+        const chunk = new Uint8Array(buffer);
+        let binary = "";
+        for (let index = 0; index < chunk.length; index += 1) {
+          binary += String.fromCharCode(chunk[index]);
         }
+        parts.push(btoa(binary));
+        setProgress(Math.round((end / total) * 100));
+        // Yield to the browser so progress, input and cancellation stay responsive.
+        await new Promise((resolve) => setTimeout(resolve, 0));
       }
 
-      const encoded = await bytesToBase64(bytes, (done, total) => {
-        setProgress(total === 0 ? 100 : Math.round((done / total) * 100));
-      });
+      if (jobId !== encodeJobRef.current) return;
+      let encoded = parts.join("");
+      if (outputFormat === "base64url") {
+        encoded = encoded.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+      }
+      const prefix = outputFormat === "data-url"
+        ? `data:${selectedFile.type || "application/octet-stream"};base64,`
+        : "";
       setOutput(prefix + encoded);
       setHasOutput(true);
       setProgress(100);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Unable to encode this input.",
-      );
+      if (jobId === encodeJobRef.current) {
+        setError(err instanceof Error ? err.message : "Unable to encode this file.");
+      }
     } finally {
-      setBusy(false);
+      if (jobId === encodeJobRef.current) setBusy(false);
     }
   };
 
+  const chooseFile = (nextFile) => {
+    if (!nextFile) return;
+    setFile(nextFile);
+    encodeFile(nextFile);
+  };
+
   const copyOutput = async () => {
-    if (!hasOutput) return;
+    if (!displayedHasOutput) return;
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(output);
+        await navigator.clipboard.writeText(displayedOutput);
       } else {
         outputRef.current?.focus();
         outputRef.current?.select();
@@ -116,6 +147,8 @@ export default function Base64EncoderRunner() {
   };
 
   const clearAll = () => {
+    encodeJobRef.current += 1;
+    setBusy(false);
     setInput("");
     setFile(null);
     setOutput("");
@@ -125,8 +158,6 @@ export default function Base64EncoderRunner() {
     setCopied(false);
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
-
-  const outputBytes = output ? new Blob([output]).size : 0;
 
   return (
     <div
@@ -143,37 +174,6 @@ export default function Base64EncoderRunner() {
           Your content never leaves this device. Encoding happens entirely in
           your browser.
         </span>
-      </div>
-
-      <div className="base64-tabs" role="tablist" aria-label="Input type">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "text"}
-          className={tab === "text" ? "is-active" : ""}
-          onClick={() => {
-            setTab("text");
-            setOutput("");
-            setHasOutput(false);
-            setError("");
-          }}
-        >
-          <FileText size={16} /> Text input
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={tab === "file"}
-          className={tab === "file" ? "is-active" : ""}
-          onClick={() => {
-            setTab("file");
-            setOutput("");
-            setHasOutput(false);
-            setError("");
-          }}
-        >
-          <File size={16} /> File input
-        </button>
       </div>
 
       {tab === "text" ? (
@@ -203,24 +203,31 @@ export default function Base64EncoderRunner() {
         </div>
       ) : (
         <div className="wb-field">
-          <span className="wb-label">Choose a file</span>
+          {!file && <span className="wb-label">Choose a file</span>}
           <input
             ref={fileInputRef}
             className="sr-only"
             type="file"
-            onChange={(event) => chooseFile(event.target.files?.[0])}
+            onChange={(event) => {
+              chooseFile(event.target.files?.[0]);
+              // Allow selecting the same file again without removing it first.
+              event.target.value = "";
+            }}
           />
-          <button
-            type="button"
-            className="base64-dropzone"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <Upload size={24} aria-hidden="true" />
-            <strong>
-              {file ? "Choose a different file" : "Drop a file here or browse"}
-            </strong>
-            <span>Any file type · Processed locally in your browser</span>
-          </button>
+          {!file && (
+            <>
+              <button
+                type="button"
+                className="base64-dropzone"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Upload size={24} aria-hidden="true" />
+                <strong>Drop a file here or browse</strong>
+                <span>Any file type · Processed locally in your browser</span>
+              </button>
+              <p className="base64-helper">Encoding starts automatically when you select a file. Progress updates as each chunk is processed.</p>
+            </>
+          )}
           {file && (
             <div className="base64-file-card">
               <div className="base64-file-icon">
@@ -238,6 +245,8 @@ export default function Base64EncoderRunner() {
                 className="base64-icon-button"
                 aria-label="Remove selected file"
                 onClick={() => {
+                  encodeJobRef.current += 1;
+                  setBusy(false);
                   setFile(null);
                   setOutput("");
                   setHasOutput(false);
@@ -249,38 +258,42 @@ export default function Base64EncoderRunner() {
               </button>
             </div>
           )}
-          <label className="base64-checkbox">
-            <input
-              type="checkbox"
-              checked={includeDataUrl}
-              onChange={(event) => {
-                setIncludeDataUrl(event.target.checked);
-                setOutput("");
-                setHasOutput(false);
-              }}
-            />
-            <span>
-              Include data URL prefix <code>data:[mime];base64,</code>
-            </span>
-          </label>
+
         </div>
       )}
 
+      <div className="base64-format-selector">
+        <span className="wb-label">Output format</span>
+        <div className="base64-tabs" role="tablist" aria-label="Base64 output format">
+          {[
+            { id: "base64", label: "Base64", description: "Standard encoding" },
+            { id: "data-url", label: "Data URL", description: "Includes MIME type prefix" },
+            { id: "base64url", label: "Base64URL", description: "URL-safe, no padding" },
+          ].map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              role="tab"
+              aria-selected={format === option.id}
+              className={format === option.id ? "is-active" : ""}
+              onClick={() => {
+                setFormat(option.id);
+                setCopied(false);
+                if (file && tab === "file") encodeFile(file, option.id);
+              }}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <p className="base64-helper">
+          {format === "base64" && "Standard Base64 with +, / and padding."}
+          {format === "data-url" && "Adds a data:[mime];base64, prefix so the result can be used directly as a data URL."}
+          {format === "base64url" && "URL-safe Base64 uses - and _ instead of + and /, and removes padding."}
+        </p>
+      </div>
+
       <div className="base64-actions">
-        <button
-          type="button"
-          className="btn btn-primary press"
-          onClick={encode}
-          disabled={busy || (tab === "text" ? !input : !file)}
-        >
-          {busy ? (
-            <>
-              <RefreshCw size={15} className="base64-spin" /> Encoding…
-            </>
-          ) : (
-            "Encode to Base64"
-          )}
-        </button>
         <button
           type="button"
           className="btn btn-secondary press"
@@ -310,13 +323,21 @@ export default function Base64EncoderRunner() {
         </div>
       )}
 
+      {displayedHasOutput && (
+        <div className="base64-stats-grid" aria-label="Encoding size details">
+          <div><span>Original size</span><strong>{formatBytes(originalBytes)}</strong></div>
+          <div><span>Encoded payload</span><strong>{formatBytes(encodedBytes)}</strong></div>
+          <div><span>Size increase</span><strong>{sizeIncrease === null ? "—" : `+${sizeIncrease}%`}</strong></div>
+        </div>
+      )}
+
       <div className="base64-output-section">
         <div className="base64-output-heading">
           <div>
             <span className="wb-label">Base64 output</span>
             <span className="base64-output-meta">
-              {hasOutput
-                ? `${formatBytes(outputBytes)} · ${output.length.toLocaleString()} characters`
+              {displayedHasOutput
+                ? `${formatBytes(new Blob([displayedOutput]).size)} · ${displayedOutput.length.toLocaleString()} characters`
                 : "Your encoded result will appear here"}
             </span>
           </div>
@@ -325,7 +346,7 @@ export default function Base64EncoderRunner() {
               type="button"
               className="btn btn-secondary btn-sm press"
               onClick={copyOutput}
-              disabled={!hasOutput}
+              disabled={!displayedHasOutput}
             >
               {copied ? <Check size={14} /> : <Clipboard size={14} />}
               {copied ? "Copied" : "Copy"}
@@ -335,13 +356,13 @@ export default function Base64EncoderRunner() {
               className="btn btn-secondary btn-sm press"
               onClick={() =>
                 saveTextFile(
-                  output,
+                  displayedOutput,
                   tab === "file"
                     ? `${file?.name || "file"}.base64.txt`
                     : "encoded.base64.txt",
                 )
               }
-              disabled={!hasOutput}
+              disabled={!displayedHasOutput}
             >
               <Download size={14} /> Download
             </button>
@@ -350,7 +371,7 @@ export default function Base64EncoderRunner() {
         <textarea
           ref={outputRef}
           className="wb-textarea base64-output"
-          value={output}
+          value={displayedOutput}
           readOnly
           placeholder="Base64 output…"
           aria-label="Base64 encoded output"
@@ -360,7 +381,7 @@ export default function Base64EncoderRunner() {
 
       <div className="wb-status-bar">
         <span>
-          {output
+          {displayedHasOutput
             ? "Encoding complete · Ready to copy or download"
             : "Ready · No data is uploaded or stored"}
         </span>

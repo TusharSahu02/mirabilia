@@ -2,7 +2,13 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { CATEGORIES, TOTAL_TOOLS_COUNT } from "../data/toolsCatalog";
 import "./SplashScreen.css";
 
-const SPLASH_HOLD_MS = 1650;
+const STEP_BASE_DELAY_MS = 260;
+const STEP_STAGGER_MS = 80;
+const STEP_FILL_MS = 160;
+const LOADER_FINISH_MS =
+  STEP_BASE_DELAY_MS + Math.max(0, CATEGORIES.length - 1) * STEP_STAGGER_MS + STEP_FILL_MS;
+const INNER_REVEAL_MS = LOADER_FINISH_MS;
+const SPLASH_HOLD_MS = INNER_REVEAL_MS + 850;
 const SPLASH_EXIT_MS = 420;
 
 function shouldSkipSplash() {
@@ -57,7 +63,7 @@ export default function SplashScreen() {
 
     const innerTimer = window.setTimeout(() => {
       setRevealInner(true);
-    }, 340);
+    }, INNER_REVEAL_MS);
 
     const holdTimer = window.setTimeout(dismiss, SPLASH_HOLD_MS);
 
@@ -140,7 +146,9 @@ export default function SplashScreen() {
               <span
                 key={cat.id}
                 className="splash-ghat-step"
-                style={{ animationDelay: `${260 + idx * 80}ms` }}
+                style={{
+                  animationDelay: `${STEP_BASE_DELAY_MS + idx * STEP_STAGGER_MS}ms`,
+                }}
               />
             ))}
           </div>

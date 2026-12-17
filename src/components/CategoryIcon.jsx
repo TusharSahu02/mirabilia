@@ -36,7 +36,7 @@ export function CategoryIcon({ categoryId, size = 20, strokeWidth = 1.75 }) {
 export function MirabiliaLogo({ size = 32 }) {
   return (
     <img
-      src="/logo.png"
+      src="/logo.webp"
       alt=""
       width={size}
       height={size}

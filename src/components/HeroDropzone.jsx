@@ -207,7 +207,7 @@ export default function HeroDropzone({ inlineQuery, onInlineQueryChange }) {
         {/* Hero arch artwork slot */}
         <div className="hero-arch-window" aria-hidden="true">
           <img
-            src="/hero-arch.png"
+            src="/hero-arch.webp"
             alt=""
             className="hero-arch-img"
             loading="eager"

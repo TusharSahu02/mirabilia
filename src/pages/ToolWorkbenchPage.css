@@ -103,20 +103,12 @@
   width: 100%;
   padding: 10px 14px;
   border-radius: var(--r-sm);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--terracotta-600);
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-mono-stack);
   font-size: 14px;
   line-height: 1.55;
-  box-shadow: inset 2px 2px 0 rgb(30 36 80 / 0.08);
-}
-
-.wb-textarea:focus,
-.wb-input:focus,
-.wb-select:focus {
-  outline: none;
-  border-color: var(--terracotta-600);
   box-shadow: 3px 3px 0 var(--saffron-400);
 }
 

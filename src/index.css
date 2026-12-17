@@ -486,28 +486,15 @@ svg {
   height: 44px;
   padding: 0 14px;
   border-radius: var(--r-sm);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--terracotta-600);
   background: var(--bg);
   color: var(--text);
   font-size: 16px;
-  box-shadow: inset 2px 2px 0 rgb(30 36 80 / 0.08);
-  transition:
-    border-color var(--dur-fast) var(--ease-snap),
-    box-shadow var(--dur-fast) var(--ease-snap);
+  box-shadow: 3px 3px 0 var(--saffron-400);
 }
 
 .sandhya-input::placeholder {
   color: rgb(59 67 110 / 0.78);
-}
-
-.sandhya-input:hover:not(:disabled) {
-  border-color: var(--text);
-}
-
-.sandhya-input:focus:not([aria-invalid="true"]) {
-  outline: none;
-  border-color: var(--terracotta-600);
-  box-shadow: 3px 3px 0 var(--saffron-400);
 }
 
 .sandhya-input[aria-invalid="true"],
@@ -519,6 +506,8 @@ svg {
 
 .sandhya-input:disabled {
   background: var(--bg-sunken);
+  border-color: var(--border-soft);
+  box-shadow: none;
   color: rgb(21 26 60 / 0.45);
   cursor: not-allowed;
 }

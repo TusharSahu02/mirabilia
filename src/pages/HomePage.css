@@ -102,6 +102,9 @@
 .hero-search-icon {
   position: absolute;
   left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
   color: var(--text-muted);
   pointer-events: none;
 }
@@ -115,11 +118,13 @@
 .hero-search-action {
   position: absolute;
   right: 6px;
+  z-index: 1;
 }
 
 .hero-kbd-trigger {
   position: absolute;
   right: 10px;
+  z-index: 1;
   min-height: 32px;
   padding: 0 4px;
   border-radius: var(--r-xs);
@@ -282,18 +287,13 @@
   width: 100%;
   padding: 10px 12px;
   border-radius: var(--r-sm);
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--terracotta-600);
   background: var(--bg-raised);
   color: var(--text);
   font-family: var(--font-mono-stack);
   font-size: 14px;
-  resize: vertical;
-}
-
-.dropzone-paste-textarea:focus {
-  outline: none;
-  border-color: var(--terracotta-600);
   box-shadow: 3px 3px 0 var(--saffron-400);
+  resize: vertical;
 }
 
 .dropzone-paste-actions {

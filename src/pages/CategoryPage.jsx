@@ -92,9 +92,10 @@ export default function CategoryPage() {
           <div
             className="cmd-input-row"
             style={{
-              border: "1.5px solid var(--edge)",
+              border: "1.5px solid var(--terracotta-600)",
               borderRadius: "var(--r-sm)",
               background: "var(--surface)",
+              boxShadow: "3px 3px 0 var(--saffron-400)",
             }}
           >
             <Search size={16} className="cmd-input-icon" aria-hidden="true" />

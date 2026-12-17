@@ -88,10 +88,7 @@ export default function AppShell({ children }) {
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <Link to="/" className="brand-link" aria-label="Mirabilia home">
               <MirabiliaLogo size={30} />
-              <span className="brand-word-stack">
-                <span className="brand-wordmark">Mirabilia</span>
-                <span className="brand-sub-tag">Local utility studio</span>
-              </span>
+              <span className="brand-wordmark">Mirabilia</span>
             </Link>
           </div>
 
@@ -140,10 +137,7 @@ export default function AppShell({ children }) {
           {!sidebarCollapsed && (
             <Link to="/" className="brand-link" aria-label="Mirabilia home">
               <MirabiliaLogo size={30} />
-              <span className="brand-word-stack">
-                <span className="brand-wordmark">Mirabilia</span>
-                <span className="brand-sub-tag">Local studio</span>
-              </span>
+              <span className="brand-wordmark">Mirabilia</span>
             </Link>
           )}
           <button

@@ -68,21 +68,17 @@ export default function CategoryPage() {
           </span>
         </div>
 
-        <div className="cat-header-left">
-          <span className="cat-badge cat-header-badge">
-            <CategoryIcon categoryId={category.id} size={20} />
-          </span>
-          <div>
+        <div className="cat-page-header-stack">
+          <div className="cat-page-eyebrow-row">
+            <span className="cat-badge cat-header-badge">
+              <CategoryIcon categoryId={category.id} size={18} />
+            </span>
             <span className="label tabular">
               Chamber {category.index} · {category.accentName}
             </span>
-            <h1 className="hero-title" style={{ marginTop: "4px" }}>
-              {category.title}
-            </h1>
-            <p className="hero-lead" style={{ marginTop: "8px" }}>
-              {category.tagline}
-            </p>
           </div>
+          <h1 className="cat-page-display-title">{category.title}</h1>
+          <p className="hero-lead cat-page-subtitle">{category.tagline}</p>
         </div>
 
         <div style={{ marginTop: "18px", maxWidth: "460px" }}>

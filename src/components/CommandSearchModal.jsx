@@ -129,7 +129,7 @@ export default function CommandSearchModal() {
             ref={inputRef}
             type="text"
             className="cmd-input"
-            placeholder="Search 540+ tools, file types (.pdf, .json, .webp), or actions..."
+            placeholder="Search tools, file types (.pdf, .json, .webp), or actions..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoComplete="off"

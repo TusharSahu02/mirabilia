@@ -1,0 +1,118 @@
+.not-found-scene {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100dvh - 160px);
+  border-radius: var(--r-lg);
+  border: 1.5px solid var(--indigo-900);
+  background: var(--sky-dusk);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  color: var(--indigo-900);
+}
+
+.not-found-content {
+  position: relative;
+  z-index: 2;
+  padding: 48px 32px 24px;
+  max-width: 680px;
+}
+
+.not-found-code {
+  display: flex;
+  align-items: center;
+  gap: 0.06em;
+  font-family: var(--font-tuscan-stack);
+  font-size: clamp(72px, 13vw, 148px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  color: var(--indigo-900);
+  text-shadow: 3px 3px 0 var(--paper-100);
+}
+
+.not-found-sun {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 50%;
+  background: var(--saffron-500);
+  border: 2px solid var(--indigo-900);
+  box-shadow: var(--glow-diya);
+}
+
+.not-found-heading {
+  margin-top: 20px;
+  font-family: var(--font-display-stack);
+  font-size: clamp(24px, 3.2vw, 34px);
+  line-height: 1.15;
+  color: var(--indigo-900);
+  text-transform: uppercase;
+}
+
+.not-found-copy {
+  margin-top: 12px;
+  max-width: 48ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--indigo-900);
+}
+
+.not-found-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.not-found-water-wrap {
+  position: relative;
+  height: 168px;
+  margin-top: 24px;
+  z-index: 1;
+}
+
+.not-found-water {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 112px;
+  background: var(--indigo-800);
+  border-top: 1.5px solid var(--indigo-900);
+}
+
+.not-found-boat {
+  position: absolute;
+  left: 10%;
+  bottom: 84px;
+  width: 128px;
+  color: var(--indigo-900);
+}
+
+.not-found-diyas {
+  position: absolute;
+  right: 8%;
+  bottom: 24px;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+@media (max-width: 640px) {
+  .not-found-content {
+    padding: 36px 20px 16px;
+  }
+
+  .not-found-boat {
+    width: 96px;
+    bottom: 88px;
+    left: 6%;
+  }
+
+  .not-found-diyas {
+    gap: 12px;
+    right: 6%;
+  }
+}

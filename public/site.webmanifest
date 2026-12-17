@@ -1,0 +1,16 @@
+{
+  "name": "Mirabilia",
+  "short_name": "Mirabilia",
+  "description": "Browser-local utility studio for images, PDFs, data, code, text, design, files, security, and media.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF0DF",
+  "theme_color": "#FAF0DF",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

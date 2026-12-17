@@ -212,7 +212,6 @@ export const DROP_FILE_TYPES = [
       "audio-inspector",
       "audio-trimmer",
       "waveform-viewer",
-      "audio-spectrogram",
     ],
   },
   {
@@ -224,7 +223,6 @@ export const DROP_FILE_TYPES = [
       "video-frame-extractor",
       "video-to-gif",
       "trim-video",
-      "compress-video",
     ],
   },
   {

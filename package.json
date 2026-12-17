@@ -4,6 +4,9 @@
   "description": "Browser-local utility studio for images, PDFs, data, code, text, design, files, security, and media.",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=18.13.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

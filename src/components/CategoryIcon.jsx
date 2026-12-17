@@ -33,43 +33,26 @@ export function CategoryIcon({ categoryId, size = 20, strokeWidth = 1.75 }) {
   return <Icon size={size} strokeWidth={strokeWidth} aria-hidden="true" />;
 }
 
-/**
- * Sandhya brand mark: pointed arch framing a rising saffron sun over indigo water.
- */
 export function MirabiliaLogo({ size = 32 }) {
   return (
-    <svg
+    <img
+      src="/logo.png"
+      alt=""
       width={size}
       height={size}
-      viewBox="0 0 32 32"
-      fill="none"
       aria-hidden="true"
       className="mb-logo-mark"
-    >
-      <rect x="2" y="2" width="28" height="28" rx="8" fill="#151A3C" />
-      <path
-        d="M6.5 26V15.5c0-4.8 4.6-7.6 9.5-11 4.9 3.4 9.5 6.2 9.5 11V26Z"
-        fill="#FCE9CF"
-        stroke="#151A3C"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <circle
-        cx="16"
-        cy="17.5"
-        r="5.5"
-        fill="#EA7424"
-        stroke="#151A3C"
-        strokeWidth="1.5"
-      />
-      <path d="M6.5 21.5h19V26h-19Z" fill="#1E2450" />
-      <path
-        d="M9 23.8h5M18.5 23.8h4.5"
-        stroke="#F7A866"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-    </svg>
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+        borderRadius: "8px",
+        objectFit: "cover",
+        display: "block",
+        flexShrink: 0,
+      }}
+      loading="eager"
+      decoding="async"
+    />
   );
 }
 

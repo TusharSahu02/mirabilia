@@ -179,9 +179,9 @@
 }
 
 .wb-metric-val {
-  font-family: var(--font-display-stack);
+  font-family: var(--font-body-stack);
   font-size: 26px;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text);
 }

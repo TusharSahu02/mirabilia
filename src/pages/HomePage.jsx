@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Star, Trash2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Star, Trash2 } from "lucide-react";
 import {
   CATEGORIES,
   TOOLS,
@@ -44,7 +44,7 @@ export default function HomePage() {
         t.name.toLowerCase().includes(q) ||
         t.shortDesc.toLowerCase().includes(q) ||
         t.category.toLowerCase().includes(q) ||
-        (t.tags || []).some((tag) => tag.includes(q))
+        (t.tags || []).some((tag) => tag.includes(q)),
     );
   }, [inlineQuery]);
 
@@ -135,7 +135,11 @@ export default function HomePage() {
                         onClick={() => recordToolOpen(tool.slug)}
                       >
                         <span>Open tool</span>
-                        <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                        <ArrowRight
+                          size={14}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
                       </Link>
                     </div>
                   </article>

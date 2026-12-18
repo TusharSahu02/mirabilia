@@ -1,44 +1,12 @@
 /* ==========================================================================
-   Sandhya Self-Hosted Fonts (@font-face)
-   Drop matching .woff2 files under public/fonts/ to serve fonts locally.
+   Mirabilia Self-Hosted Fonts (@font-face)
+   Two-family system: Rye (display headings) + Hanken Grotesk (UI/body)
    ========================================================================== */
 
 @font-face {
   font-family: "Rye";
   src: url("/fonts/Rye-Regular.woff2") format("woff2");
   font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Alfa Slab One";
-  src: url("/fonts/AlfaSlabOne-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Teko";
-  src: url("/fonts/Teko-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Teko";
-  src: url("/fonts/Teko-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Teko";
-  src: url("/fonts/Teko-Bold.woff2") format("woff2");
-  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -71,30 +39,6 @@
   font-family: "Hanken Grotesk";
   src: url("/fonts/HankenGrotesk-Bold.woff2") format("woff2");
   font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/JetBrainsMono-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/JetBrainsMono-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");
-  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }

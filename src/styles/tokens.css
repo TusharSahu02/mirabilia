@@ -53,13 +53,12 @@
   );
   --sky-day: linear-gradient(180deg, #f2c9a0 0%, #f8ddba 100%);
 
-  /* Typography — Hand-painted poster display paired with crisp Hanken Grotesk UI */
-  --font-tuscan-stack: "Rye", "Alfa Slab One", Georgia, serif;
-  --font-display-stack: "Alfa Slab One", Georgia, serif;
-  --font-poster-stack: "Teko", "Hanken Grotesk", system-ui, sans-serif;
+  /* Typography — two families only: Rye for display headings, Hanken Grotesk for everything else */
+  --font-tuscan-stack: "Rye", Georgia, serif;
   --font-body-stack: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
-  --font-mono-stack:
-    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display-stack: var(--font-tuscan-stack);
+  --font-poster-stack: var(--font-body-stack);
+  --font-mono-stack: var(--font-body-stack);
 
   /* Painted signboard hard-offset text shadows (zero blur) */
   --text-shadow-hero:

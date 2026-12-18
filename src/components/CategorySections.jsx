@@ -1,6 +1,14 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Star, Shield, UserX, Cpu, WifiOff, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  Star,
+  Shield,
+  UserX,
+  Cpu,
+  WifiOff,
+  CheckCircle2,
+} from "lucide-react";
 import { CATEGORIES, getToolsByCategory } from "../data/toolsCatalog";
 import { useWorkspace } from "../hooks/useMirabiliaWorkspace";
 import { CategoryIcon } from "./CategoryIcon";
@@ -696,7 +704,11 @@ export default function CategorySections({
                         onClick={() => recordToolOpen(tool.slug)}
                       >
                         <span>Open tool</span>
-                        <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
+                        <ArrowRight
+                          size={14}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
                       </Link>
                     </article>
                   );
@@ -726,7 +738,9 @@ export default function CategorySections({
               <div className="jali-strip band-top-jali" aria-hidden="true" />
             )}
 
-            <div className={isTintedBand ? "cat-tinted-inner" : ""}>
+            <div
+              className={`cat-section-body ${isTintedBand ? "cat-tinted-inner" : ""}`}
+            >
               <header className="cat-section-header">
                 <div className="cat-header-left">
                   <span className="arch-icon-frame">
@@ -787,12 +801,13 @@ export default function CategorySections({
                       >
                         <div className="compact-tool-head">
                           <span className="compact-tool-name">
-                            +{rest.length - 6} more {cat.name.toLowerCase()} tools
+                            +{rest.length - 6} more {cat.name.toLowerCase()}{" "}
+                            tools
                           </span>
                         </div>
                         <p className="compact-tool-desc">
-                          Open the full {cat.name.toLowerCase()} directory to view all{" "}
-                          {tools.length} tools in this category.
+                          Open the full {cat.name.toLowerCase()} directory to
+                          view all {tools.length} tools in this category.
                         </p>
                       </Link>
                     </div>

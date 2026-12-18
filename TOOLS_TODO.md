@@ -1,14 +1,5 @@
 # Mirabilia Tools Tracker
 
-Tracking all **98** catalog entries in `src/data/toolsCatalog.js` as they are built as dedicated, working browser-local tools and published, sorted from **easiest to hardest**.
-
-## Development & Publish Progress Check Bar
-
-- **Total catalog entries:** `98` (`2` dedicated & verified / `96` using shared/generic or mock runners)
-- **Dedicated & verified bar:** `[█░░░░░░░░░░░░░░░░░░░] 2% (2 / 98)`
-- **Published live bar:** `[░░░░░░░░░░░░░░░░░░░░] 0% (0 / 99)`
-
-## All 98 Tools Status Table (Sorted Easy → Hard)
 
 |   # | Difficulty | Tool                        | Slug                       | Category  | Tags                                                  | Current Runner       | Dedicated Built | Published | Notes                                                                                                                                 |
 | --: | ---------- | --------------------------- | -------------------------- | --------- | ----------------------------------------------------- | -------------------- | --------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------- |

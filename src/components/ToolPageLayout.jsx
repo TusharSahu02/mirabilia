@@ -8,12 +8,23 @@ export default function ToolPageLayout({ title, note, children }) {
   return (
     <div className="home-stack">
       <section className="cat-section-tinted halftone cat-page-hero">
-        <Link to="/tools" className="btn btn-secondary btn-sm press">
-          <ArrowLeft size={14} aria-hidden="true" />
-          Back to tools
-        </Link>
-        <div className="cat-page-header-stack">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "12px",
+            marginBottom: "14px",
+          }}
+        >
+          <Link to="/tools" className="btn btn-secondary btn-sm press">
+            <ArrowLeft size={14} aria-hidden="true" />
+            Back to tools
+          </Link>
           <span className="label">Browser-local tool</span>
+        </div>
+        <div className="cat-page-header-stack">
           <h1 className="cat-page-display-title">{title}</h1>
         </div>
       </section>

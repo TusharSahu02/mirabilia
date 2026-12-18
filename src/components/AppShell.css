@@ -174,7 +174,7 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 28px 16px
+  padding: 28px 0
     calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 32px);
 }
 
@@ -381,7 +381,7 @@
 /* Tablet (>=640px) */
 @media (min-width: 640px) {
   .shell-main {
-    padding: 36px 24px calc(var(--mobile-nav-height) + 40px);
+    padding: 36px 0 calc(var(--mobile-nav-height) + 40px);
   }
 
   .browse-drawer-grid {
@@ -687,7 +687,7 @@
   }
 
   .shell-main {
-    padding: 48px 24px 64px;
+    padding: 48px 0 64px;
   }
 
   .undo-toast {

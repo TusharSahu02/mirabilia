@@ -11,6 +11,7 @@ import TextCleanerPage from "../pages/TextCleanerPage";
 import TimestampConverterPage from "../pages/TimestampConverterPage";
 import UrlPage from "../pages/UrlPage";
 import UuidGeneratorPage from "../pages/UuidGeneratorPage";
+import WordCounterPage from "../pages/WordCounterPage";
 
 export const TOOL_REGISTRY = {
   base64: Base64Page,
@@ -20,4 +21,5 @@ export const TOOL_REGISTRY = {
   "nano-id-generator": NanoIdPage,
   "timestamp-converter": TimestampConverterPage,
   "text-cleaner": TextCleanerPage,
+  "word-counter": WordCounterPage,
 };

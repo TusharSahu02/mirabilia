@@ -1,6 +1,6 @@
-import { useMemo, useRef, useState } from "react";
-import { FolderOpen } from "lucide-react";
+import { useMemo, useState } from "react";
 import GeneratorOutput from "./GeneratorOutput";
+import OpenTextFileButton from "./OpenTextFileButton";
 import {
   EXTRACT_TYPES,
   SORT_OPTIONS,
@@ -82,8 +82,6 @@ export default function TextCleaner() {
     stripHtml: false,
     smartQuotes: false,
   });
-  const fileInputRef = useRef(null);
-
   const output = useMemo(
     () =>
       tab === "clean"
@@ -155,23 +153,7 @@ export default function TextCleaner() {
           spellCheck="false"
         />
         <div className="wb-btn-group" style={{ alignItems: "center" }}>
-          <input
-            ref={fileInputRef}
-            className="sr-only"
-            type="file"
-            accept=".txt,.csv,.md,text/plain,text/csv,text/markdown"
-            onChange={(event) => {
-              readFile(event.target.files?.[0]);
-              event.target.value = "";
-            }}
-          />
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm press"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <FolderOpen size={14} aria-hidden="true" /> Open text file
-          </button>
+          <OpenTextFileButton onLoad={setInput} />
           <span className="section-sub" style={{ margin: 0 }}>
             Text, CSV or Markdown · processed locally
           </span>

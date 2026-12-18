@@ -8,7 +8,6 @@ import {
   RefreshCw,
   Upload,
   Download,
-  ShieldCheck,
 } from "lucide-react";
 import {
   TOOL_MAP,
@@ -1105,8 +1104,8 @@ export default function ToolWorkbenchPage() {
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
             <span className="local-pill">
-              <ShieldCheck size={12} aria-hidden="true" />
-              Runs 100% locally
+              <span className="local-dot" aria-hidden="true" />
+              Stays on your device
             </span>
             <button
               type="button"

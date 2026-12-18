@@ -877,6 +877,12 @@
   padding: 24px;
 }
 
+.cat-page-hero .local-pill {
+  height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
 .cat-page-header-stack {
   display: flex;
   flex-direction: column;

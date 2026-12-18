@@ -951,6 +951,13 @@
     gap: 12px;
   }
 
+  .topbar-right .local-pill {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: var(--r-sm);
+    font-size: 13px;
+  }
+
   .topbar-search-trigger {
     min-height: 40px;
     min-width: 210px;

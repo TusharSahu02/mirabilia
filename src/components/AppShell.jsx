@@ -8,7 +8,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   LayoutGrid,
-  ShieldCheck,
   ChevronRight,
   ChevronDown,
   Info,
@@ -529,7 +528,7 @@ export default function AppShell({ children }) {
             </button>
 
             <span className="local-pill">
-              <ShieldCheck size={14} strokeWidth={1.75} aria-hidden="true" />
+              <span className="local-dot" aria-hidden="true" />
               Local only
             </span>
           </div>

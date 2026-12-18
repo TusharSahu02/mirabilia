@@ -36,11 +36,25 @@ export default function AllToolsPage() {
   return (
     <div className="home-stack">
       <section className="cat-section-tinted halftone cat-page-hero">
-        <div style={{ marginBottom: "14px" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "12px",
+            marginBottom: "14px",
+          }}
+        >
           <Link to="/" className="btn btn-secondary btn-sm press">
             <ArrowLeft size={14} aria-hidden="true" />
             Back to home
           </Link>
+          <span className="local-pill">
+            <span className="local-dot" aria-hidden="true" />
+            <span className="tabular">{TOTAL_TOOLS_COUNT}</span> browser-local
+            tools
+          </span>
         </div>
 
         <div className="cat-page-header-stack">
@@ -97,22 +111,35 @@ export default function AllToolsPage() {
             <section
               key={cat.id}
               data-cat={cat.id}
-              style={{ marginBottom: "28px" }}
+              className="cat-section cat-section-ledger"
+              aria-labelledby={`heading-${cat.id}`}
             >
-              <div className="section-head-row">
-                <h3 className="section-h3">
-                  <span className="cat-badge" style={{ marginRight: "8px" }}>
-                    <CategoryIcon categoryId={cat.id} size={14} />
+              <header className="cat-section-header">
+                <div className="cat-header-left">
+                  <span className="arch-icon-frame">
+                    <CategoryIcon
+                      categoryId={cat.id}
+                      size={22}
+                      strokeWidth={1.75}
+                    />
                   </span>
-                  {cat.title}
-                </h3>
+                  <div>
+                    <h2 id={`heading-${cat.id}`} className="cat-section-title">
+                      {cat.title}
+                    </h2>
+                    <p className="cat-section-sub">
+                      {cat.tagline} (
+                      <span className="tabular">{cat.totalCount}</span> tools)
+                    </p>
+                  </div>
+                </div>
                 <Link
                   to={`/category/${cat.id}`}
                   className="btn btn-outline btn-sm"
                 >
-                  <span className="tabular">{cat.totalCount}</span> in category
+                  Open {cat.name}
                 </Link>
-              </div>
+              </header>
               <div className="compact-tools-list">
                 {tools.map((tool) => {
                   const pinned = isFavorite(tool.slug);

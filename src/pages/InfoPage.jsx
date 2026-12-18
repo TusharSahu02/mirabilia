@@ -1,5 +1,23 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Coffee, ShieldCheck } from "lucide-react";
+import {
+  ArrowLeft,
+  Copy,
+  Coffee,
+  Mail,
+  ShieldCheck,
+  Twitter,
+} from "lucide-react";
+
+const contactLead = (
+  <>
+    Mirabilia is built by{" "}
+    <a href="https://tusharsahu.in" target="_blank" rel="noreferrer">
+      Tushar Sahu
+    </a>{" "}
+    ( <Link to="/about">about Mirabilia</Link>
+    ). The fastest way to reach me is on X or by email.
+  </>
+);
 
 const PAGES = {
   blog: {
@@ -14,13 +32,24 @@ const PAGES = {
     ],
   },
   contact: {
-    label: "Get in touch",
+    label: "Contact",
     title: "Contact",
-    lead: "Questions, bug reports and ideas for new tools are welcome.",
+    lead: contactLead,
     sections: [
       {
-        heading: "GitHub",
-        body: "The fastest way to reach the project is through GitHub. Open an issue for bugs or tool requests, or start a discussion for general feedback.",
+        heading: "Report a bug",
+        body: "Tell me which tool, what you did and what happened. Please don’t attach private files, describe them or send a harmless sample instead.",
+        emailSubject: "Mirabilia: bug report",
+      },
+      {
+        heading: "Request a tool",
+        body: "Missing something you need? Describe the task, and I’ll see if it can run in the browser.",
+        emailSubject: "Mirabilia: tool request",
+      },
+      {
+        heading: "Say hi",
+        body: "Feedback, ideas, or just letting me know Mirabilia saved you time, all welcome.",
+        emailSubject: "Mirabilia: feedback",
       },
     ],
   },
@@ -69,13 +98,49 @@ export default function InfoPage({ page = "blog" }) {
           </Link>
         </div>
 
-        <span className="label">{content.label}</span>
         <h1 className="hero-title" style={{ marginTop: "4px" }}>
           {content.title}
         </h1>
         <p className="hero-lead" style={{ marginTop: "8px" }}>
           {content.lead}
         </p>
+        {page === "contact" && (
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "10px",
+              marginTop: "12px",
+            }}
+          >
+            <a
+              href="https://x.com/AbhinavXJ"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-outline btn-sm press"
+            >
+              <Twitter size={14} aria-hidden="true" />
+              buddyhidden
+            </a>
+            <a
+              href="mailto:tusharsahu.dev@gmail.com"
+              className="btn btn-primary press"
+            >
+              <Mail size={14} aria-hidden="true" />
+              tusharsahu.dev@gmail.com
+            </a>
+            <button
+              type="button"
+              className="btn btn-outline btn-sm press"
+              onClick={() =>
+                navigator.clipboard.writeText("tusharsahu.dev@gmail.com")
+              }
+            >
+              <Copy size={14} aria-hidden="true" />
+              Copy
+            </button>
+          </div>
+        )}
       </section>
 
       <section className="section-block">
@@ -90,6 +155,16 @@ export default function InfoPage({ page = "blog" }) {
                   {section.heading}
                 </h2>
                 <p className="workspace-empty">{section.body}</p>
+                {section.emailSubject && (
+                  <div style={{ marginTop: "auto" }}>
+                    <a
+                      href={`mailto:tusharsahu.dev@gmail.com?subject=${encodeURIComponent(section.emailSubject)}`}
+                      className="btn btn-outline btn-sm press"
+                    >
+                      Email me
+                    </a>
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -102,17 +177,15 @@ export default function InfoPage({ page = "blog" }) {
             >
               <h2 className="workspace-panel-title">{section.heading}</h2>
               <p className="workspace-empty">{section.body}</p>
-              {page === "contact" && (
-                <a
-                  href="https://github.com/tusharsahu02/mirabilia/issues"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-primary press"
-                  style={{ width: "fit-content", marginTop: "12px" }}
-                >
-                  Open GitHub issues
-                  <ArrowRight size={14} aria-hidden="true" />
-                </a>
+              {section.emailSubject && (
+                <div style={{ marginTop: "auto" }}>
+                  <a
+                    href={`mailto:tusharsahu.dev@gmail.com?subject=${encodeURIComponent(section.emailSubject)}`}
+                    className="btn btn-outline btn-sm press"
+                  >
+                    Email me
+                  </a>
+                </div>
               )}
             </div>
           ))

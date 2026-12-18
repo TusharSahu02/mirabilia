@@ -9,6 +9,7 @@ import CharacterCounterPage from "../pages/CharacterCounterPage";
 import HtmlEncoderPage from "../pages/HtmlEncoderPage";
 import NanoIdPage from "../pages/NanoIdPage";
 import RemoveDuplicateLinesPage from "../pages/RemoveDuplicateLinesPage";
+import SortLinesPage from "../pages/SortLinesPage";
 import TextCleanerPage from "../pages/TextCleanerPage";
 import TimestampConverterPage from "../pages/TimestampConverterPage";
 import UrlPage from "../pages/UrlPage";
@@ -26,4 +27,5 @@ export const TOOL_REGISTRY = {
   "word-counter": WordCounterPage,
   "character-counter": CharacterCounterPage,
   "remove-duplicate-lines": RemoveDuplicateLinesPage,
+  "sort-lines": SortLinesPage,
 };

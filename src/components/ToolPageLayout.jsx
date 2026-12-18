@@ -18,9 +18,14 @@ export default function ToolPageLayout({ title, note, children }) {
         </div>
       </section>
 
-      <section className="section-block">{children}</section>
-
-      {note && <p className="section-sub">{note}</p>}
+      <section className="section-block">
+        {children}
+        {note && (
+          <p className="section-sub" style={{ marginTop: 0 }}>
+            {note}
+          </p>
+        )}
+      </section>
     </div>
   );
 }

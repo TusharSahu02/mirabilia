@@ -1,0 +1,19 @@
+/**
+ * Central registry that maps a tool slug to its page component.
+ * Slugs must match `slug` entries in src/data/toolsCatalog.js.
+ * ToolWorkbenchPage reads `useParams().slug` and looks up the component.
+ */
+
+import Base64Page from "../pages/Base64Page";
+import HtmlEncoderPage from "../pages/HtmlEncoderPage";
+import NanoIdPage from "../pages/NanoIdPage";
+import UrlPage from "../pages/UrlPage";
+import UuidGeneratorPage from "../pages/UuidGeneratorPage";
+
+export const TOOL_REGISTRY = {
+  base64: Base64Page,
+  url: UrlPage,
+  "html-encoder": HtmlEncoderPage,
+  "uuid-generator": UuidGeneratorPage,
+  "nano-id-generator": NanoIdPage,
+};

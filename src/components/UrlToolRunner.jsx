@@ -1,46 +1,8 @@
 import { useMemo, useState } from "react";
-import { ArrowDownUp, Check, Clipboard, Link2, Type } from "lucide-react";
+import { ArrowDownUp, Link2, Type } from "lucide-react";
 import { decodeUrl, encodeUrl } from "../utils/urlCodec";
+import CopyButton from "./CopyButton";
 import "./UrlToolRunner.css";
-
-function CopyOutput({ value }) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    if (!value) return;
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(value);
-      } else {
-        const temporary = document.createElement("textarea");
-        temporary.value = value;
-        temporary.style.position = "fixed";
-        temporary.style.opacity = "0";
-        document.body.appendChild(temporary);
-        temporary.select();
-        const successful = document.execCommand("copy");
-        temporary.remove();
-        if (!successful) throw new Error("Clipboard unavailable");
-      }
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      setCopied(false);
-    }
-  };
-
-  return (
-    <button
-      type="button"
-      className="btn btn-secondary btn-sm press"
-      onClick={copy}
-      disabled={!value}
-    >
-      {copied ? <Check size={14} /> : <Clipboard size={14} />}
-      {copied ? "Copied" : "Copy"}
-    </button>
-  );
-}
 
 const modes = [
   { id: "component", label: "Component", icon: Type },
@@ -194,7 +156,7 @@ export default function UrlToolRunner() {
       <div className="url-tool-footer">
         <span>{output.length.toLocaleString()} output characters</span>
         <div className="url-tool-footer-actions">
-          <CopyOutput value={output} />
+          <CopyButton value={output} />
           <button
             type="button"
             className="btn btn-secondary btn-sm press"

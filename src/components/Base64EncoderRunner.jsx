@@ -10,19 +10,8 @@ import {
   X,
 } from "lucide-react";
 import { formatBytes } from "../data/toolsCatalog";
+import { saveTextFile } from "../utils/download";
 import "./Base64EncoderRunner.css";
-
-function saveTextFile(content, filename) {
-  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
 
 function encodeTextToBase64(text, urlSafe) {
   const bytes = new TextEncoder().encode(text);

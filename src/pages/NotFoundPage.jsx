@@ -28,13 +28,13 @@ export default function NotFoundPage() {
         </p>
 
         <div className="not-found-actions">
-          <Link to="/" className="btn btn-primary btn-lg">
+          <Link to="/" className="btn btn-primary btn-lg press">
             <Home size={18} strokeWidth={1.75} aria-hidden="true" />
             Back to home
           </Link>
           <button
             type="button"
-            className="btn btn-outline btn-lg"
+            className="btn btn-outline btn-lg press"
             onClick={() => setCommandOpen(true)}
           >
             <Search size={18} strokeWidth={1.75} aria-hidden="true" />

@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: calc(100dvh - 160px);
+  min-height: clamp(420px, 55vh, 560px);
   border-radius: var(--r-lg);
   border: 1.5px solid var(--indigo-900);
   background: var(--sky-dusk);
@@ -16,8 +16,8 @@
 .not-found-content {
   position: relative;
   z-index: 2;
-  padding: 48px 32px 24px;
-  max-width: 680px;
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 40px) 0;
+  max-width: 720px;
 }
 
 .not-found-code {
@@ -25,7 +25,7 @@
   align-items: center;
   gap: 0.06em;
   font-family: var(--font-tuscan-stack);
-  font-size: clamp(72px, 13vw, 148px);
+  font-size: clamp(64px, 10vw, 128px);
   font-weight: 400;
   line-height: 0.92;
   letter-spacing: 0.02em;
@@ -44,20 +44,25 @@
 }
 
 .not-found-heading {
-  margin-top: 20px;
-  font-family: var(--font-display-stack);
-  font-size: clamp(24px, 3.2vw, 34px);
-  line-height: 1.15;
-  color: var(--indigo-900);
+  margin-top: 16px;
+  font-family: var(--font-tuscan-stack);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
+  color: var(--indigo-900);
+  text-shadow: var(--text-shadow-hero);
+  text-wrap: balance;
 }
 
 .not-found-copy {
   margin-top: 12px;
-  max-width: 48ch;
-  font-size: 16px;
+  max-width: 52ch;
+  font-size: clamp(16px, 1.6vw, 19px);
   line-height: 1.55;
   color: var(--indigo-900);
+  text-wrap: pretty;
 }
 
 .not-found-actions {
@@ -69,8 +74,8 @@
 
 .not-found-water-wrap {
   position: relative;
-  height: 168px;
-  margin-top: 24px;
+  height: 120px;
+  margin-top: 40px;
   z-index: 1;
 }
 
@@ -78,41 +83,50 @@
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 112px;
+  height: 96px;
   background: var(--indigo-800);
   border-top: 1.5px solid var(--indigo-900);
 }
 
 .not-found-boat {
   position: absolute;
-  left: 10%;
-  bottom: 84px;
-  width: 128px;
+  left: 8%;
+  bottom: 78px;
+  width: clamp(96px, 12vw, 144px);
   color: var(--indigo-900);
 }
 
 .not-found-diyas {
   position: absolute;
-  right: 8%;
-  bottom: 24px;
+  right: 6%;
+  bottom: 14px;
   display: flex;
   align-items: flex-end;
-  gap: 20px;
+  gap: 16px;
 }
 
 @media (max-width: 640px) {
   .not-found-content {
-    padding: 36px 20px 16px;
+    padding: 28px 20px 0;
+  }
+
+  .not-found-water-wrap {
+    height: 96px;
+    margin-top: 24px;
+  }
+
+  .not-found-water {
+    height: 72px;
   }
 
   .not-found-boat {
-    width: 96px;
-    bottom: 88px;
+    width: 88px;
+    bottom: 68px;
     left: 6%;
   }
 
   .not-found-diyas {
     gap: 12px;
-    right: 6%;
+    right: 5%;
   }
 }

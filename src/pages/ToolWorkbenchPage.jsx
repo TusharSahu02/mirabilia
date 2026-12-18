@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { TOOL_MAP, TOOLS } from "../data/toolsCatalog";
 import { TOOL_REGISTRY } from "../routes/toolRegistry";
+import NotFoundPage from "./NotFoundPage";
 import "./ToolWorkbenchPage.css";
 
 const MAX_RELATED = 6;
@@ -49,7 +50,7 @@ export default function ToolWorkbenchPage() {
   const { slug } = useParams();
   const Page = TOOL_REGISTRY[slug];
 
-  if (!Page) return <div>Tool not found</div>;
+  if (!Page) return <NotFoundPage />;
 
   return (
     <div className="home-stack">

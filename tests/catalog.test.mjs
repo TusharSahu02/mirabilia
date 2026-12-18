@@ -16,11 +16,11 @@ function loadCatalog() {
 }
 
 const catalog = loadCatalog();
-assert.equal(catalog.TOOLS.length, 98, "Expected 98 tools in TOOLS catalog");
+assert.equal(catalog.TOOLS.length, 553, "Expected 553 tools in TOOLS catalog");
 assert.equal(
   catalog.TOTAL_TOOLS_COUNT,
-  98,
-  "Expected TOTAL_TOOLS_COUNT to match TOOLS catalog (98)",
+  553,
+  "Expected TOTAL_TOOLS_COUNT to match TOOLS catalog (553)",
 );
 assert.equal(catalog.CATEGORIES.length, 12, "Expected 12 categories");
 
@@ -44,5 +44,5 @@ assert.ok(
 );
 
 console.log(
-  "Catalog & utility tests passed: 98 tools, 12 categories, unique slugs verified.",
+  "Catalog & utility tests passed: 553 tools, 12 categories, unique slugs verified.",
 );

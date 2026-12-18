@@ -20,6 +20,7 @@ import { useWorkspace } from "../hooks/useMirabiliaWorkspace";
 import { CategoryIcon } from "../components/CategoryIcon";
 import Base64ToolRunner from "../components/Base64ToolRunner";
 import UrlToolRunner from "../components/UrlToolRunner";
+import HtmlEncoderRunner from "../components/HtmlEncoderRunner";
 import "./ToolWorkbenchPage.css";
 
 function CopyButton({ text, label = "Copy" }) {
@@ -1038,6 +1039,9 @@ export default function ToolWorkbenchPage() {
     if (tool.slug === "url") {
       return <UrlToolRunner />;
     }
+    if (tool.slug === "html-encoder") {
+      return <HtmlEncoderRunner />;
+    }
 
     switch (tool.runner) {
       case "json-formatter":
@@ -1063,6 +1067,15 @@ export default function ToolWorkbenchPage() {
         );
       case "qr-generator":
         return <QrGeneratorRunner />;
+      case "pending":
+        return (
+          <div className="section-block">
+            <h2 className="section-h2">Coming soon</h2>
+            <p>
+              This tool is listed in the catalog and is not implemented yet.
+            </p>
+          </div>
+        );
       case "unit-timestamp":
       default:
         return <UnitTimestampRunner />;

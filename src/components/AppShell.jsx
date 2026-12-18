@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   Search,
@@ -9,12 +10,18 @@ import {
   LayoutGrid,
   ShieldCheck,
   ChevronRight,
+  ChevronDown,
+  Info,
+  Menu,
+  X,
+  Coffee,
 } from "lucide-react";
 import {
   CATEGORIES,
   CATEGORY_MAP,
   TOOL_MAP,
   TOTAL_TOOLS_COUNT,
+  getToolsByCategory,
 } from "../data/toolsCatalog";
 import { useWorkspace } from "../hooks/useMirabiliaWorkspace";
 import { CategoryIcon, MirabiliaLogo } from "./CategoryIcon";
@@ -35,12 +42,47 @@ export default function AppShell({ children }) {
     setBrowseOpen,
   } = useWorkspace();
 
-  const overlayActive = commandOpen || browseOpen;
+  const [openGroups, setOpenGroups] = useState({
+    workspace: true,
+    categories: true,
+  });
+  const [expandedCategories, setExpandedCategories] = useState({});
+  const [siteMenuOpen, setSiteMenuOpen] = useState(false);
+
+  const toggleGroup = (key) => {
+    setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const toggleCategory = (categoryId) => {
+    setExpandedCategories((prev) => ({
+      ...prev,
+      [categoryId]: !prev[categoryId],
+    }));
+  };
+
+  useEffect(() => {
+    if (!siteMenuOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSiteMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [siteMenuOpen]);
+
+  const overlayActive = commandOpen || browseOpen || siteMenuOpen;
   const location = useLocation();
   const isHome = location.pathname === "/";
+  const showWorkspaceItems = sidebarCollapsed || openGroups.workspace;
+  const showCategoryItems = sidebarCollapsed || openGroups.categories;
 
   const getBreadcrumbTitle = () => {
-    if (isHome) return "Overview";
+    if (isHome) return "Home";
+    if (location.pathname === "/tools") return "All tools";
+    if (location.pathname === "/about") return "About";
+    if (location.pathname === "/blog") return "Blog";
+    if (location.pathname === "/contact") return "Contact";
+    if (location.pathname === "/privacy") return "Privacy";
+    if (location.pathname === "/settings") return "Settings";
     if (location.pathname === "/recent") return "Recent activity";
     if (location.pathname === "/favorites") return "Pinned tools";
     if (location.pathname.startsWith("/category/")) {
@@ -186,106 +228,270 @@ export default function AppShell({ children }) {
         <div className="rail-scroll">
           <nav className="rail-group" aria-label="Workspace views">
             {!sidebarCollapsed && (
-              <span className="rail-group-label">Workspace</span>
+              <span className="rail-group-label">
+                <span>Workspace</span>
+                <button
+                  type="button"
+                  className="rail-group-toggle"
+                  onClick={() => toggleGroup("workspace")}
+                  aria-expanded={openGroups.workspace}
+                  aria-controls="workspace-nav-items"
+                  aria-label={
+                    openGroups.workspace
+                      ? "Collapse workspace items"
+                      : "Expand workspace items"
+                  }
+                >
+                  <ChevronDown
+                    size={14}
+                    className={openGroups.workspace ? "is-open" : ""}
+                    aria-hidden="true"
+                  />
+                </button>
+              </span>
             )}
-            <NavLink
-              to="/"
-              end
-              className={({ isActive }) =>
-                `rail-nav-link ${isActive ? "is-active" : ""}`
-              }
-              title="Overview"
-            >
-              <span className="rail-nav-left">
-                <Home size={18} strokeWidth={1.75} aria-hidden="true" />
-                {!sidebarCollapsed && (
-                  <span className="rail-nav-text">Overview</span>
-                )}
-              </span>
-            </NavLink>
+            {showWorkspaceItems && (
+              <div id="workspace-nav-items" className="rail-group-items">
+                <NavLink
+                  to="/"
+                  end
+                  className={({ isActive }) =>
+                    `rail-nav-link ${isActive ? "is-active" : ""}`
+                  }
+                  title="Home"
+                >
+                  <span className="rail-nav-left">
+                    <Home size={18} strokeWidth={1.75} aria-hidden="true" />
+                    {!sidebarCollapsed && (
+                      <span className="rail-nav-text">Home</span>
+                    )}
+                  </span>
+                </NavLink>
 
-            <NavLink
-              to="/recent"
-              className={({ isActive }) =>
-                `rail-nav-link ${isActive ? "is-active" : ""}`
-              }
-              title="Recent activity"
-            >
-              <span className="rail-nav-left">
-                <Clock size={18} strokeWidth={1.75} aria-hidden="true" />
-                {!sidebarCollapsed && (
-                  <span className="rail-nav-text">Recent</span>
-                )}
-              </span>
-              {!sidebarCollapsed && recentTools.length > 0 && (
-                <span className="rail-count tabular">{recentTools.length}</span>
-              )}
-            </NavLink>
+                <NavLink
+                  to="/tools"
+                  className={({ isActive }) =>
+                    `rail-nav-link ${isActive ? "is-active" : ""}`
+                  }
+                  title="All tools"
+                >
+                  <span className="rail-nav-left">
+                    <LayoutGrid
+                      size={18}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    {!sidebarCollapsed && (
+                      <span className="rail-nav-text">All tools</span>
+                    )}
+                  </span>
+                  {!sidebarCollapsed && (
+                    <span className="rail-count tabular">
+                      {TOTAL_TOOLS_COUNT}
+                    </span>
+                  )}
+                </NavLink>
 
-            <NavLink
-              to="/favorites"
-              className={({ isActive }) =>
-                `rail-nav-link ${isActive ? "is-active" : ""}`
-              }
-              title="Pinned tools"
-            >
-              <span className="rail-nav-left">
-                <Star size={18} strokeWidth={1.75} aria-hidden="true" />
-                {!sidebarCollapsed && (
-                  <span className="rail-nav-text">Pinned</span>
-                )}
-              </span>
-              {!sidebarCollapsed && favorites.length > 0 && (
-                <span className="rail-count tabular">{favorites.length}</span>
-              )}
-            </NavLink>
+                <NavLink
+                  to="/recent"
+                  className={({ isActive }) =>
+                    `rail-nav-link ${isActive ? "is-active" : ""}`
+                  }
+                  title="Recent activity"
+                >
+                  <span className="rail-nav-left">
+                    <Clock size={18} strokeWidth={1.75} aria-hidden="true" />
+                    {!sidebarCollapsed && (
+                      <span className="rail-nav-text">Recent</span>
+                    )}
+                  </span>
+                  {!sidebarCollapsed && recentTools.length > 0 && (
+                    <span className="rail-count tabular">
+                      {recentTools.length}
+                    </span>
+                  )}
+                </NavLink>
+
+                <NavLink
+                  to="/favorites"
+                  className={({ isActive }) =>
+                    `rail-nav-link ${isActive ? "is-active" : ""}`
+                  }
+                  title="Pinned tools"
+                >
+                  <span className="rail-nav-left">
+                    <Star size={18} strokeWidth={1.75} aria-hidden="true" />
+                    {!sidebarCollapsed && (
+                      <span className="rail-nav-text">Pinned</span>
+                    )}
+                  </span>
+                  {!sidebarCollapsed && favorites.length > 0 && (
+                    <span className="rail-count tabular">
+                      {favorites.length}
+                    </span>
+                  )}
+                </NavLink>
+
+                <NavLink
+                  to="/about"
+                  className={({ isActive }) =>
+                    `rail-nav-link ${isActive ? "is-active" : ""}`
+                  }
+                  title="About"
+                >
+                  <span className="rail-nav-left">
+                    <Info size={18} strokeWidth={1.75} aria-hidden="true" />
+                    {!sidebarCollapsed && (
+                      <span className="rail-nav-text">About</span>
+                    )}
+                  </span>
+                </NavLink>
+              </div>
+            )}
           </nav>
 
           <nav className="rail-group" aria-label="Tool categories">
             {!sidebarCollapsed && (
               <span className="rail-group-label">
                 <span>Categories</span>
-                <span className="tabular">{TOTAL_TOOLS_COUNT}</span>
+                <span className="rail-group-head-right">
+                  <span className="tabular">{TOTAL_TOOLS_COUNT}</span>
+                  <button
+                    type="button"
+                    className="rail-group-toggle"
+                    onClick={() => toggleGroup("categories")}
+                    aria-expanded={openGroups.categories}
+                    aria-controls="category-nav-items"
+                    aria-label={
+                      openGroups.categories
+                        ? "Collapse category items"
+                        : "Expand category items"
+                    }
+                  >
+                    <ChevronDown
+                      size={14}
+                      className={openGroups.categories ? "is-open" : ""}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </span>
               </span>
             )}
-            {CATEGORIES.map((cat) => (
-              <NavLink
-                key={cat.id}
-                to={`/category/${cat.id}`}
-                data-cat={cat.id}
-                className={({ isActive }) =>
-                  `rail-nav-link ${isActive ? "is-active" : ""}`
-                }
-                title={`${cat.name} (${cat.totalCount})`}
-              >
-                <span className="rail-nav-left">
-                  <span className="cat-badge rail-cat-badge">
-                    <CategoryIcon
-                      categoryId={cat.id}
-                      size={14}
-                      strokeWidth={1.75}
-                    />
-                  </span>
-                  {!sidebarCollapsed && (
-                    <span className="rail-nav-text">{cat.name}</span>
-                  )}
-                </span>
-                {!sidebarCollapsed && (
-                  <span className="rail-count tabular">{cat.totalCount}</span>
-                )}
-              </NavLink>
-            ))}
+            {showCategoryItems && (
+              <div id="category-nav-items" className="rail-group-items">
+                {CATEGORIES.map((cat) => {
+                  const tools = getToolsByCategory(cat.id);
+                  const isOpen = Boolean(expandedCategories[cat.id]);
+
+                  return (
+                    <div key={cat.id} className="rail-cat-block">
+                      <div className="rail-cat-row">
+                        <NavLink
+                          to={`/category/${cat.id}`}
+                          data-cat={cat.id}
+                          className={({ isActive }) =>
+                            `rail-nav-link rail-cat-link ${isActive ? "is-active" : ""}`
+                          }
+                          title={`${cat.name} (${cat.totalCount})`}
+                        >
+                          <span className="rail-nav-left">
+                            <span className="cat-badge rail-cat-badge">
+                              <CategoryIcon
+                                categoryId={cat.id}
+                                size={14}
+                                strokeWidth={1.75}
+                              />
+                            </span>
+                            {!sidebarCollapsed && (
+                              <span className="rail-nav-text">{cat.name}</span>
+                            )}
+                          </span>
+                          {!sidebarCollapsed && (
+                            <span className="rail-count tabular">
+                              {cat.totalCount}
+                            </span>
+                          )}
+                        </NavLink>
+                        {!sidebarCollapsed && (
+                          <button
+                            type="button"
+                            className="rail-cat-toggle"
+                            onClick={() => toggleCategory(cat.id)}
+                            aria-expanded={isOpen}
+                            aria-controls={`rail-cat-tools-${cat.id}`}
+                            aria-label={`${isOpen ? "Collapse" : "Expand"} ${cat.name}`}
+                          >
+                            <ChevronDown
+                              size={14}
+                              className={isOpen ? "is-open" : ""}
+                              aria-hidden="true"
+                            />
+                          </button>
+                        )}
+                      </div>
+
+                      {!sidebarCollapsed && isOpen && (
+                        <div
+                          id={`rail-cat-tools-${cat.id}`}
+                          className="rail-cat-tools"
+                        >
+                          {tools.slice(0, 3).map((tool) => (
+                            <NavLink
+                              key={tool.slug}
+                              to={`/tool/${tool.slug}`}
+                              className={({ isActive }) =>
+                                `rail-sub-link ${isActive ? "is-active" : ""}`
+                              }
+                              title={tool.name}
+                            >
+                              <span
+                                className="rail-sub-dot"
+                                aria-hidden="true"
+                              />
+                              <span className="rail-sub-text">{tool.name}</span>
+                            </NavLink>
+                          ))}
+                          <NavLink
+                            to={`/category/${cat.id}`}
+                            className="rail-cat-all"
+                          >
+                            See all{" "}
+                            <span className="tabular">{cat.totalCount}</span>
+                            <ChevronRight size={12} aria-hidden="true" />
+                          </NavLink>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </nav>
         </div>
 
         <div className="rail-footer">
-          <div className="rail-footer-row">
-            {!sidebarCollapsed && (
-              <span className="local-pill">
-                <span className="local-dot" aria-hidden="true" />0 KB uploaded
-              </span>
-            )}
-          </div>
+          {!sidebarCollapsed ? (
+            <a
+              className="rail-coffee-btn"
+              href="https://buymeacoffee.com/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Coffee size={15} aria-hidden="true" />
+              Buy me a coffee
+            </a>
+          ) : (
+            <a
+              className="rail-coffee-btn rail-coffee-collapsed"
+              href="https://buymeacoffee.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Buy me a coffee"
+              title="Buy me a coffee"
+            >
+              <Coffee size={15} aria-hidden="true" />
+            </a>
+          )}
         </div>
       </aside>
 
@@ -352,7 +558,7 @@ export default function AppShell({ children }) {
           }
         >
           <Home size={20} strokeWidth={1.75} aria-hidden="true" />
-          <span>Overview</span>
+          <span>Home</span>
         </NavLink>
 
         <button
@@ -401,6 +607,72 @@ export default function AppShell({ children }) {
           )}
         </NavLink>
       </nav>
+
+      <button
+        type="button"
+        className="site-menu-fab press"
+        onClick={() => setSiteMenuOpen(true)}
+        aria-label="Open site menu"
+        aria-haspopup="dialog"
+        aria-expanded={siteMenuOpen}
+        title="Open site menu"
+      >
+        <Menu size={20} strokeWidth={1.75} aria-hidden="true" />
+      </button>
+
+      {siteMenuOpen && (
+        <div
+          className="site-drawer-backdrop"
+          role="presentation"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget) setSiteMenuOpen(false);
+          }}
+        >
+          <div
+            className="site-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+          >
+            <div className="site-drawer-header">
+              <div>
+                <span className="label">Mirabilia</span>
+                <h2 className="site-drawer-title">Site menu</h2>
+              </div>
+              <button
+                type="button"
+                className="icon-square-btn"
+                onClick={() => setSiteMenuOpen(false)}
+                aria-label="Close site menu"
+              >
+                <X size={18} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
+
+            <nav className="site-drawer-links" aria-label="Site links">
+              {[
+                { to: "/about", label: "About" },
+                { to: "/blog", label: "Blog" },
+                { to: "/contact", label: "Contact" },
+                { to: "/privacy", label: "Privacy" },
+                { to: "/settings", label: "Settings" },
+              ].map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  className={({ isActive }) =>
+                    `site-drawer-link ${isActive ? "is-active" : ""}`
+                  }
+                  onClick={() => setSiteMenuOpen(false)}
+                >
+                  <span>{link.label}</span>
+                  <ChevronRight size={16} aria-hidden="true" />
+                </NavLink>
+              ))}
+            </nav>
+          </div>
+        </div>
+      )}
 
       <BrowseDrawer />
       <CommandSearchModal />

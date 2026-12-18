@@ -1,0 +1,147 @@
+.html-tool {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.html-tool-control-group {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.html-tool-control-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.html-tool-tabs {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1.5px solid var(--border-soft);
+}
+
+.html-tool-tabs > button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.html-tool-tabs > button.is-active {
+  border-bottom-color: var(--terracotta-600);
+  color: var(--text);
+}
+
+.html-tool-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.html-tool-checkbox {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.html-tool-checkbox input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--terracotta-600);
+  cursor: pointer;
+}
+
+.html-tool-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.html-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.html-tool-grid .wb-field {
+  min-width: 0;
+}
+
+.html-tool-grid .wb-textarea {
+  min-height: 210px;
+  font-family: var(--font-mono, monospace);
+}
+
+.html-tool-input,
+.html-tool-output {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.html-tool-output-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.html-tool-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.html-tool-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 700px) {
+  .html-tool-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .html-tool-grid .wb-textarea {
+    min-height: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .html-tool-tabs > button {
+    flex: 1;
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .html-tool * {
+    scroll-behavior: auto;
+  }
+}

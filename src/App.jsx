@@ -12,6 +12,9 @@ import HomePage from "./pages/HomePage";
 const CategoryPage = lazy(() => import("./pages/CategoryPage"));
 const ToolWorkbenchPage = lazy(() => import("./pages/ToolWorkbenchPage"));
 const WorkspaceListsPage = lazy(() => import("./pages/WorkspaceListsPage"));
+const AllToolsPage = lazy(() => import("./pages/AllToolsPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const InfoPage = lazy(() => import("./pages/InfoPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 function ScrollManager() {
@@ -40,6 +43,12 @@ function App() {
           >
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/tools" element={<AllToolsPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/blog" element={<InfoPage page="blog" />} />
+              <Route path="/contact" element={<InfoPage page="contact" />} />
+              <Route path="/privacy" element={<InfoPage page="privacy" />} />
+              <Route path="/settings" element={<InfoPage page="settings" />} />
               <Route path="/category/:categoryId" element={<CategoryPage />} />
               <Route path="/tool/:slug" element={<ToolWorkbenchPage />} />
               <Route

@@ -45,8 +45,23 @@
   color: var(--text);
 }
 
-.base64-input {
-  min-height: 190px;
+.base64-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.base64-editor-grid > .wb-field,
+.base64-output-section {
+  min-width: 0;
+}
+
+.base64-input,
+.base64-output {
+  min-height: 220px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .base64-helper,
@@ -149,6 +164,20 @@
   gap: 9px;
 }
 
+.base64-actions > .base64-action-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 120px;
+  width: 120px;
+  min-width: 120px;
+  max-width: 120px;
+  height: 40px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 .base64-progress-label {
   color: var(--text-muted);
   font-size: 13px;
@@ -209,6 +238,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+@media (max-width: 700px) {
+  .base64-editor-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 560px) {
   .base64-stats-grid { grid-template-columns: 1fr; }
 }
@@ -216,7 +251,11 @@
 .base64-output-section {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 0;
+}
+
+.base64-output-section .base64-output {
+  margin-top: 0;
 }
 
 .base64-output-heading {
@@ -229,12 +268,14 @@
 
 .base64-output-heading > div:first-child {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
 }
 
 .base64-output {
   min-height: 210px;
+  padding: 0;
   overflow-wrap: anywhere;
   word-break: break-all;
 }
@@ -248,6 +289,14 @@
   .base64-output-actions {
     width: 100%;
   }
+}
+
+.base64-tool .base64-output-section {
+  gap: 6px;
+}
+
+.base64-tool .base64-output {
+  margin-top: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

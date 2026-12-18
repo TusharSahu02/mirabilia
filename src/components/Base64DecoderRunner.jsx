@@ -217,6 +217,7 @@ export default function Base64DecoderRunner({ inputType: sourceMode = "text" }) 
         </div>
       )}
 
+      <div className="base64-editor-grid">
       <div className="wb-field">
         <label className="wb-label" htmlFor="base64-decoder-input">
           Base64 input
@@ -263,11 +264,36 @@ export default function Base64DecoderRunner({ inputType: sourceMode = "text" }) 
         )}
         <button
           type="button"
-          className="btn btn-secondary press"
+          className="btn btn-secondary press base64-action-button"
           onClick={clearAll}
           disabled={!input && !bytes && !selectedFile}
         >
           Clear
+        </button>
+        <button
+          type="button"
+          className="btn btn-secondary press base64-action-button"
+          onClick={copyOutput}
+          disabled={!activeBytes || activeOutput === ""}
+        >
+          {copied ? <Check size={14} /> : <Clipboard size={14} />}
+          {copied ? "Copied" : "Copy text"}
+        </button>
+        <button
+          type="button"
+          className="btn btn-secondary press base64-action-button"
+          onClick={() =>
+            activeBytes &&
+            downloadBytes(
+              activeBytes,
+              safeDownloadFilename(filename, activeDetected?.extension || "bin"),
+              activeMimeType,
+            )
+          }
+          disabled={!activeBytes}
+        >
+          <Download size={14} />
+          Download file
         </button>
       </div>
 
@@ -291,33 +317,6 @@ export default function Base64DecoderRunner({ inputType: sourceMode = "text" }) 
                 ? `${formatBytes(activeBytes.byteLength)} decoded · ${activeMimeType} · .${activeDetected?.extension || "bin"}`
                 : "Your decoded result will appear here"}
             </span>
-          </div>
-          <div className="base64-output-actions">
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm press"
-              onClick={copyOutput}
-              disabled={!activeBytes || activeOutput === ""}
-            >
-              {copied ? <Check size={14} /> : <Clipboard size={14} />}
-              {copied ? "Copied" : "Copy text"}
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm press"
-              onClick={() =>
-                activeBytes &&
-                downloadBytes(
-                  activeBytes,
-                  safeDownloadFilename(filename, activeDetected?.extension || "bin"),
-                  activeMimeType,
-                )
-              }
-              disabled={!activeBytes}
-            >
-              <Download size={14} />
-              Download file
-            </button>
           </div>
         </div>
         <textarea
@@ -357,6 +356,7 @@ export default function Base64DecoderRunner({ inputType: sourceMode = "text" }) 
         <span>
           <FileDown size={13} aria-hidden="true" /> 0 bytes sent to network
         </span>
+      </div>
       </div>
     </div>
   );

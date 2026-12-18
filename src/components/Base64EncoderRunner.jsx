@@ -176,6 +176,38 @@ export default function Base64EncoderRunner({ inputType: tab = "text" }) {
         </span>
       </div>
 
+      <div className="base64-format-selector">
+        <span className="wb-label">Output format</span>
+        <div className="base64-tabs" role="tablist" aria-label="Base64 output format">
+          {[
+            { id: "base64", label: "Base64", description: "Standard encoding" },
+            { id: "data-url", label: "Data URL", description: "Includes MIME type prefix" },
+            { id: "base64url", label: "Base64URL", description: "URL-safe, no padding" },
+          ].map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              role="tab"
+              aria-selected={format === option.id}
+              className={format === option.id ? "is-active" : ""}
+              onClick={() => {
+                setFormat(option.id);
+                setCopied(false);
+                if (file && tab === "file") encodeFile(file, option.id);
+              }}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <p className="base64-helper">
+          {format === "base64" && "Standard Base64 with +, / and padding."}
+          {format === "data-url" && "Adds a data:[mime];base64, prefix so the result can be used directly as a data URL."}
+          {format === "base64url" && "URL-safe Base64 uses - and _ instead of + and /, and removes padding."}
+        </p>
+      </div>
+
+      <div className="base64-editor-grid">
       {tab === "text" ? (
         <div className="wb-field">
           <label className="wb-label" htmlFor="base64-text-input">
@@ -262,45 +294,61 @@ export default function Base64EncoderRunner({ inputType: tab = "text" }) {
         </div>
       )}
 
-      <div className="base64-format-selector">
-        <span className="wb-label">Output format</span>
-        <div className="base64-tabs" role="tablist" aria-label="Base64 output format">
-          {[
-            { id: "base64", label: "Base64", description: "Standard encoding" },
-            { id: "data-url", label: "Data URL", description: "Includes MIME type prefix" },
-            { id: "base64url", label: "Base64URL", description: "URL-safe, no padding" },
-          ].map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              role="tab"
-              aria-selected={format === option.id}
-              className={format === option.id ? "is-active" : ""}
-              onClick={() => {
-                setFormat(option.id);
-                setCopied(false);
-                if (file && tab === "file") encodeFile(file, option.id);
-              }}
-            >
-              {option.label}
-            </button>
-          ))}
+      <div className="base64-output-section">
+        <div className="base64-output-heading">
+          <div>
+            <span className="wb-label">Base64 output</span>
+            <span className="base64-output-meta">
+              {displayedHasOutput
+                ? `${formatBytes(new Blob([displayedOutput]).size)} · ${displayedOutput.length.toLocaleString()} characters`
+                : "Your encoded result will appear here"}
+            </span>
+          </div>
         </div>
-        <p className="base64-helper">
-          {format === "base64" && "Standard Base64 with +, / and padding."}
-          {format === "data-url" && "Adds a data:[mime];base64, prefix so the result can be used directly as a data URL."}
-          {format === "base64url" && "URL-safe Base64 uses - and _ instead of + and /, and removes padding."}
-        </p>
+        <textarea
+          ref={outputRef}
+          className="wb-textarea base64-output"
+          value={displayedOutput}
+          readOnly
+          placeholder="Base64 output…"
+          aria-label="Base64 encoded output"
+          spellCheck="false"
+        />
+      </div>
       </div>
 
       <div className="base64-actions">
         <button
           type="button"
-          className="btn btn-secondary press"
+          className="btn btn-secondary press base64-action-button"
           onClick={clearAll}
           disabled={busy}
         >
           <RefreshCw size={14} /> Clear
+        </button>
+        <button
+          type="button"
+          className="btn btn-secondary press base64-action-button"
+          onClick={copyOutput}
+          disabled={!displayedHasOutput}
+        >
+          {copied ? <Check size={14} /> : <Clipboard size={14} />}
+          {copied ? "Copied" : "Copy"}
+        </button>
+        <button
+          type="button"
+          className="btn btn-secondary press base64-action-button"
+          onClick={() =>
+            saveTextFile(
+              displayedOutput,
+              tab === "file"
+                ? `${file?.name || "file"}.base64.txt`
+                : "encoded.base64.txt",
+            )
+          }
+          disabled={!displayedHasOutput}
+        >
+          <Download size={14} /> Download
         </button>
         {busy && <span className="base64-progress-label">{progress}%</span>}
       </div>
@@ -330,54 +378,6 @@ export default function Base64EncoderRunner({ inputType: tab = "text" }) {
           <div><span>Size increase</span><strong>{sizeIncrease === null ? "—" : `+${sizeIncrease}%`}</strong></div>
         </div>
       )}
-
-      <div className="base64-output-section">
-        <div className="base64-output-heading">
-          <div>
-            <span className="wb-label">Base64 output</span>
-            <span className="base64-output-meta">
-              {displayedHasOutput
-                ? `${formatBytes(new Blob([displayedOutput]).size)} · ${displayedOutput.length.toLocaleString()} characters`
-                : "Your encoded result will appear here"}
-            </span>
-          </div>
-          <div className="base64-output-actions">
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm press"
-              onClick={copyOutput}
-              disabled={!displayedHasOutput}
-            >
-              {copied ? <Check size={14} /> : <Clipboard size={14} />}
-              {copied ? "Copied" : "Copy"}
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm press"
-              onClick={() =>
-                saveTextFile(
-                  displayedOutput,
-                  tab === "file"
-                    ? `${file?.name || "file"}.base64.txt`
-                    : "encoded.base64.txt",
-                )
-              }
-              disabled={!displayedHasOutput}
-            >
-              <Download size={14} /> Download
-            </button>
-          </div>
-        </div>
-        <textarea
-          ref={outputRef}
-          className="wb-textarea base64-output"
-          value={displayedOutput}
-          readOnly
-          placeholder="Base64 output…"
-          aria-label="Base64 encoded output"
-          spellCheck="false"
-        />
-      </div>
 
       <div className="wb-status-bar">
         <span>

@@ -1,9 +1,76 @@
+.base64-decoder .base64-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.base64-decoder .base64-editor-grid > .wb-field:first-child {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.base64-decoder .base64-output-section {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.base64-decoder .base64-editor-grid > :not(:first-child):not(.base64-output-section) {
+  grid-column: 1 / -1;
+}
+
 .base64-decoder .base64-output {
-  min-height: 210px;
+  min-height: 220px;
+  padding: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.base64-decoder .base64-output-section {
+  gap: 6px;
+}
+
+.base64-decoder .base64-output {
+  margin-top: 0;
+}
+
+.base64-decoder .base64-output-heading > div:first-child {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+@media (max-width: 700px) {
+  .base64-decoder .base64-editor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .base64-decoder .base64-editor-grid > .wb-field,
+  .base64-decoder .base64-output-section {
+    grid-column: 1;
+    grid-row: auto;
+  }
 }
 
 .base64-decoder .wb-status-bar > span:last-child {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+
+.base64-actions > .base64-action-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 120px;
+  width: 120px;
+  min-width: 120px;
+  max-width: 120px;
+  height: 40px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }

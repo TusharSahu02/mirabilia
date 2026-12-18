@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import GeneratorOutput from "./GeneratorOutput";
 import OpenTextFileButton from "./OpenTextFileButton";
+import { useTextFileDrop } from "../hooks/useTextFileDrop";
 import {
   EXTRACT_TYPES,
   SORT_OPTIONS,
@@ -57,7 +58,7 @@ function OptionGroup({ legend, children }) {
 export default function TextCleaner() {
   const [tab, setTab] = useState("clean");
   const [input, setInput] = useState("");
-  const [dragging, setDragging] = useState(false);
+  const { dragging, dropProps } = useTextFileDrop(setInput);
   const [unique, setUnique] = useState(false);
   const [extractTypes, setExtractTypes] = useState({
     urls: true,
@@ -100,10 +101,6 @@ export default function TextCleaner() {
   const setOption = (id) =>
     setOptions((current) => ({ ...current, [id]: !current[id] }));
 
-  const readFile = async (file) => {
-    if (file) setInput(await file.text());
-  };
-
   return (
     <div className="workbench-stage">
       <div className="wb-btn-group" role="tablist" aria-label="Text cleaner mode">
@@ -121,19 +118,7 @@ export default function TextCleaner() {
         ))}
       </div>
 
-      <div
-        className="wb-field"
-        onDragOver={(event) => {
-          event.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(event) => {
-          event.preventDefault();
-          setDragging(false);
-          readFile(event.dataTransfer.files?.[0]);
-        }}
-      >
+      <div className="wb-field" {...dropProps}>
         <label className="wb-label" htmlFor="text-cleaner-input">
           Text
           <span className="tabular">

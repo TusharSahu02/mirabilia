@@ -5,6 +5,7 @@
  */
 
 import Base64Page from "../pages/Base64Page";
+import CharacterCounterPage from "../pages/CharacterCounterPage";
 import HtmlEncoderPage from "../pages/HtmlEncoderPage";
 import NanoIdPage from "../pages/NanoIdPage";
 import TextCleanerPage from "../pages/TextCleanerPage";
@@ -22,4 +23,5 @@ export const TOOL_REGISTRY = {
   "timestamp-converter": TimestampConverterPage,
   "text-cleaner": TextCleanerPage,
   "word-counter": WordCounterPage,
+  "character-counter": CharacterCounterPage,
 };

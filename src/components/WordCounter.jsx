@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
 import { Eraser } from "lucide-react";
 import OpenTextFileButton from "./OpenTextFileButton";
+import { useTextFileDrop } from "../hooks/useTextFileDrop";
 import { countText, formatDuration } from "../utils/wordCount";
 
 export default function WordCounter() {
   const [input, setInput] = useState("");
   const [readingSpeed, setReadingSpeed] = useState(238);
-  const [dragging, setDragging] = useState(false);
+  const { dragging, dropProps } = useTextFileDrop(setInput);
 
   const stats = useMemo(
     () => countText(input, { readingSpeed }),
@@ -34,20 +35,7 @@ export default function WordCounter() {
 
   return (
     <div className="workbench-stage">
-      <div
-        className="wb-field"
-        onDragOver={(event) => {
-          event.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={async (event) => {
-          event.preventDefault();
-          setDragging(false);
-          const file = event.dataTransfer.files?.[0];
-          if (file) setInput(await file.text());
-        }}
-      >
+      <div className="wb-field" {...dropProps}>
         <label className="wb-label" htmlFor="word-counter-input">
           Text
           <span className="tabular">

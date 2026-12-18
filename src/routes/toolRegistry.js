@@ -7,6 +7,7 @@
 import Base64Page from "../pages/Base64Page";
 import HtmlEncoderPage from "../pages/HtmlEncoderPage";
 import NanoIdPage from "../pages/NanoIdPage";
+import TextCleanerPage from "../pages/TextCleanerPage";
 import TimestampConverterPage from "../pages/TimestampConverterPage";
 import UrlPage from "../pages/UrlPage";
 import UuidGeneratorPage from "../pages/UuidGeneratorPage";
@@ -18,4 +19,5 @@ export const TOOL_REGISTRY = {
   "uuid-generator": UuidGeneratorPage,
   "nano-id-generator": NanoIdPage,
   "timestamp-converter": TimestampConverterPage,
+  "text-cleaner": TextCleanerPage,
 };

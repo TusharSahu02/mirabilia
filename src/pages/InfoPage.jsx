@@ -114,13 +114,13 @@ export default function InfoPage({ page = "blog" }) {
             }}
           >
             <a
-              href="https://x.com/AbhinavXJ"
+              href="https://x.com/buddyHidden"
               target="_blank"
               rel="noreferrer"
               className="btn btn-outline btn-sm press"
             >
               <Twitter size={14} aria-hidden="true" />
-              buddyhidden
+              buddyHidden
             </a>
             <a
               href="mailto:tusharsahu.dev@gmail.com"

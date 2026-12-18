@@ -2,39 +2,6 @@
    Browser-Local Interactive Tool Workbench — Sandhya Design System
    ========================================================================== */
 
-.workbench-header {
-  background: var(--bg-raised);
-  border: 1.5px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-sm);
-  padding: 20px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-@media (min-width: 768px) {
-  .workbench-header {
-    padding: 24px;
-  }
-}
-
-.workbench-nav-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.workbench-title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-}
-
 .workbench-stage {
   background: var(--bg-raised);
   border: 1.5px solid var(--border);

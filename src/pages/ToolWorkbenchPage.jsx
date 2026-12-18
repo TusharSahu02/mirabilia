@@ -1084,8 +1084,17 @@ export default function ToolWorkbenchPage() {
 
   return (
     <div className="home-stack" data-cat={tool.category}>
-      <header className="workbench-header">
-        <div className="workbench-nav-row">
+      <section className="cat-section-tinted halftone cat-page-hero">
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "12px",
+            marginBottom: "14px",
+          }}
+        >
           <Link
             to={`/category/${tool.category}`}
             className="btn btn-secondary btn-sm press"
@@ -1094,7 +1103,7 @@ export default function ToolWorkbenchPage() {
             {category?.name} tools
           </Link>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
             <span className="local-pill">
               <ShieldCheck size={12} aria-hidden="true" />
               Runs 100% locally
@@ -1115,25 +1124,19 @@ export default function ToolWorkbenchPage() {
           </div>
         </div>
 
-        <div className="workbench-title-row">
-          <div className="cat-header-left">
+        <div className="cat-page-header-stack">
+          <div className="cat-page-eyebrow-row">
             <span className="cat-badge cat-header-badge">
-              <CategoryIcon categoryId={tool.category} size={20} />
+              <CategoryIcon categoryId={tool.category} size={18} />
             </span>
-            <div>
-              <span className="label">
-                {category?.index} · {category?.name}
-              </span>
-              <h1 className="hero-title" style={{ marginTop: "4px" }}>
-                {tool.name}
-              </h1>
-              <p className="hero-lead" style={{ marginTop: "6px" }}>
-                {tool.shortDesc}
-              </p>
-            </div>
+            <span className="label tabular">
+              Chamber {category?.index} · {category?.accentName}
+            </span>
           </div>
+          <h1 className="cat-page-display-title">{tool.name}</h1>
+          <p className="hero-lead cat-page-subtitle">{tool.shortDesc}</p>
         </div>
-      </header>
+      </section>
 
       <section
         className="workbench-stage"

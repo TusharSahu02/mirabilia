@@ -1107,6 +1107,70 @@
   box-shadow: none;
 }
 
+/* Category directory tool cards */
+.cat-tool-card {
+  position: relative;
+  overflow: hidden;
+  gap: 12px;
+  padding: 24px 22px 22px;
+}
+
+.cat-tool-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  background: var(--cat);
+  border-bottom: 1.5px solid var(--border);
+}
+
+.cat-tool-card .feat-card-top {
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cat-tool-card .feat-card-title {
+  flex: 1;
+  padding-top: 5px;
+}
+
+.cat-tool-card .feat-card-title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+.cat-tool-card .feat-card-desc {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.cat-tool-card .feat-card-foot {
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--border-soft);
+}
+
+.cat-tool-card .cat-tool-open {
+  width: 100%;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.cat-tool-card .cat-tool-open svg {
+  transition: transform var(--dur-fast) var(--ease-snap);
+}
+
+@media (hover: hover) {
+  .cat-tool-card:hover .cat-tool-open {
+    background: var(--cat-soft);
+  }
+
+  .cat-tool-card:hover .cat-tool-open svg {
+    transform: translateX(2px);
+  }
+}
+
 /* Specimen strips (edge-to-edge inside card, Sandhya print hues) */
 .specimen-strip {
   margin: 0 -24px;

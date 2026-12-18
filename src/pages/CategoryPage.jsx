@@ -132,11 +132,20 @@ export default function CategoryPage() {
             {tools.map((tool) => {
               const pinned = isFavorite(tool.slug);
               return (
-                <article key={tool.slug} className="feat-card press">
+                <article
+                  key={tool.slug}
+                  data-cat={tool.category}
+                  className="feat-card cat-tool-card press"
+                >
                   <div className="feat-card-top">
-                    <span className="comic-stamp">
-                      {tool.badge || category.name}
-                    </span>
+                    <h3 className="feat-card-title">
+                      <Link
+                        to={`/tool/${tool.slug}`}
+                        onClick={() => recordToolOpen(tool.slug)}
+                      >
+                        {tool.name}
+                      </Link>
+                    </h3>
                     <button
                       type="button"
                       className="tile-star-btn"
@@ -147,7 +156,8 @@ export default function CategoryPage() {
                       onClick={() => toggleFavorite(tool.slug, tool.name)}
                     >
                       <Star
-                        size={15}
+                        size={16}
+                        strokeWidth={1.75}
                         fill={pinned ? "currentColor" : "none"}
                         aria-hidden="true"
                       />
@@ -155,25 +165,21 @@ export default function CategoryPage() {
                   </div>
 
                   <div className="feat-card-body">
-                    <h3 className="feat-card-title">
-                      <Link
-                        to={`/tool/${tool.slug}`}
-                        onClick={() => recordToolOpen(tool.slug)}
-                      >
-                        {tool.name}
-                      </Link>
-                    </h3>
                     <p className="feat-card-desc">{tool.shortDesc}</p>
                   </div>
 
                   <div className="feat-card-foot">
                     <Link
                       to={`/tool/${tool.slug}`}
-                      className="feat-open-link"
+                      className="btn btn-outline btn-sm cat-tool-open"
                       onClick={() => recordToolOpen(tool.slug)}
                     >
-                      Open tool
-                      <ArrowRight size={14} aria-hidden="true" />
+                      <span>Open tool</span>
+                      <ArrowRight
+                        size={14}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
                     </Link>
                   </div>
                 </article>
